@@ -1,0 +1,65 @@
+#+title:      emacs visual line mode
+#+date:       [2026-01-16 Fri 05:25]
+#+filetags:   :emacs:public:
+#+identifier: 20260116T052553
+#+last_saved: 2026-01-16 10:48
+
+This is a ChatGPT session inside emacs using gptel captured in denote.
+
+* visual line mode
+In emacs visual line mode, how do I set the default wrap column to 80.
+Also, how can I do "describe-mode" for a specific mode?
+
+In Emacs, Visual Line mode wraps lines at word boundaries rather than at a specific column length, so it doesn't use a fixed column width like 80 characters. If you prefer wrapping at a specific column, consider using =fill-column= instead for modes like Text mode. You can set =fill-column= to 80 using:
+
+#+begin_src elisp
+(setq-default fill-column 80)
+#+end_src
+
+Then you can enable Auto Fill mode (=M-x auto-fill-mode=) to wrap lines at the specified column.
+
+For describing a specific mode, use the command =C-h m= when you are in that mode. However, if you're not in the mode you want to describe, you might need to make sure the mode is loaded and then use =describe-function= (e.g., =M-x describe-function=) and enter the mode function name (e.g., =org-mode= or =emacs-lisp-mode=).
+
+** setting screen edge
+
+fill-column actually wraps the lines, inserting newlines.
+I want the same effect, using a set column, but without modifying the
+lines.  Basically I think I want to assert to visual line mode (or
+whatever other modes/functions it uses) that "screen edge is at 80
+characters".  How can i do that?
+
+To visually wrap lines at a specific column without inserting newlines, you can adjust the window width to 80 characters or use =visual-fill-column-mode=. This package can simulate a screen edge at a specified column width in Visual Line mode. Here's how you can set it up:
+
+1. Install =visual-fill-column= from MELPA:
+
+   - Use =M-x package-install RET visual-fill-column RET=.
+
+2. Configure Emacs to set the visual fill column width to 80:
+
+   #+begin_src elisp
+   (require 'visual-fill-column)
+   (add-hook 'visual-line-mode-hook #'visual-fill-column-mode)
+   (setq-default visual-fill-column-width 80)
+   #+end_src
+
+This will make lines appear to wrap at the 80-character mark without actually inserting newlines, maintaining the flow visually.
+
+** What does the hook do and how can I have it be active automatically in all text modes 
+
+The hook =visual-line-mode-hook= runs functions when Visual Line mode is enabled. By adding =visual-fill-column-mode= to this hook, you're ensuring that the visual fill column effect activates automatically whenever Visual Line mode is turned on.
+
+To have Visual Line mode (and therefore the visual fill behavior) activate automatically in all text-based modes, you can add it to =text-mode-hook=. Here's how you can set it up:
+
+#+begin_src elisp
+(require 'visual-fill-column)
+
+;; Add visual-line-mode and visual-fill-column-mode to text-mode-hook
+(add-hook 'text-mode-hook (lambda ()
+                            (visual-line-mode 1)
+                            (visual-fill-column-mode 1)))
+
+;; Set the desired wrap width
+(setq-default visual-fill-column-width 80)
+#+end_src
+
+This code snippet ensures that whenever you open a text mode buffer (like for plain text, Markdown, or Org mode), both Visual Line mode and Visual Fill Column mode will be activated, simulating a screen edge at 80 characters.
