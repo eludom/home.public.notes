@@ -1,0 +1,470 @@
+#+title:      elfeed tag organization
+#+date:       [2026-01-18 Sun 16:19]
+#+filetags:   :emacs:public:
+#+identifier: 20260118T161953
+#+last_saved: 2026-01-19 08:42
+
+This is a discussion to define my elfeed tags and scoring.
+
+[[file:~/private/rss/elfeed.org::*Organizing principals for my elfeed tags][Organizing principals for my elfeed tags]]
+
+* ChatGPT conversation evaluating my tagging system                :noexport:
+
+Your tagging scheme is well-structured and clearly aligned with your organizing principles. Here's a brief evaluation:
+
+1. *Clarity and Relevance:* Each set of tags (people, audience, type, subject) addresses different aspects of a feed, making it easier to organize and prioritize content based on your interests and principles.
+
+2. *Specificity:* Tags like =:me:=, =:people:=, and =:emacs:= are specific, which should help quickly identify and focus on content that matters most to you.
+
+3. *Flexibility:* The system includes diverse categories that allow for a wide range of topics, from personal to professional interests. This versatility is useful for organizing complex and varied content sources.
+
+4. *Simplicity:* Allowing only up to one tag from each category per feed keeps the system simple and manageable, preventing tag overload.
+
+5. *Alignment with Principles:* Your emphasis on individual interactions is reflected in tags like =:1to1:=, and the aversion to doom scrolling and politics can be controlled by being selective about the types of feeds and tags you subscribe to.
+
+Overall, your tagging scheme seems quite effective in aligning with your stated principles and should serve well in organizing your RSS feeds efficiently.
+
+** I think it may be too complicated.  Evaluate per Karl Voit's tagging suggestions
+
+Karl Voit, known for his work on personal information management, often emphasizes simplicity and utility in tagging systems. Here’s an evaluation of your scheme using his approach to tagging:
+
+1. *Avoid Over-Tagging:*
+   - Your system limits to one tag per set per feed, aligning with Voit's suggestion to prevent over-tagging, which can complicate retrieval instead of aiding it.
+
+2. *Use Tags for Retrieval, Not Browsing:*
+   - The use of clear categories helps in retrieval. Consider whether all your current tags assist in finding information quickly or if some might be redundant.
+
+3. *Simplicity and Consistency:*
+   - Your structure (people, audience, type, subject) is consistent, but might be more complex than necessary. Evaluate if all categories contribute equally or if some can be combined or eliminated without affecting meaningful organization.
+
+4. *Minimize Maintenance Effort:*
+   - Assigning up to four tags per feed can be time-consuming. Consider simplifying by perhaps consolidating similar categories, like audience and type, if feasible for your needs.
+
+5. *Purpose-Driven Tags:*
+   - Ensure tags align directly with your primary goals, like staying connected to individuals. Tags not immediately serving this purpose can be reconsidered.
+
+6. *Adaptability:*
+   - Be ready to adjust tags based on your evolving needs. If some tags consistently appear more useful than others, refine your system periodically.
+
+By focusing on simplicity and efficiency, based on Voit's suggestions, consider whether any tags or categories can be streamlined while still supporting your primary organizational goals. Simplification can reduce cognitive load and increase the system's utility.
+
+** Suggest changes to simplify per Karl Voit's principals and my stated goals
+
+To simplify your tagging system in line with Karl Voit's principles and your goals, consider these changes:
+
+1. *Combine Categories:*
+   - Merge "audience" and "type" tags since both relate to how information is communicated. This could simplify choices, reducing the number of tags needed.
+
+2. *Focus on "People" and "Subject":*
+   - Keep the "people" and "subject" categories since they closely align with your goal of connecting with individuals and organizing by general interests.
+
+3. *Limit Tag Options:*
+   - Narrow down the tag options within each category. For example, use just a few key "subject" tags that cover broad areas of interest, and ensure each tag is distinct and essential.
+
+4. *Remove Redundancy:*
+   - Evaluate existing tag pairs to ensure there are no overlaps, such as using =:people:blogs:= and then consider using only one relevant tag if they both get you to the same feeds.
+
+5. *Emphasize Priority:*
+   - Create a few high-priority tags (e.g., =:priority:=, =:personal:=) to ensure you see the most important content first, aligning with your principle that "people matter."
+
+6. *Regular Review:*
+   - Set a schedule to revisit and streamline tags every few months, ensuring they remain relevant.
+
+*Proposed Simplified Structure:*
+
+- *Personal Connection Tags:*
+  - =:personal:=, =:group:=
+
+- *Subject Tags:*
+  - =:tech:=, =:culture:=, =:finance:=, =:local:=
+
+- *Priority Tag:*
+  - =:priority:=
+
+This simplified system emphasizes your main goal of staying connected to individuals while still categorizing by broad interest areas, making it easier to maintain and effective in use.
+
+** Getting closer
+That's getting closer.   I like the "priority" tag.   Here are some things I still want to work out:
+- I want to know if something is a blog
+- I want to know if something is written by a company/corporate/for some corporate puurpose entity or an individual
+- "local" dosn't matter.
+- Given the human limit of remembering 3 to 7 things easily, I want to stick to that number of tags
+
+Great! Here’s a refined tagging system that aligns with your goals:
+
+1. /Purpose Tags:/
+   - =:individual:= - For content created by individuals. 
+   - =:corporate:= - For content from companies or entities with a corporate purpose.
+
+2. /Content Type Tag:/
+   - =:blog:= - To indicate the content is a blog.
+
+3. /Subject Tags:/
+   - =:tech:= - Technology-related content.
+   - =:culture:= - Content related to culture, including arts, lifestyle, etc.
+   - =:finance:= - Financial content.
+
+4. /Priority Tag:/
+   - =:priority:= - For high-priority or must-read content.
+
+This structure uses six tags, which falls within the cognitive sweet spot of remembering 3 to 7 things comfortably. This will help you stay organized without becoming overwhelmed. Regularly update and refine the list to keep it relevant.
+
+** A few more tweaks
+- I think the "purpose" tag is more at "author", e.g. "person" (an individual).
+  With that I think we can drop "corporate" (or "group") because the it is then implied that something without the "person" tag is writing for some sort of group (a company, marketing, BR, advertising, political, etc.)
+
+- I think we can drop "priority".  Again, the implication is that the priority is on things tagged "person".
+
+- I think I will keep either "longform" or "articles" in addition to "blogs" as a content type, and "social" to indicate social networking feeds.
+
+Here's the adjusted tagging system following your preferences:
+
+** My tagging system
+1. *Author Tags:*
+   - =:person:= - For content written by an individual. If not tagged as =:person:=, it's implied to be from a company, group, or other entity.
+
+2. *Content Type Tags:*
+   - =:blog:= - To indicate the content is a blog.
+   - =:longform:= (or =:articles:= depending on your preference) - For longer articles or in-depth content.
+   - =:social:= - For content from social networking feeds.
+
+3. *Subject Tags:*
+   - =:tech:= - Technology-related content.
+   - =:culture:= - Content related to culture, including arts, lifestyle, etc.
+   - =:finance:= - Financial content.
+
+This streamlined system includes just a few key tags in each category, making it easy to manage while aligning with your priorities. The implication of priority for =:person:= helps maintain focus without additional tags.
+  
+*** Adding a local tag
+I want to add a "local" tag so that, e.g., events from local newspaper/community can get higher scores.
+Where would that fit above? 
+
+You can incorporate the "local" tag within the Subject Tags category to help give preference to content from your local area. This would help highlight local news or events that are important to you, aligning with your goal to stay informed about your immediate community. Here's the updated tagging system including the "local" tag:
+
+** My Tagging System
+
+1. /Author Tags:/
+   - =:person:= - For content written by an individual. If not tagged as =:person:=, it's implied to be from a company, group, or other entity.
+
+2. /Content Type Tags:/
+   - =:blog:= - To indicate the content is a blog.
+   - =:longform:= (or =:articles:= depending on your preference) - For longer articles or in-depth content.
+   - =:social:= - For content from social networking feeds.
+
+3. /Subject Tags:/
+   - =:tech:= - Technology-related content.
+   - =:culture:= - Content related to culture, including arts, lifestyle, etc.
+   - =:finance:= - Financial content.
+   - =:local:= - Content related to local news, events, or community.
+
+This setup keeps your tagging system focused while allowing you to prioritize local content when needed.
+
+*** who what where why
+I like the current simplicity, so I probably won't change, but
+I'm wondering if thinking about my tags in terms of
+"who", "what", "where" and "why" would make sense.
+Highest priority for individuals (who) etc, still
+keeping to a small number of tags 
+
+Thinking about your tags in terms of "who," "what," "where," and "why" could indeed provide an interesting perspective for further categorizing and prioritizing content. This method ensures clarity in purpose and origin. Here’s how you might conceptualize it within your existing framework, while keeping it simple:
+
+1. *Who (Author):*
+   - =:person:= - Content written by individuals. If absent, assume it's from a group or corporate entity.
+
+2. *What (Content Type):*
+   - =:blog:= - Blogs.
+   - =:longform:= - In-depth articles.
+   - =:social:= - Social network feeds.
+
+3. *Where (Subject/Location):*
+   - =:local:= - Content relevant to local areas or communities.
+   - =:tech:= - Technology-related content.
+   - =:culture:= - Cultural and lifestyle content.
+   - =:finance:= - Financial topics.
+
+4. *Why (Purpose/Interest):*
+   - This could be implicit in the tags you’ve already chosen, as they reflect your interests and priorities.
+
+By focusing on these dimensions, you ensure each tag serves a distinct role: identifying who created the content, what form it takes, where it applies, and implicitly why it's relevant to you. This approach keeps the system clear and purpose-driven while maintaining a small, manageable number of tags.
+
+*** how
+It seems that "social" would be more of a "who" (1:many),
+"longform" and "blog" would be more "how",
+and "tech","culture" and "finance" would be more "what", e.g. what it's about,
+in this case I think "local" is more of a "what"
+
+Reframing your tags using "who," "what," "where," "why," and adding "how" can provide a more nuanced system. Here's a possible arrangement reflecting these categories:
+
+1. /Who (Author/Source):/
+   - =:person:= - Content created by individuals.
+   - =:social:= - Content from social networks, implying a broader audience engagement (1:many communication).
+
+2. /What (Subject/Content Focus):/
+   - =:tech:= - Technology-related topics.
+   - =:culture:= - Cultural and lifestyle content.
+   - =:finance:= - Financial topics.
+   - =:local:= - Local events or news relevant to your community.
+
+3. /How (Format/Presentation):/
+   - =:blog:= - Blog format content.
+   - =:longform:= - Longer, in-depth articles.
+
+This system organizes tags based on the role each type of content plays in your consumption habits, addressing how the content is delivered, its subject matter, and its authors/creators. By structuring in this way, you maintain focus on essential aspects—authorship, topic, format—while adhering to the simplicity you desire.
+
+*** what about why?
+
+Incorporating "why" into your tagging system could be a bit more abstract, as it deals with the purpose or motivation behind your choice to consume or prioritize certain content. Here’s how you could think about it:
+
+1. /Who (Author/Source):/
+   - =:person:= - Individual creators.
+   - =:social:= - Social network sources.
+
+2. /What (Subject/Content Focus):/
+   - =:tech:= - Technology topics.
+   - =:culture:= - Cultural or lifestyle content.
+   - =:finance:= - Financial subjects.
+   - =:local:= - Community-related content.
+
+3. /How (Format/Presentation):/
+   - =:blog:= - Blogs.
+   - =:longform:= - In-depth articles.
+
+4. /Why (Purpose/Interest):/
+   - The "why" is often implicit in your selection of feeds. However, it can focus on *connection* with individuals, *staying informed* on particular subjects, or even *personal growth* in specific areas. While not a separate tag, "why" serves as an overarching filter when deciding what tags and feeds matter most. For example:
+     - Content is tagged =:person:= for deeper personal connection.
+     - Content is tagged =:local:= to keep informed about immediate surroundings.
+
+While it might not translate into explicit tags like the others, the "why" can be your internal guide for choosing and prioritizing content, ensuring it aligns with your goals and values.
+
+*** I like that, flesh out "why" for each of the tags above
+
+Certainly! Let's explore the implicit "why" behind each tag to clarify the purpose of your RSS feed selections:
+
+1. /Who (Author/Source):/
+   - =:person:= 
+     - *Why:* To strengthen personal connections and gain insight from individual perspectives and expertise. This tag highlights the value of content created by people you care about or find inspiring.
+
+   - =:social:=
+     - *Why:* To stay engaged with broader communities and public discussions. This tag allows you to tap into popular conversations and trending topics, helping you stay up-to-date with collective viewpoints.
+
+2. /What (Subject/Content Focus):/
+   - =:tech:=
+     - *Why:* To remain informed about advancements and discussions in technology, which can impact personal or professional interests. This tag ensures you're aware of innovations that can enhance your life or work.
+
+   - =:culture:=
+     - *Why:* To enrich your understanding of diverse cultural narratives and lifestyles. This tag supports personal growth and appreciation for the arts, media, and human behavior.
+
+   - =:finance:=
+     - *Why:* To stay informed about financial trends and advice that can impact your economic well-being. This tag enables you to manage personal finances more effectively and make informed investment decisions.
+
+   - =:local:=
+     - *Why:* To foster a sense of community and stay updated on events and news impacting your local environment. This tag helps you participate more actively in community life and be aware of local issues.
+
+3. /How (Format/Presentation):/
+   - =:blog:=
+     - *Why:* To engage with content that offers personal insights or experiences in a more narrative style. This tag prioritizes content that provides personal reflections and storytelling, often more relatable and informal.
+
+   - =:longform:=
+     - *Why:* To delve deeply into topics through comprehensive analyses or investigative pieces. This tag allows you to explore complex subjects with greater depth and understanding, often yielding richer insights.
+
+By clearly defining "why" for each tag, you align your RSS feeds with personal intentions and values, ensuring the content you consume serves meaningful purposes in your life.
+
+*** restate why concisely
+
+Above you listed why concisely as:
+
+4. /Why (Purpose/Interest):/
+   - The "why" is often implicit in your selection of feeds. However, it can focus on *connection* with individuals, *staying informed* on particular subjects, or even *personal growth* in specific areas. While not a separate tag, "why" serves as an overarching filter when deciding what tags and feeds matter most. For example:
+     - Content is tagged =:person:= for deeper personal connection.
+     - Content is tagged =:local:= to keep informed about immediate surroundings.
+
+I like that.  Do it for all tags above.
+
+
+Certainly! Here's a concise "why" for each of your tags:
+
+1. /Who (Author/Source):/
+   - =:person:= - For deeper personal connection and insight from individuals.
+   - =:social:= - To stay engaged with community discussions and trending topics.
+
+2. /What (Subject/Content Focus):/
+   - =:tech:= - To remain informed about technological advancements and trends.
+   - =:culture:= - To enrich understanding and appreciation of diverse cultural narratives.
+   - =:finance:= - To manage personal finances effectively and make informed decisions.
+   - =:local:= - To stay aware of and participate in your immediate community and local events.
+
+3. /How (Format/Presentation):/
+   - =:blog:= - For engaging with personal insights and narrative-style storytelling.
+   - =:longform:= - To explore topics in depth through comprehensive analysis.
+
+These succinct explanations of "why" for each tag align with your goals and help ensure that the content you choose is purposeful and meaningful.
+
+
+* Combine these
+
+I like the succinctness of this:
+
+1. /Who (Author/Source):/
+   - =:person:= - Individual creators.
+   - =:social:= - Social network sources.
+
+2. /What (Subject/Content Focus):/
+   - =:tech:= - Technology topics.
+   - =:culture:= - Cultural or lifestyle content.
+   - =:finance:= - Financial subjects.
+   - =:local:= - Community-related content.
+
+3. /How (Format/Presentation):/
+   - =:blog:= - Blogs.
+   - =:longform:= - In-depth articles.
+
+Tack the "whys" (below), or possibly shorter version on to each - =: line above
+
+1. /Who (Author/Source):/
+   - =:person:= - For deeper personal connection and insight from individuals.
+   - =:social:= - To stay engaged with community discussions and trending topics.
+
+2. /What (Subject/Content Focus):/
+   - =:tech:= - To remain informed about technological advancements and trends.
+   - =:culture:= - To enrich understanding and appreciation of diverse cultural narratives.
+   - =:finance:= - To manage personal finances effectively and make informed decisions.
+   - =:local:= - To stay aware of and participate in your immediate community and local events.
+
+3. /How (Format/Presentation):/
+   - =:blog:= - For engaging with personal insights and narrative-style storytelling.
+   - =:longform:= - To explore topics in depth through comprehensive analysis.
+
+
+Sure, here's a combined version that includes the concise "why" for each tag:
+
+1. /Who (Author/Source):/
+   - =:person:= - Individual creators. For deeper personal connection and insight.
+   - =:social:= - Social network sources. To engage with community discussions and trends.
+
+2. /What (Subject/Content Focus):/
+   - =:tech:= - Technology topics. To stay informed about advancements.
+   - =:culture:= - Cultural content. To enrich understanding and appreciation.
+   - =:finance:= - Financial subjects. To manage finances and make informed decisions.
+   - =:local:= - Community content. To engage with local events and surroundings.
+
+3. /How (Format/Presentation):/
+   - =:blog:= - Blogs. For personal insights and storytelling.
+   - =:longform:= - In-depth articles. To explore topics thoroughly.
+     
+* Scoring
+Given the tags above, and the principals below, suggest elfeed-score
+values for each of the tags in a range to 100 (highest) to -100 (never want to see it)
+
+The main organizing principal is "people matter".
+The feeds exist to connect me to people.
+The most important people are people
+These are my RSS feeds.
+
+The main organizing principal is "people matter".
+The feeds exist to connect me to people.
+The most important people are people I know in-the-flesh.
+Preference is given to interaction with individuals.
+
+I do have to follow some groups where I don't know people personally. But the goal should be to increase interaction with individuals in the group.
+
+Interaction with companies/corporations is a necessary evil. Most communication form companies (especially their marketing, advertising and public relations arms) is to be avoided at most costs. They usually mask self interest of the corporation in turning a profit at your expense, or simply being process-obsessed monsters. I will subscribe to things from companies where I have to to stay informed about things that affect me. There are the odd companies (fastmail, hurricane electric, etc.) where the people are clueful and caring.
+
+Anti-principal #1 is "doom scrolling".
+
+The world is full of negative news and things I can't do anything about. Don't obsess on them. Don't let them take up finite time, concern and mental space.
+
+Anti-principal #2 is politics.
+
+Politics are things you usually can't affect and that serve little purpose beside making you mad and thinking of people (individuals) as members of groups ("us" and "them"). This is not helpful.
+
+
+Based on your guiding principles, here are the suggested =elfeed-score= values for your tags, in a range from 100 (highest priority) to -100 (never want to see):
+
+1. /Who (Author/Source):/
+   - =:person:= - 100. This tag aligns with your key principle that "people matter."
+   - =:social:= - 30. While not personal, it keeps you engaged with broader community discussions.
+
+2. /What (Subject/Content Focus):/
+   - =:tech:= - 40. Stay informed about advancements that may impact you.
+   - =:culture:= - 20. Enrich understanding, but not as critical if not person-related.
+   - =:finance:= - 50. Important for managing personal and financial well-being.
+   - =:local:= - 60. Relevant for engaging with your immediate community and surroundings.
+
+3. /How (Format/Presentation):/
+   - =:blog:= - 70. Narrative style that often involves personal insights, aligning with "connection."
+   - =:longform:= - 50. Provides depth and thoroughness, useful for meaningful engagement.
+
+Additional Guidance:
+- Lower scores or negative values for company/corporate feeds or doom-scrolling content to discourage or avoid them.
+- Regularly review and adjust scores based on evolving priorities and engagements.
+
+
+** Write the score file
+
+Given my current score file
+
+;;; Elfeed score file                                     -*- lisp -*-
+((version 10)
+ ("title" (:text "Emacs" :value 20 :type w)
+	  (:text "Org-mode" :value 20 :type w)
+	  (:text "Rust" :value -25 :type s))
+ ("content" (:text "Republicans" :value -25 :type s)
+	    (:text "Democrats" :value -25 :type s))
+ ("title-or-content"
+  (:text "Trump" :title-value -25 :content-value -25 :type s))
+ ("tag" (:tags (t culture) :value 10) (:tags (t finance) :value 20)
+	(:tags (t tech) :value 30)
+	(:tags (t longform) :value 40)
+	(:tags (t social) :value 50)
+	(:tags (t blog) :value 60)
+	(:tags (t person) :value 70))
+ ("authors" (:text "Sacha Chua" :value 20 :type s)
+	    (:text "eludom" :value 30 :type w))
+ ("feed"
+  (:text "https://taonaw.com/feed.xml" :value 20 :type s :attr u)
+  (:text "Emacs News" :value 20 :type S :attr t))
+ ("link" (:text "https://www.fauquiernow.com" :value 40 :type s)
+	 (:text "https://curious.port111.com" :value 70 :type s))
+ ("udf") (mark -50) ("adjust-tags"))
+
+ and the values suggested above, format a new elfeed score file here with the same syntax
+
+Here's a revised Elfeed score file incorporating your current settings and the suggested score values for the new tagging system:
+
+#+begin_src lisp
+  ;;; Elfeed score file                                     -*- lisp -*-
+  ((version 10)
+   ("title"
+    (:text "Emacs" :value 20 :type w)
+    (:text "Org-mode" :value 20 :type w)
+    (:text "Rust" :value -25 :type s))
+   ("content"
+    (:text "Republicans" :value -25 :type s)
+    (:text "Democrats" :value -25 :type s))
+   ("title-or-content"
+    (:text "Trump" :title-value -25 :content-value -25 :type s))
+   ("tag"
+    (:tags (t culture) :value 20)
+    (:tags (t finance) :value 50)
+    (:tags (t tech) :value 40)
+    (:tags (t longform) :value 50)
+    (:tags (t social) :value 30)
+    (:tags (t blog) :value 70)
+    (:tags (t person) :value 100)
+    (:tags (t local) :value 60))
+   ("authors"
+    (:text "Sacha Chua" :value 20 :type s)
+    (:text "eludom" :value 30 :type w))
+   ("feed"
+    (:text "https://taonaw.com/feed.xml" :value 20 :type s :attr u)
+    (:text "Emacs News" :value 20 :type S :attr t))
+   ("link"
+    (:text "https://www.fauquiernow.com" :value 40 :type s)
+    (:text "https://curious.port111.com" :value 70 :type s))
+   ("udf")
+   (mark -50)
+   ("adjust-tags"))
+  
+#+end_src
+
+This score file now reflects the prioritization you determined, placing the highest values for individual creators and meaningful personal connections, while maintaining receptivity to other interests and formats.

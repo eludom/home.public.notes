@@ -1,8 +1,10 @@
 #+title:      Back to the egg - Emacs in the 70s
 #+date:       [2025-12-10 Wed 08:38]
-#+filetags:   :emacs:writing:
+#+filetags:   :blogging:emacs:public:writing:
 #+identifier: 20251210T083828
 #+options: toc:nil
+#+last_saved: 2026-01-17 16:02
+
 
 ** Ab Initio
 #+begin_verse
