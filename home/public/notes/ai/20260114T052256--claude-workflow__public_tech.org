@@ -1,8 +1,8 @@
-#+title:      Claud Workflow
+#+title:      Claude Workflow
 #+date:       [2026-01-14 Wed 05:22]
 #+filetags:   :public:tech:
 #+identifier: 20260114T052256
-#+last_saved: 2026-01-17 07:16
+#+last_saved: 2026-01-19 10:13
 
 
 #+begin_example org
