@@ -1,0 +1,60 @@
+#+title:      denote metatags
+#+date:       [2026-01-25 Sun 14:40]
+#+filetags:   :blogging:emacs:meta:public:
+#+identifier: 20260125T144008
+#+last_saved: 2026-01-26 06:16
+
+
+This is an experiment in learning denote meta-tags after reading
+https://taonaw.com/2026/01/25/why-i-use-denote.html
+
+Per JTR:
+#+begin_quote
+"Another, more recent skill I started using with Denote is its metadata and search features. Meta notes work as an index of other files, where
+I can have one file with a dynamic list (updated whenever the file is loaded) of live links to other files with the same tag or other regex I use."
+#+END_quote
+
+
+I added this to an org file and executed it
+
+#+begin_example
+,#+BEGIN: denote-links :regexp "_emacs.*_planning" :sort-by-component last-modified :include-date t
+,#+END:
+#+end_example
+
+it generated
+
+#+begin_example
+,#+BEGIN: denote-links :regexp "_emacs.*_planning" :sort-by-component last-modified :include-date t
+- [[denote:20260125T092715][Categorizing what I do (2026-01-25)]]
+- [[denote:20260123T151715][Creating a new org and denote workflow (2026-01-23)]]
+- [[denote:20260123T145928][where-does-org-fit-in-new-planning-workflow (2026-01-23)]]
+- [[denote:20251211T142359][Denote migration strategy (2025-12-11)]]
+,#+END:
+#+end_example
+
+I had to
+
+- install denote-org
+
+along the way I made the following changes
+
+- changed my =denote-directory= from 
+  
+  =(setq denote-directory '("~/notes/" "~/notes/ai/))=
+ 
+  to
+
+  =(setq denote-directory '("~/notes/"))=
+
+  because denote/denote-links look at subdirectories.  I was getting duplicate entries.
+
+- I made sure emacs was not dropping lockfiles, backup files or auto-save files in the denote directories by adding this to my config
+
+#+BEGIN_EXAMPLE
+  (setq backup-directory-alist `(("." . "~/.emacs.d/backups/")))
+  (setq create-lockfiles nil)
+  ;; auto-save-list-file-prefix defaulting to "~/.emacs.d/auto-save-list/.saves-"
+#+END_EXAMPLE
+
+Now that my mind is bent and I have this capability I just need to think about integrating it into my nascent denote workflow.

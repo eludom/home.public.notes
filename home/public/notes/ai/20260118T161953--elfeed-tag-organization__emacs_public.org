@@ -2,7 +2,7 @@
 #+date:       [2026-01-18 Sun 16:19]
 #+filetags:   :emacs:public:
 #+identifier: 20260118T161953
-#+last_saved: 2026-01-19 08:42
+#+last_saved: 2026-01-20 09:50
 
 This is a discussion to define my elfeed tags and scoring.
 

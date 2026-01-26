@@ -1,8 +1,9 @@
 
+#+title:      jones-family-christmast-letter-2025
 #+date:       [2025-12-17 Wed 08:19]
-#+filetags:   :letter:public:writing:
+#+filetags:   :public:writing:
 #+identifier: 20251217T081925
-#+last_saved: 2026-01-17 13:27
+#+last_saved: 2026-01-20 09:51
 
 This is the Jones family Christmas Letter (or maybe New Years or maybe
 January) letter for 2025.

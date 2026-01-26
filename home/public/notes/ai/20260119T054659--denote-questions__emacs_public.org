@@ -1,0 +1,42 @@
+#+title:      denote questions
+#+date:       [2026-01-19 Mon 05:46]
+#+filetags:   :emacs:public:
+#+identifier: 20260119T054659
+#+last_saved: 2026-01-20 09:50
+
+
+These are questions I ask while learning/migrating to denote.
+
+* What's the difference between dired and denote-dired
+
+The main difference between =dired= and =denote-dired= is their intended use within Emacs.
+
+- *Dired* is a built-in Emacs mode that functions as a directory editor. It allows you to navigate directories, manage files, and perform various file operations (like copying, renaming, deleting) from within Emacs.
+
+- *Denote-dired* is a specialized extension or add-on related to the Denote package. Denote is a tool for managing notes in Emacs, and denote-dired integrates with Dired to enhance its capabilities for managing, organizing, and interacting with notes specifically.
+
+In essence, while Dired serves as a general-purpose file explorer and manager, denote-dired is tailored to improve workflows within Dired for note-taking and note management using Denote.
+
+** Tell me about the most used denote-dired features and how to use them
+
+Denote-dired is a part of the Denote package, which is focused on note-taking and organization within Emacs. Here are some commonly used features of denote-dired and how to use them:
+
+1. *Tagging Notes:*
+   - Denote allows users to tag their notes, and denote-dired integrates this functionality within Dired.
+   - To tag a note, open Dired, navigate to the file you wish to tag, and use Denote's tagging commands, typically available through keybindings or the command =M-x denote-dired-rename-file=.
+
+2. *Renaming Files:*
+   - A core feature is renaming files following Denote's convention, making it easier to manage and organize notes.
+   - You can batch rename files with meaningful identifiers and tags using Dired commands enhanced by Denote.
+
+3. *Creating New Notes:*
+   - You can create new notes directly from within a Dired directory using a command like =M-x denote=, which will prompt for title, tags, and then create a new note file in the directory.
+
+4. *Searching and Filtering Notes:*
+   - Utilize Dired's filtering capabilities combined with Denote to search for notes based on tags or other metadata.
+   - You can list files matching certain tags, utilizing Denote's indexing and search utilities within Dired.
+
+5. *Integration with Org and Other Modes:*
+   - Denote-dired extends functionality to integrate with Org Mode and other note formats if you prefer to manage notes in other formats within Dired.
+
+To enable denote-dired features in Emacs, ensure you have the Denote package installed and properly configured in your Emacs setup. You can customize and bind specific denote-dired functions to keys for easier access while using Dired.
