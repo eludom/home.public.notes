@@ -1,0 +1,70 @@
+#+title:      Using Claude with gptel in Emacs
+#+date:       [2026-01-27 Tue 11:35]
+#+filetags:   :public:tech:writing:
+#+identifier: 20260127T113510
+#+last_saved: 2026-01-27 11:51
+
+This file is notes-to-future-self and anyone else who might be interested.
+It documents my learning and the process of adding Claude to my emacs gptel config.
+
+* What I learned
+** Switching gptel to Claude
+*** Separate account/API tokens needed for Claude Code
+- You need a separate API token (paid, $5 minimum) for claude code. You get there via https://platform.claude.com.  This is distinct from the general web/UI/app ($20/month) at https://claude.ai
+  
+*** Authentication
+
+I created and added the new API key to =~/.authinfo.gpg=
+which must be decrypted with my gpg key:
+
+#+begin_example
+machine api.anthropic.com login apikey password sk-ant-...
+#+end_example
+
+*** Config changes
+
+The relevant changes in my config are:
+
+#+begin_example emacs-lisp
+(setq gptel-backend
+        (gptel-make-anthropic "Claude"
+          :stream t
+          :key (lambda ()
+  	       ;; pull api key from .authinfo.gpg
+                 (auth-source-pick-first-password
+                  :host "api.anthropic.com"
+                  :user "apikey"))))
+
+  ;; select model
+  (setq gptel-model 'claude-opus-4-5-20251101)  ;; or whichever model you want
+#+end_example
+
+** gptel menu
+
+I enabled the transient menu and stated to get more familiar with the options:
+
+https://github.com/karthink/gptel?tab=readme-ov-file#i-want-to-set-gptel-options-but-only-for-this-buffer
+
+** including files as context
+
+I tried adding files as context in queries.  Using =M-X gptel-add-file= works.   I so far have not found a way to add a file by specifing path that works.
+
+https://github.com/karthink/gptel?tab=readme-ov-file#including-media-images-documents-or-plain-text-files-with-requests
+
+
+
+
+* Summary
+Summarize this.  Correct any errors.  Suggest future investigations.
+
+** Summary
+Letting Claude have the last word:
+
+This documents switching from another LLM to Claude in gptel for Emacs.
+
+*** Future Investigations
+
+- *File paths in gptel-add*: You might try =gptel-add= (not =gptel-add-file=) which can work with dired buffers or the current buffer's context
+- *Directives/system prompts*: gptel supports buffer-local system prompts via =gptel-directives=
+- *Tool use*: gptel has experimental support for Claude's tool use capabilities
+- *Cost tracking*: Consider tracking API usage costs if using opus (most expensive)
