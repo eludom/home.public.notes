@@ -2,7 +2,7 @@
 #+date:       [2026-01-19 Mon 05:46]
 #+filetags:   :emacs:public:
 #+identifier: 20260119T054659
-#+last_saved: 2026-01-20 09:50
+#+last_saved: 2026-01-27 16:59
 
 
 These are questions I ask while learning/migrating to denote.
@@ -40,3 +40,17 @@ Denote-dired is a part of the Denote package, which is focused on note-taking an
    - Denote-dired extends functionality to integrate with Org Mode and other note formats if you prefer to manage notes in other formats within Dired.
 
 To enable denote-dired features in Emacs, ensure you have the Denote package installed and properly configured in your Emacs setup. You can customize and bind specific denote-dired functions to keys for easier access while using Dired.
+
+** What does this do?
+(add-hook ’dired-mode-hook #‘denote-dired-mode) 
+
+This line of Emacs Lisp automatically enables =denote-dired-mode= whenever you open a Dired buffer.
+
+*What it does:*
+- =denote-dired-mode= is a minor mode that fontifies (colors/highlights) Denote file names in Dired buffers, making it easier to visually parse the components of Denote filenames (date, title, keywords).
+
+*Practical effect:*
+- Without it: =20260119T054659--my-note-title__tag1_tag2.org=
+- With it: The date, title, and tags are displayed with distinct faces/colors for better readability.
+
+*Note:* If you only want this in specific directories (like your notes folder), you can use =denote-dired-mode-in-directories= instead and specify which directories should have the fontification applied.

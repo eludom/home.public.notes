@@ -1,0 +1,26 @@
+#+title:      HOWTO - prompt - org not following links in table
+#+date:       [2026-01-28 Wed 15:41]
+#+filetags:   :public:tech:
+#+identifier: 20260128T154122
+#+last_saved: 2026-01-28 15:46
+
+
+* Prompt -  org not following links in table
+
+org-return is not following links inside a table.
+The when I hit return on denote-tag-names link above it opens the file.
+When I it return on the Possible AT Hiking 2026 link it does not.
+Why?  and how can I actually follow links/open files inside org tables
+
+** Response
+In Org mode tables, =RET= (=org-return=) moves to the next row rather than following links. This is intentional table behavior.
+
+*To follow links inside tables:*
+
+1. *=C-c C-o=* (=org-open-at-point=) - works everywhere, including tables
+2. *Mouse click* - middle-click or =C-click= depending on your config
+3. *=M-x org-open-at-point=*
+
+*If you want =RET= to follow links in tables*, you could add advice or rebind keys specifically in tables, but this would break normal table navigation.
+
+The simplest solution: use =C-c C-o= when your cursor is on a link inside a table.
