@@ -1,0 +1,178 @@
+#+title:      HOWTO - questions while learning denote
+#+date:       [2026-01-19 Mon 05:46]
+#+filetags:   :tech:writing:
+#+identifier: 20260119T054659
+#+last_saved: 2026-02-01 17:01
+
+
+These are questions I ask while learning/migrating to denote.
+
+* What's the difference between dired and denote-dired
+
+The main difference between =dired= and =denote-dired= is their intended use within Emacs.
+
+- *Dired* is a built-in Emacs mode that functions as a directory editor. It allows you to navigate directories, manage files, and perform various file operations (like copying, renaming, deleting) from within Emacs.
+
+- *Denote-dired* is a specialized extension or add-on related to the Denote package. Denote is a tool for managing notes in Emacs, and denote-dired integrates with Dired to enhance its capabilities for managing, organizing, and interacting with notes specifically.
+
+In essence, while Dired serves as a general-purpose file explorer and manager, denote-dired is tailored to improve workflows within Dired for note-taking and note management using Denote.
+
+** Tell me about the most used denote-dired features and how to use them
+
+Denote-dired is a part of the Denote package, which is focused on note-taking and organization within Emacs. Here are some commonly used features of denote-dired and how to use them:
+
+1. *Tagging Notes:*
+   - Denote allows users to tag their notes, and denote-dired integrates this functionality within Dired.
+   - To tag a note, open Dired, navigate to the file you wish to tag, and use Denote's tagging commands, typically available through keybindings or the command =M-x denote-dired-rename-file=.
+
+2. *Renaming Files:*
+   - A core feature is renaming files following Denote's convention, making it easier to manage and organize notes.
+   - You can batch rename files with meaningful identifiers and tags using Dired commands enhanced by Denote.
+
+3. *Creating New Notes:*
+   - You can create new notes directly from within a Dired directory using a command like =M-x denote=, which will prompt for title, tags, and then create a new note file in the directory.
+
+4. *Searching and Filtering Notes:*
+   - Utilize Dired's filtering capabilities combined with Denote to search for notes based on tags or other metadata.
+   - You can list files matching certain tags, utilizing Denote's indexing and search utilities within Dired.
+
+5. *Integration with Org and Other Modes:*
+   - Denote-dired extends functionality to integrate with Org Mode and other note formats if you prefer to manage notes in other formats within Dired.
+
+To enable denote-dired features in Emacs, ensure you have the Denote package installed and properly configured in your Emacs setup. You can customize and bind specific denote-dired functions to keys for easier access while using Dired.
+
+** What does this do?
+(add-hook ’dired-mode-hook #‘denote-dired-mode) 
+
+This line of Emacs Lisp automatically enables =denote-dired-mode= whenever you open a Dired buffer.
+
+*What it does:*
+- =denote-dired-mode= is a minor mode that fontifies (colors/highlights) Denote file names in Dired buffers, making it easier to visually parse the components of Denote filenames (date, title, keywords).
+
+*Practical effect:*
+- Without it: =20260119T054659--my-note-title__tag1_tag2.org=
+- With it: The date, title, and tags are displayed with distinct faces/colors for better readability.
+
+*Note:* If you only want this in specific directories (like your notes folder), you can use =denote-dired-mode-in-directories= instead and specify which directories should have the fontification applied.
+
+* Denote links to specific headings
+In denote, when I store a link, it always seems to be to the document, not a heading within the document.
+How can I store links to specificic headings in denote docs
+
+In Denote, you can link to specific headings using *denote-org-extras* (if using Org files) or by combining Denote with Org's built-in linking.
+
+** Options:
+
+*** 1. Use =denote-org-extras-link-to-heading=
+#+begin_src elisp
+M-x denote-org-extras-link-to-heading
+#+end_src
+This creates a link to a specific heading within a Denote file. You need to enable:
+#+begin_src elisp
+(require 'denote-org-extras)
+#+end_src
+
+*** 2. Use Org's standard heading links
+After linking to a Denote file, you can manually append =::*Heading Name= to the link:
+#+begin_src org
+[[denote:20260119T054659::*My Heading][Description]]
+#+end_src
+
+*** 3. Use =org-store-link= on the heading
+1. Navigate to the heading in the target file
+2. Run =M-x org-store-link= (or =C-c l= if bound)
+3. Go to where you want the link
+4. Run =M-x org-insert-link= (or =C-c C-l=)
+
+This stores a link with the heading's custom ID or search target.
+
+*** 4. Use custom IDs
+Add =:PROPERTIES:= drawer with =:CUSTOM_ID:= to headings:
+#+begin_src org
+** My Heading
+:PROPERTIES:
+:CUSTOM_ID: my-heading
+:END:
+#+end_src
+Then link with =[[denote:20260119T054659::#my-heading]]=
+
+The =denote-org-extras-link-to-heading= approach is the most "Denote-native" solution.
+
+* Denote filenames just recreating directories?
+
+Prompt: While I have created a small set of tags for denote (e.g. _finance),
+as I migrate files, I'm finding that I'm doing what looks a little like
+re-creating a directory structure in the file names.  I've consciously chosen
+to name files with elements that are most generic (tax25) to most specific (1099),
+mirroring denotes date conventions YYYY MM DD, etc.   Here are some examples
+
+20260131T163713--tax25-income-etrade-checking-1099__finances.pdf
+20260131T151906--tax25-income-pnc-growth-1099int__finances.pdf
+20260126T115525--tax25-income-gmj-vanguard-brokerage-1099__finances.pdf
+
+Is this a good way to name things in denote or am I just replicating directories with very long filenames?
+
+You're asking a good question, and the honest answer is: *yes, you're somewhat replicating directory hierarchy in filenames*.
+
+But that's not necessarily /wrong/—it depends on your goals.
+
+*The denote philosophy* leans toward:
+- Meaningful titles that describe /what the document is about/
+- Tags for /categories/themes/ that cut across documents
+- Letting the flat structure + search/filtering do the organizational work
+
+*Your current approach* treats the title as a hierarchical path: =tax25 > income > broker > account > form-type=
+
+*Consider instead:*
+#+begin_src 
+20260131T163713--1099-etrade-checking__finances_tax2025.pdf
+#+end_src
+- Title: what it /is/ (1099 from etrade checking)
+- Tags: =_finances=, =_tax2025= (or =_tax25=)
+
+Then you find all 2025 tax docs with tag filtering, not by parsing filenames.
+
+*Questions to ask yourself:*
+1. Do you actually search/filter by those middle elements (income, broker name)?
+2. Could some of those be tags instead?
+3. Does the long prefix help or hinder quick visual scanning?
+
+If you're happy with grep/search on the filenames and it works for your brain, it's fine. But if you're fighting it, lean more on tags.
+
+Prompt 2 - I'm not fighting it.  It does work for they way I think.  I was trying to avoid explosion of tags.
+I guess I was using it as a secondary set of tags, so I might have a file
+
+
+20260131T163713--family-bryan-gift-birthday__people.org
+
+Where I the name of the person (bryan) in the filename.  There might be a lot of people so they don't work as tags.  Here family
+is also working as a more specific pseudo tag within "people", one of my small set of actual tags.
+
+I think this will work for me.  How does it work with denote
+
+Your approach is pragmatic and works fine with denote. You're essentially using:
+
+- *Tags* for broad categories (=_people=, =_finances=)
+- *Title prefixes* for subcategories and specifics that would cause tag explosion
+
+/Denote handles this well because:/
+
+1. *Regex/search works on titles* - =denote-open-or-create=, =consult-notes=, grep, etc. all search the full filename
+2. *You can use =denote-sort-dired=* to group files by title prefix
+3. *Links work regardless* - the ID is what matters for linking
+
+/Potential workflow helpers:/
+
+#+begin_src elisp
+;; Find all family-related people files
+(denote-directory-files "people.*--family")
+
+;; Or in dired, filter with:
+% m family.*__people
+#+end_src
+
+/One minor consideration:/ denote's =denote-keywords= and completion features won't help you with title-embedded categories. You're trading discoverability for simplicity.
+
+If you find yourself wanting completion on "family" or "tax25", you /could/ make them tags and accept the larger tag list—many denote users have 50+ tags and use completion to manage them.
+
+But if search-based workflow suits you, what you're doing is a reasonable hybrid approach.
