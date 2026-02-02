@@ -1,0 +1,69 @@
+#+title:      new workflow - denote tags 2026 take one
+#+date:       [2026-01-26 Mon 13:36]
+#+filetags:   :planning:public:
+#+identifier: 20260126T133603
+#+last_saved: 2026-01-31 16:04
+
+These tags were suggested by Claude after analyzing my DONE and worked-on items for the past year from my org agenda.  See earlier analysis with ChatGPT as well: [[denote:20260126T082635][new workflow - analysis of 2025 aganda to create tags]]
+
+* Denote Tags
+
+| Tag         | Covers                                           |
+|-------------+--------------------------------------------------|
+| finance     | taxes, investments, banking, budgeting, insurance |
+| health      | medical, medications, doctors, Medicare, dental  |
+| travel      | trips, itineraries, bookings                     |
+| home        | house maintenance, repairs, property             |
+| tech        | Emacs, computing, tools                          |
+| writing     | blogging, carnival, newsletter                   |
+| volunteer   | PATC, AT section, trail work                     |
+| vehicle     | car maintenance                                  |
+| planning    | budgets, schedules, workflows                    |
+| people      | relationships, social, church, 1:1 connections   |
+
+* Convention for People
+
+Name in title, not in tag:
+
+#+begin_example
+20250115T103000--lunch-with-bryan__people.org
+20250302T090000--call-with-kent-king__people.org
+20250420T110000--church-small-group__people.org
+#+end_example
+
+Searchable via =denote-link-find-file=, grep, or consult.
+
+* Principles
+
+Based on Karl Voit's tagging guidance:
+- Controlled vocabulary (limited, curated tags)
+- Tags for retrieval, not organization
+- Fewer, broader tags preferred
+- Names/instances go in title or content, not tags
+- Stable over time
+
+* Tags outside basic set
+
+I am using a few tags outside the basic set above.
+
+| Tag       | Covers                                         |
+|-----------+------------------------------------------------|
+| meta      |                                                |
+| public    |                                                |
+
+* Not covered
+
+Here are some things that I think may not be covered well
+
+- hiking - I do a lot of hiking.   I supposed it can go under _travel and maybe _health.  But might be better as it's own thing or under _exercise.
+
+* Conventions for naming
+
+- general to specific :: In general, things in the name will be more general to more specific (just like the dates going from YYYY to MM to DDD), so for example I have
+
+#+begin_example
+20260131T151906--tax25-pnc-growth-1099int__finances.pdf
+20251203T101413--tax25-fauquier-real-estate-tax-reciept-for-december-5__finances.pdf
+#+end_example
+
+All the documents I need for 2025 taxes start with tax25, then who it's from (bank, county), then what it is (1099, tax receipt), then which instance/date if need be to further disambiguate (december-5 because I get county tax receipts twice a year).

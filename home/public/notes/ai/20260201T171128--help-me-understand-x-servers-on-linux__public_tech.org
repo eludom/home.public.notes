@@ -1,0 +1,125 @@
+#+title:      Help me understand X servers on linux
+#+date:       [2026-02-01 Sun 17:11]
+#+filetags:   :public:tech:
+#+identifier:-20260201T171128
+#+last_saved: 2026-02-01 17:18
+
+
+I tend not to pay a lot of attention to what underpins the graphics on linux systems
+beyond choosing, e.g, KDE or xfce.
+
+Tell me what's gone on the last 2 decades with x.org, wayland and other major pieces '
+
+** X Window System / X.org
+
+*X11* (the protocol) dates to 1987. *X.org Server* became the dominant implementation after the XFree86 fork drama (~2004).
+
+Key characteristics:
+- Client-server architecture (apps are clients, display server manages screen)
+- Network-transparent by design
+- Compositing bolted on later (Compiz, KWin, etc.)
+- Root window access → any app can screenshot/keylog others (security issue)
+
+** Wayland
+
+Emerged ~2008-2010 as a ground-up replacement, not a modification.
+
+*Key differences:*
+- Compositor /is/ the display server (no separation)
+- No network transparency by design (security feature)
+- Apps can't snoop on each other
+- Each toolkit talks directly to the compositor
+
+*Adoption timeline:*
+- GNOME: default since ~2021 (GNOME 41)
+- KDE Plasma: usable ~2020, default ~2024
+- Sway: i3-compatible Wayland compositor (popular with tiling WM users)
+
+** Current state (2026)
+
+- *Wayland* is now default on most major distros
+- *XWayland* runs legacy X11 apps under Wayland
+- NVIDIA driver support was the long holdout, now largely resolved
+- Screen sharing, gaming, remote desktop—mostly solved via PipeWire + portals
+
+** Other pieces
+
+- *PipeWire*: replaced PulseAudio/JACK for audio, handles video streams for screen sharing
+- *XDG Desktop Portals*: sandboxed app permissions (file access, screen capture)
+
+* Wayland and no ssh -X ?
+
+Is wayland the reason "ssh -X" seems not to work anymore
+
+Yes, essentially.
+
+*What's happening:*
+
+=ssh -X= forwards X11 protocol traffic. Wayland doesn't speak X11, so there's nothing to forward.
+
+*When it still works:*
+
+If the remote machine runs X.org (or XWayland) /and/ the app is an X11 app, =ssh -X= can still work. But:
+- Your local machine needs an X server running
+- If you're locally on Wayland, you may need XWayland locally too
+- Many apps are now Wayland-native and won't work this way
+
+*Alternatives:*
+
+- *waypipe* — similar to =ssh -X= but for Wayland apps: =waypipe ssh host app=
+- *x11docker* or *distrobox* — containerized X11 environments
+- *VNC/RDP/Sunshine* — full remote desktop
+- Run XWayland explicitly on both ends
+
+*Quick diagnosis:*
+
+#+begin_src bash
+echo $XDG_SESSION_TYPE  # shows "wayland" or "x11"
+#+end_src
+
+If both machines say "wayland" and you're using =ssh -X=, it simply won't work for Wayland-native apps.
+
+* What else should I know about
+What else should I know about, in general, with graphics/UIs on modern Linux systems
+
+** Display Servers & Compositors
+
+You've got the X.org → Wayland transition covered. Just note:
+
+- On Wayland, your "desktop environment" (KDE, GNOME) /is/ the compositor
+- Standalone compositors exist: /Sway/, /Hyprland/ (tiling), /wlroots/-based projects
+- No more separate compositor choice like Compiz days
+
+* Toolkits
+
+The major ones:
+- /GTK/ (GNOME apps) — GTK4 is Wayland-native
+- /Qt/ (KDE apps) — Qt6 Wayland-native
+- /Electron/ — uses Chromium, Wayland support varies by app/flags
+
+Apps built on older toolkit versions may fall back to XWayland.
+
+* Fractional Scaling & HiDPI
+
+Historically painful on Linux. Now:
+- Wayland handles it much better than X11 did
+- Per-monitor scaling actually works
+- Some XWayland apps still look blurry (scaled by compositor)
+
+* GPU Drivers
+
+- /Mesa/: open-source drivers (Intel, AMD, Nouveau for NVIDIA)
+- /NVIDIA proprietary/: historically problematic, now has GBM support for Wayland
+- Check =glxinfo= or =vulkaninfo= to see what's active
+
+* Media & Input Plumbing
+
+- /PipeWire/: unified audio/video streaming (screenshare, OBS, etc.)
+- /libinput/: standard input device handling (touchpads, mice, tablets)
+- /XDG Portals/: how sandboxed/Flatpak apps request permissions
+
+* Flatpak / Snap
+
+Increasingly common app distribution. They run sandboxed, which interacts with:
+- Portals for file/screen access
+- Sometimes need permissions tweaked for hardware access
