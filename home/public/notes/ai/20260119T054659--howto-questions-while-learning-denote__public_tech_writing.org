@@ -1,8 +1,8 @@
 #+title:      HOWTO - questions while learning denote
 #+date:       [2026-01-19 Mon 05:46]
-#+filetags:   :tech:writing:
+#+filetags:   :public:tech:writing:
 #+identifier: 20260119T054659
-#+last_saved: 2026-02-01 17:01
+#+last_saved: 2026-02-02 08:41
 
 
 These are questions I ask while learning/migrating to denote.
@@ -98,81 +98,3 @@ Then link with =[[denote:20260119T054659::#my-heading]]=
 
 The =denote-org-extras-link-to-heading= approach is the most "Denote-native" solution.
 
-* Denote filenames just recreating directories?
-
-Prompt: While I have created a small set of tags for denote (e.g. _finance),
-as I migrate files, I'm finding that I'm doing what looks a little like
-re-creating a directory structure in the file names.  I've consciously chosen
-to name files with elements that are most generic (tax25) to most specific (1099),
-mirroring denotes date conventions YYYY MM DD, etc.   Here are some examples
-
-20260131T163713--tax25-income-etrade-checking-1099__finances.pdf
-20260131T151906--tax25-income-pnc-growth-1099int__finances.pdf
-20260126T115525--tax25-income-gmj-vanguard-brokerage-1099__finances.pdf
-
-Is this a good way to name things in denote or am I just replicating directories with very long filenames?
-
-You're asking a good question, and the honest answer is: *yes, you're somewhat replicating directory hierarchy in filenames*.
-
-But that's not necessarily /wrong/—it depends on your goals.
-
-*The denote philosophy* leans toward:
-- Meaningful titles that describe /what the document is about/
-- Tags for /categories/themes/ that cut across documents
-- Letting the flat structure + search/filtering do the organizational work
-
-*Your current approach* treats the title as a hierarchical path: =tax25 > income > broker > account > form-type=
-
-*Consider instead:*
-#+begin_src 
-20260131T163713--1099-etrade-checking__finances_tax2025.pdf
-#+end_src
-- Title: what it /is/ (1099 from etrade checking)
-- Tags: =_finances=, =_tax2025= (or =_tax25=)
-
-Then you find all 2025 tax docs with tag filtering, not by parsing filenames.
-
-*Questions to ask yourself:*
-1. Do you actually search/filter by those middle elements (income, broker name)?
-2. Could some of those be tags instead?
-3. Does the long prefix help or hinder quick visual scanning?
-
-If you're happy with grep/search on the filenames and it works for your brain, it's fine. But if you're fighting it, lean more on tags.
-
-Prompt 2 - I'm not fighting it.  It does work for they way I think.  I was trying to avoid explosion of tags.
-I guess I was using it as a secondary set of tags, so I might have a file
-
-
-20260131T163713--family-bryan-gift-birthday__people.org
-
-Where I the name of the person (bryan) in the filename.  There might be a lot of people so they don't work as tags.  Here family
-is also working as a more specific pseudo tag within "people", one of my small set of actual tags.
-
-I think this will work for me.  How does it work with denote
-
-Your approach is pragmatic and works fine with denote. You're essentially using:
-
-- *Tags* for broad categories (=_people=, =_finances=)
-- *Title prefixes* for subcategories and specifics that would cause tag explosion
-
-/Denote handles this well because:/
-
-1. *Regex/search works on titles* - =denote-open-or-create=, =consult-notes=, grep, etc. all search the full filename
-2. *You can use =denote-sort-dired=* to group files by title prefix
-3. *Links work regardless* - the ID is what matters for linking
-
-/Potential workflow helpers:/
-
-#+begin_src elisp
-;; Find all family-related people files
-(denote-directory-files "people.*--family")
-
-;; Or in dired, filter with:
-% m family.*__people
-#+end_src
-
-/One minor consideration:/ denote's =denote-keywords= and completion features won't help you with title-embedded categories. You're trading discoverability for simplicity.
-
-If you find yourself wanting completion on "family" or "tax25", you /could/ make them tags and accept the larger tag list—many denote users have 50+ tags and use completion to manage them.
-
-But if search-based workflow suits you, what you're doing is a reasonable hybrid approach.
