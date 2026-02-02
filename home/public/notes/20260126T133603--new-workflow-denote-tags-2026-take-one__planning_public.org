@@ -2,7 +2,7 @@
 #+date:       [2026-01-26 Mon 13:36]
 #+filetags:   :planning:public:
 #+identifier: 20260126T133603
-#+last_saved: 2026-02-02 08:42
+#+last_saved: 2026-02-02 09:12
 
 These tags were suggested by Claude after analyzing my DONE and worked-on items for the past year from my org agenda.  See earlier analysis with ChatGPT as well: [[denote:20260126T082635][new workflow - analysis of 2025 aganda to create tags]]
 
@@ -63,8 +63,8 @@ Here are some things that I think may not be covered well
 - general to specific :: In general, things in the name will be more general to more specific (just like the dates going from YYYY to MM to DDD), so for example I have
 
 #+begin_example
-20260131T151906--tax25-pnc-growth-1099int__finances.pdf
-20251203T101413--tax25-fauquier-real-estate-tax-reciept-for-december-5__finances.pdf
+20260131T151906--tax25-bank-growth-1099int__finances.pdf
+20251203T101413--tax25-county-real-estate-tax-reciept-for-december-5__finances.pdf
 #+end_example
 
 All the documents I need for 2025 taxes start with tax25, then who it's from (bank, county), then what it is (1099, tax receipt), then which instance/date if need be to further disambiguate (december-5 because I get county tax receipts twice a year).
@@ -76,9 +76,9 @@ re-creating a directory structure in the file names.  I've consciously chosen
 to name files with elements that are most generic (tax25) to most specific (1099),
 mirroring denotes date conventions YYYY MM DD, etc.   Here are some examples
 
-20260131T163713--tax25-income-etrade-checking-1099__finances.pdf
-20260131T151906--tax25-income-pnc-growth-1099int__finances.pdf
-20260126T115525--tax25-income-gmj-vanguard-brokerage-1099__finances.pdf
+20260131T163713--tax25-income-bank-checking-1099__finances.pdf
+20260131T151906--tax25-income-bank-growth-1099int__finances.pdf
+20260126T115525--tax25-income-gmj-company-brokerage-1099__finances.pdf
 
 Is this a good way to name things in denote or am I just replicating directories with very long filenames?
 
@@ -95,9 +95,9 @@ But that's not necessarily /wrong/—it depends on your goals.
 
 *Consider instead:*
 #+begin_src 
-20260131T163713--1099-etrade-checking__finances_tax2025.pdf
+20260131T163713--1099-company-checking__finances_tax2025.pdf
 #+end_src
-- Title: what it /is/ (1099 from etrade checking)
+- Title: what it /is/ (1099 from company checking)
 - Tags: =_finances=, =_tax2025= (or =_tax25=)
 
 Then you find all 2025 tax docs with tag filtering, not by parsing filenames.
