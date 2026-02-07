@@ -1,0 +1,92 @@
+#+title:      org-mode day planing with time blocks
+#+date:       [2026-02-03 Tue 09:49]
+#+filetags:   :planning:public:tech:
+#+identifier: 20260203T094929
+
+Borrowing day planning routine from:
+
+https://mentat.za.net/blog/2026/01/27/org-mode-time-blocks/?utm_source=atom_feed
+
+#+last_saved: 2026-02-03 10:20
+
+I use org-mode to outline my day, and have capture templates for each week and each day. For this year, I have a file 2026.org in which I capture all those entries.
+
+The day planner template is most relevant here:
+
+
+Prompt: turn this into an org capture template for me
+
+Here's an org-capture template for your day planner:
+
+#+begin_src elisp
+("d" "Day Planner" entry
+ (file+olp+datetree "~/org/2026.org")
+ "* Day Planner for %<%A, %B %d>
+:PROPERTIES:
+:CREATED: %U
+:END:
+
+** Morning Routine
+- [ ] 
+
+** Tasks for Today
+- [ ] 
+
+** Appointments
+| Time | Event |
+|------+-------|
+|      |       |
+
+** Notes
+
+** End of Day Review
+- What went well:
+- What could improve:
+- Tomorrow's priority:")
+#+end_src
+
+Adjust the file path as needed. This uses =%<%A, %B %d>= for the weekday and date (e.g., "Monday, January 06").
+
+If you want it under a specific week heading instead of datetree, or have a particular file structure, let me know and I can adjust.
+
+#+begin_example
+,** %u
+
+- [ ] Scan [[mu4e:query:maildir:/INBOX flag:flagged][pinned emails]] for new tasks (max 10 mins)
+- [ ] Scan [[https://github.com/notifications][GitHub]] for new tasks (max 10 mins)
+
+,*** Plan
+,**** 
+,**** Lunch + walk <%<%Y-%m-%d %a 13:00-13:45>>
+,**** 
+,**** Tidy up <%<%Y-%m-%d %a 16:45-17:00>>
+
+,*** Notes
+#+end_example
+
+Prompt: I want a capture template for what's in the example above
+
+Here's the capture template:
+
+
+#+begin_src elisp
+
+(add-to-list 'org-capture-templates
+  '("d" "Day Planner" entry
+  (file+olp+datetree "~/org/2026.org")
+  "** %u
+
+- [ ] Scan [[mu4e:query:maildir:/INBOX flag:flagged][pinned emails]] for new tasks (max 10 mins)
+- [ ] Scan [[https://github.com/notifications][GitHub]] for new tasks (max 10 mins)
+
+*** Plan
+**** 
+**** Lunch + walk <%<%Y-%m-%d %a 13:00-13:45>>
+**** 
+**** Tidy up <%<%Y-%m-%d %a 16:45-17:00>>
+
+*** Notes
+"))
+#+end_src
+
+Adjust the file path and key binding as needed. If you want it filed under a specific heading (like the current week), change =file= to =file+olp= with the appropriate outline path.

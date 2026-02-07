@@ -1,0 +1,84 @@
+#+title:      Uses for declarative system configs in NixOS 
+#+date:       [2026-02-06 Fri 10:02]
+#+filetags:   :public:tech:writing:
+#+identifier: 20260206T100227
+#+last_saved: 2026-02-06 16:08
+
+I'm learning [[https://nixos.org/][NixOS]].  It think I'm moving in... 
+
+* After a few hours messing around I have
+- Installed NixOS on an old laptop
+  + biggest problem was having to save the wifi password for "all users" before it would connect
+- Read through enough of the getting started docs to get a clue
+- Learned about the package archive and convinced myself that most/all of what I need is available
+- Got comfortable with =nix-shell=, =nix repl=, =nixos-generate-config=, =run-nixos-vm=, =nixos-rebuild switch=, etc.
+- Built and started two NixOS VMs hosted on the laptop with QEMU.  Painless.
+- Researched options for running a secure VM to isolate sensitive data (probably LUKS) 
+- Learned to update the config on the laptop itself.
+- Started tweaking the config to install things I use
+   
+* What I think this means
+- Switching to NixOS :: I'm migrating to NixOS
+  + after a few years on arch/Manjaro, quite a while on Ubuntu before that, Redhat before that and slackware in the remotest past where linux (and BSD) installs required a stack of floppies.
+- Rational Configs :: I will be able to maintain rational, thought out configs for different machines/tasks
+  + No more accretion of what I felt like installing/trying one day.
+- Testing/building/restoring/chaniging different configs easy :: I can easily have different for, e.g., general use, servers, AI experiments (OpenClaw), sensitive data, cloud hosts, etc. 
+- Low rebuild costs :: The cost to rebuild an environment/system is low
+- RaspberryPi's are back on the menu boys :: I had few failures where the Raspberry Pis lost their config and had to be rebuilt.  It was a pain.  That's not a problem any more.  Rebuilds are easy.
+
+* Thoughts/goals Before spending a few hours playing with NixOs
+** What - Declare minimal set of tools needed for various tasks
+    + planning/general/use/emacs/shell
+    + Managing finances (isolated, minimal config, mostly offline)
+    + Development
+    + Servers
+      + file servers, local git servers, PiHole DNS, AI...
+    + Experimenting with new packages, integration
+      + Experimenting with new packages without having them clutter up my main working area
+      + incorporating new packages in to appropriate environments      
+** Where - Deploy To
+I'm envisioning deployments to:
+- Laptops
+- VMs
+- RaspberryPi
+- Digital Ocean
+  https://usagi.io/articles/2024-04-14-deploying-nixos-to-digital-ocean/
+
+** Why - Benefits
+*** Isolation
++ financial management on, e.g, usually-off VM
++ OpenClaw on it's own raspberry pi playing with the rest of the world
+  https://til.simonwillison.net/llms/openclaw-docker
+*** Not loosing work
+  + I've  had  systems loose their marbles.  It's annoying after spending the time to config. With a nixos config, I can just re-instantiate.
+*** Security
+- Only install minimum tools for the job
+- Keep up to date with new software
+- Wipe and re-install at will
+
+
+* Migrating to NixOS
+
+I am  migrating to  [[https://nixos.org/][NixOS]] after runs with Manjaro/Ubuntu/RedHat/Slackware (pile-o-floppies anyone?).
+
+In a few hours I was able to:
+
+- Install on an old laptop
+- Learn the core tools
+- Understand the philosophy and enough of the config language
+- Spin up a few QUMU VMs running NixOS ... trivial !
+- Started configuring adding packages I use
+
+I've convinced myself that I will gain:
+
+- Reproducible configs :: no more accumulated cruft from random installs
+- Easy rebuilds :: low cost to restore/test/change systems
+- Raspberry Pis are viable again :: rebuilding after failures is trivial now
+
+And that NixOS will do well with:
+
+- Isolated VMs for sensitive tasks (with LUKS)
+- Development environments
+- Servers (Pi-hole, git, AI/OpenClaw)
+- Safe experimentation without polluting my main system(s)
+- Deployments to laptops, VMs, Pis, and cloud.

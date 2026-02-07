@@ -1,0 +1,105 @@
+#+title:      HOWTO - Org-ql for NixOS Package Sets
+#+date:       [2026-02-07 Sat 07:38]
+#+filetags:   :public:tech:
+#+identifier: 20260207T073829
+#+last_saved: 2026-02-07 07:39
+
+I'm going to use this to flesh out what packages get installed on what systems as I migrate to NixOS.
+
+- I'm going to install different classes of systems with different sets of packages.
+- The lists packages are
+- Each system type (finance, general, etc) gets a different intersecting set of packages.
+- This shows how to use org mode nodes with tags and org-ql to do the set logic.
+- The PROPERTIES are unused here, but they could be things like package name under various installers
+or config files needed.
+
+* Packages
+** emacs                                                             :base:
+:PROPERTIES:
+:package: emacs
+:apt: emacs
+:brew: emacs
+:END:
+
+** git                                                               :base:
+:PROPERTIES:
+:package: git
+:apt: git
+:brew: git
+:END:
+
+** firefox                                                          :general:
+:PROPERTIES:
+:package: firefox
+:apt: firefox-esr
+:flatpak: org.mozilla.firefox
+:END:
+
+** libreoffice                                              :finance:general:
+:PROPERTIES:
+:package: libreoffice
+:apt: libreoffice
+:END:
+
+** homebank                                                         :finance:
+:PROPERTIES:
+:package: homebank
+:apt: homebank
+:END:
+
+** keepass                                                  :finance:general:
+:PROPERTIES:
+:package: keepass
+:apt: keepassxc
+:note-finance: use for secrets
+:note-general: use for private passwords
+:END:
+#+end_src
+
+
+* Install org-ql
+#+begin_src elisp
+(use-package org-ql
+  :ensure t)
+#+end_src
+
+#+RESULTS:
+
+* Basic Queries
+
+** Just base packages
+#+begin_src elisp
+  ;; All base packages
+  (org-ql-select "./packages.org"
+    '(tags "base")
+    :action '(org-get-heading t t t t))
+#+end_src
+
+#+RESULTS:
+| emacs | git |
+
+** Finance system
+Finance systems get base packages, general packages and finance specific packages
+#+begin_src elisp
+  ;; Packages needed for BOTH finance and general (intersection)
+  (org-ql-select "./packages.org"
+    '(or (tags "finance") (tags "general") (tags "base"))
+    :action '(org-get-heading t t t t))
+#+end_src
+
+#+RESULTS:
+| emacs | git | firefox | libreoffice | homebank | keepass |
+  
+
+Output as commas instead
+
+#+begin_src elisp
+(string-join
+ (org-ql-select "./packages.org"
+   '(or (tags "base") (tags "finance"))
+   :action '(org-get-heading t t t t))
+ ", ")
+#+end_src
+
+#+RESULTS:
+: emacs, git, libreoffice, homebank, keepass

@@ -1,0 +1,26 @@
+#+last_saved: 2026-02-06 06:53
+
+In emacs magit how do I diff ignoring whitespace o i;
+
+In Magit, you can diff ignoring whitespace in a few ways:
+
+*Temporarily for current diff:*
+- Press =D= to open the diff arguments transient menu
+- Press =-w= to toggle "ignore all whitespace" (or =-b= for "ignore space changes")
+- Then press =d= to show the diff
+
+*For a specific diff command:*
+- =D -w d= — diff with ignore whitespace
+- =D -w s= — show staged changes ignoring whitespace
+
+*The whitespace options:*
+- =-w= (=--ignore-all-space=) — ignore all whitespace
+- =-b= (=--ignore-space-change=) — ignore changes in amount of whitespace
+- =--ignore-blank-lines= — ignore blank line changes
+
+*To set as default*, add to your config:
+#+begin_src elisp
+(setq magit-diff-arguments '("--ignore-all-space"))
+#+end_src
+
+Or use =D= then =C-x C-s= to save current arguments as default.

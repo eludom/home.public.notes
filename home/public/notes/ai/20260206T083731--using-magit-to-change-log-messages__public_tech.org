@@ -1,0 +1,29 @@
+#+title:      magit change log message
+#+date:       [2026-02-06 Fri 08:37]
+#+filetags:   :public:tech:
+#+identifier: 20260206T083731
+#+last_saved: 2026-02-06 08:38
+
+
+
+
+In magit how do you change a log message
+
+In Magit, you can change a commit message using *interactive rebase*:
+
+** For the most recent commit:
+- =c a= (commit amend) — opens the commit message for editing
+
+** For older commits:
+1. =l l= to show the log
+2. Move point to the commit you want to edit
+3. =r i= to start interactive rebase
+4. On the commit line, press =r= to mark it for "reword"
+5. =C-c C-c= to start the rebase
+6. Edit the message when prompted, then =C-c C-c= to save
+
+** Alternative for older commits:
+1. Position on the commit in the log
+2. =r w= (rebase reword) — directly rewords that single commit
+
+*Note:* Changing commit messages rewrites history, so avoid this for commits already pushed to shared branches.

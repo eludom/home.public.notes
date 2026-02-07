@@ -1,0 +1,94 @@
+:      emacsclient -c
+#+title:      HOWTO emacsclient and startup file
+#+date:       [2026-02-06 Fri 07:28]
+#+filetags:   :public:tech:
+#+identifier: 20260206T072853
+#+last_saved: 2026-02-06 07:57
+
+
+* PROMPT 1: emacsclient
+
+My VISUAL and EDITOR environment variables are set to
+
+  emacsclient -c
+
+When I edit my crontab entry with
+
+  crontab -e
+
+emacs starts without my config.  Why?  How can I have it load my emacs config?
+
+The issue is that =emacsclient -c= connects to an existing Emacs server, but if no server is running, it fails or starts a minimal Emacs without your config.
+
+*** Solutions
+
+**** 1. Use =emacsclient -a= (alternate editor)
+
+Set your environment variable to:
+
+#+begin_src bash
+export VISUAL="emacsclient -c -a emacs"
+#+end_src
+
+The =-a emacs= flag means: if no server is running, fall back to starting regular =emacs= (with your config).
+
+**** 2. Better: Use empty string alternate editor
+
+#+begin_src bash
+export VISUAL="emacsclient -c -a ''"
+#+end_src
+
+An empty =-a ''= tells emacsclient to start the Emacs daemon automatically if none is running, then connect to it.
+
+**** 3. Ensure the daemon is always running
+
+Add to your init file or start manually:
+
+#+begin_src elisp
+(server-start)
+#+end_src
+
+Or start the daemon at login:
+
+#+begin_src bash
+emacs --daemon
+#+end_src
+
+*** Recommended Setup
+
+#+begin_src bash
+export VISUAL="emacsclient -c -a ''"
+export EDITOR="$VISUAL"
+#+end_src
+
+This ensures your config loads whether or not a server is already running.
+
+* PROMPT 2: emacs server
+Give me a brief explanation of the emacs daemon
+
+The Emacs daemon is a headless Emacs process that runs in the background, waiting for client connections.
+
+*/ How it works
+
+1. *Start the daemon*: =emacs --daemon= loads your full config once, then detaches from the terminal
+2. *Connect with clients*: =emacsclient -c= opens a new frame connected to the running daemon
+3. *Frames share state*: All frames share buffers, kill ring, variables, etc.
+
+*/ Benefits
+
+- *Instant startup*: No config loading delay when opening files
+- *Persistent state*: Buffers and undo history persist across frames
+- *Single process*: Lower memory usage than multiple Emacs instances
+
+*/ Basic commands
+
+#+begin_src bash
+emacs --daemon          # Start daemon
+emacsclient -c          # Open GUI frame
+emacsclient -t          # Open terminal frame
+emacsclient -e "(save-buffers-kill-emacs)"  # Stop daemon
+#+end_src
+
+*/ Alternative: server-start
+
+Instead of =emacs --daemon=, you can add =(server-start)= to your init file. Your first Emacs instance becomes the server, and subsequent =emacsclient= calls connect to it.

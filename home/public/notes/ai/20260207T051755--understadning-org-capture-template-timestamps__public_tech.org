@@ -1,0 +1,43 @@
+#+last_saved: 2026-02-07 05:17
+
+<%<%Y-%m-%d %a 11:00-11:45>>
+
+In Org mdoe, what is the point of the outer <% ... >
+
+In Org mode, the =<%...%>= syntax you're showing isn't standard Org mode syntax.
+
+What you likely have is:
+
+1. *Standard Org timestamp*: =<%Y-%m-%d %a 11:00-11:45>= - This is a /single/ angle bracket timestamp with a time range.
+
+2. *Active timestamp*: =<2024-01-15 Mon 11:00-11:45>= - single =<>=
+3. *Inactive timestamp*: =[2024-01-15 Mon 11:00-11:45]= - square brackets =[]=
+
+If you're seeing =<%<%Y-%m-%d...>= with nested brackets, it might be:
+- A *template/snippet* (like in =org-capture= or YASnippet) where =%= has special meaning for expansion
+- A formatting string that gets evaluated
+
+Could you share more context about where you encountered this? That would help clarify what the outer wrapper is doing.
+
+It's in a capture template
+
+Ah, that makes sense!
+
+In an Org capture template, =%<...>= is a special escape code that inserts a formatted timestamp using =format-time-string=.
+
+So =%<%Y-%m-%d %a 11:00-11:45>= breaks down as:
+
+- =%<...>= — capture template syntax meaning "format current time"
+- =%Y-%m-%d %a= — the format string (year-month-day weekday)
+- =11:00-11:45= — literal text (the time range, hardcoded)
+
+The result would be something like: =2024-01-15 Mon 11:00-11:45=
+
+If you want the angle brackets for an actual Org timestamp, you'd write:
+#+begin_src 
+<%<%Y-%m-%d %a 11:00-11:45>>
+#+end_src
+
+The outer =<>= become literal angle brackets in the output:
+=<2024-01-15 Mon 11:00-11:45>
+
