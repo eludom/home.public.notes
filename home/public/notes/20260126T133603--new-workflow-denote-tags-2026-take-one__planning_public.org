@@ -2,7 +2,7 @@
 #+date:       [2026-01-26 Mon 13:36]
 #+filetags:   :planning:public:
 #+identifier: 20260126T133603
-#+last_saved: 2026-02-02 09:12
+#+last_saved: 2026-02-09 08:35
 
 These tags were suggested by Claude after analyzing my DONE and worked-on items for the past year from my org agenda.  See earlier analysis with ChatGPT as well: [[denote:20260126T082635][new workflow - analysis of 2025 aganda to create tags]]
 
@@ -20,6 +20,12 @@ These tags were suggested by Claude after analyzing my DONE and worked-on items 
 | vehicle     | car maintenance                                  |
 | planning    | budgets, schedules, workflows                    |
 | people      | relationships, social, church, 1:1 connections   |
+
+* Prefixes
+I use the following prefixes in titles:
+
+| HOWTO - | For HOWTO notes.  Often (these days) AI Chats.
+| CHAT -  | FOr other notes that are partly or wholy AI Chats. 
 
 * Convention for People
 
@@ -46,11 +52,11 @@ Based on Karl Voit's tagging guidance:
 
 I am using a few tags outside the basic set above.
 
-| Tag    | Covers                                |
-|--------+---------------------------------------|
-| meta   | Denote meta notes/denote-links        |
-| public | "learning out loud", publshed on git. |
-|        |                                       |
+| Tag       | Covers                                |
+|-----------+---------------------------------------|
+| meta      | Denote meta notes/denote-links        |
+| public    | "learning out loud", publshed on git. |
+| microblog | For Microblog posts                   |
 
 * Not covered
 
@@ -146,3 +152,88 @@ Your approach is pragmatic and works fine with denote. You're essentially using:
 If you find yourself wanting completion on "family" or "tax25", you /could/ make them tags and accept the larger tag list—many denote users have 50+ tags and use completion to manage them.
 
 But if search-based workflow suits you, what you're doing is a reasonable hybrid approach.
+* Tags for Broader questions?  "HOWTO - " and "CHAT - " prefixes.
+
+Recently, I'm finding myself having conversations with AI to understand things: historical questions, cultural questions, understanding myself, etc.    Here a a few sample topics form my denote notes
+
+question-romans-and-the-number-zero__public.org
+star-trek-the-60s-and-cowboys-and-indians__microblog_public_writing.org
+hubris-journaling-introspection-stuff-that-works__microblog_public_writing.org
+microblog-acquired-podcast-on-the-nfl__public_writing.org
+
+I'm doing this for "How do I do this emacs/linux/web" related questions already and adding a HOWTO to the front of the title (instead of an additional tag)
+
+I'm wondering if I need a new tag or prefix to describe these sorts of AI explortaitons.  Thoughts?  Suggestions?
+
+You've identified a real pattern worth naming. A few options:
+
+*Tag approach:*
+- =inquiry= or =explore= - broad enough for historical, cultural, personal questions
+- =conversation= - emphasizes the AI dialogue aspect
+
+*Prefix approach (like your HOWTO):*
+- =QA-= or =Q-= - parallels HOWTO, signals "I asked about this"
+- =WHY-= or =WHAT-= - more semantic but might get awkward
+
+*Hybrid observation:*
+
+Your HOWTO prefix works because it signals /document type/purpose/ (procedural knowledge). These AI explorations are different—they're more like /inquiry records/ or /understanding attempts/.
+
+Given your existing system:
+- HOWTO = "how to do X" (procedural)
+- New prefix like =INQUIRY-= or =NOTE-= = "understanding X" (conceptual)
+
+Or if you want a tag: =_inquiry= sits nicely alongside your existing set without explosion—it's a /mode of engagement/ rather than a topic.
+
+*Practical test:* How would you search for these later? "Show me all the times I explored a question with AI" suggests a tag. "Show me what I learned about Romans" suggests the topic stays in the title and you grep for it.
+
+Given your preference for title-based specificity + minimal tags, I'd lean toward a prefix like =INQUIRY-= or =QA-= to parallel HOWTO.
+
+What about "Questions" or "Dialog".   I want something that clearly signals what the document is, like a HOWTO, and also the fact that it's an AI dialogue (I do put these in the notes/ai/ directory)
+
+/DIALOG/ works well:
+
+- Clearly signals format/nature of the document (conversation with AI)
+- Parallels HOWTO in being document-type descriptor
+- Doesn't overlap with your existing tags
+- Honest about what it is—you're not claiming these are polished essays
+
+/QUESTION/ is slightly weaker because:
+- Many documents involve questions
+- Doesn't capture the back-and-forth dialogue aspect
+- Your HOWTO docs probably started as questions too
+
+/Example filenames:/
+#+begin_src
+DIALOG-romans-and-the-number-zero__public.org
+DIALOG-star-trek-60s-cowboys-indians__public.org
+DIALOG-hubris-journaling-introspection__public.org
+#+end_src
+
+Pairs naturally with your directory structure (=notes/ai/=) and makes the document type immediately scannable.
+
+/One alternative:/ =ASK-= is shorter and still signals "I asked AI about this"—but DIALOG better captures that it's a conversation record rather than just a query.
+
+Prompt: I almost want "AI" in the prefix, "AI Dialog" or "AI conversation", but that's getting complex.  One word is better.  HOWTO really works.
+
+Given that constraint, consider:
+
+- /CHAT/ - short, clearly implies AI conversation in 2025 context, parallels HOWTO in brevity
+- /ASK/ - very short, but less obviously AI-specific
+
+CHAT feels right:
+- One word
+- Obviously conversational
+- In your =notes/ai/= directory, unambiguous
+- Natural: "my CHAT about Romans" vs "my DIALOG about Romans"
+
+#+begin_src
+CHAT-romans-and-the-number-zero__public.org
+CHAT-star-trek-60s-cowboys-indians__public.org
+HOWTO-denote-rename-files__tech.org
+#+end_src
+
+CHAT and HOWTO pair nicely—both short, both describe document type, both instantly scannable.
+
+
+ME: CHAT it is.

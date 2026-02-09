@@ -2,7 +2,7 @@
 #+date:       [2026-02-06 Fri 10:02]
 #+filetags:   :public:tech:writing:
 #+identifier: 20260206T100227
-#+last_saved: 2026-02-06 16:08
+#+last_saved: 2026-02-07 08:32
 
 I'm learning [[https://nixos.org/][NixOS]].  It think I'm moving in... 
 
@@ -82,3 +82,5 @@ And that NixOS will do well with:
 - Servers (Pi-hole, git, AI/OpenClaw)
 - Safe experimentation without polluting my main system(s)
 - Deployments to laptops, VMs, Pis, and cloud.
+
+* +title: Uses for declarative system configs in NixOS

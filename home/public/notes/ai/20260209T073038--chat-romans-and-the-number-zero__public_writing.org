@@ -1,0 +1,22 @@
+#+title:      CHAT - Romans and the number zero
+#+date:       [2026-02-09 Mon 07:30]
+#+filetags:   :public:writing:
+#+identifier: 20260209T073038
+
+#+last_saved: 2026-02-09 08:36
+
+If ancient Romans did not have the concept 0 mathematically, how would the set up a problem like "Claudius has 3 togas, Julius takes 3.  How many does Claudius have left?"
+
+This is a great question about mathematical history!
+
+The Romans actually could handle this situation practically, even without zero as a number:
+
+1. *They'd describe it as "nothing" or "none"* - using words like /nihil/ or /nullus/. The concept of "having nothing left" existed linguistically, just not as a mathematical digit/placeholder.
+
+2. *They'd avoid the problem structurally* - Roman arithmetic was done with counting boards (abaci) or finger counting. An empty column on an abacus simply had no counters - it wasn't "zero," it was just... empty. The absence was physical, not symbolic.
+
+3. *Practically, this rarely came up in formal mathematics* - Roman numerals were for recording quantities, not computation. You can't write "0" in Roman numerals. They'd just say "Claudius has nothing" or not write anything at all.
+
+The key insight: *zero as a placeholder* (for positional notation like 101) and *zero as a number you can operate on* (3 - 3 = 0) are relatively sophisticated concepts that came to Europe via Indian mathematicians through Arabic transmission around the 12th century.
+
+The Romans could /live with/ emptiness; they just couldn't /calculate with/ it as a number.

@@ -1,4 +1,9 @@
-#+last_saved: 2026-02-06 06:53
+#+title:      HOWTO ignoring whitespace in magit diff
+#+date:       [2026-02-06 Fri 06:53]
+#+filetags:   :public:tech:
+#+identifier: 20260206T065331
+
+#+last_saved: 2026-02-07 08:32
 
 In emacs magit how do I diff ignoring whitespace o i;
 

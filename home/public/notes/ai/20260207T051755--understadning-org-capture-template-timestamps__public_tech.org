@@ -1,4 +1,9 @@
-#+last_saved: 2026-02-07 05:17
+#+title:      Understadning org capture template timestamps
+#+date:       [2026-02-07 Sat 05:17]
+#+filetags:   :public:tech:
+#+identifier: 20260207T051755
+
+#+last_saved: 2026-02-07 08:32
 
 <%<%Y-%m-%d %a 11:00-11:45>>
 
