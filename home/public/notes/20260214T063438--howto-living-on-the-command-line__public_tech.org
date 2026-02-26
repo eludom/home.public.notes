@@ -1,0 +1,39 @@
+#+title:      HOWTO - living on the command line
+#+date:       [2026-02-14 Sat 06:34]
+#+filetags:   :public:tech:
+#+identifier: 20260214T063438
+#+last_saved: 2026-02-14 07:15
+
+"If it requires a GUI, it's the wrong interface"
+
+This is my log of attempts to get rid of the need for GUIs, to include web browsers, phone apps, etc. This lists command line alternatives I'm using (DONE) and particular apps I need to work out.
+
+* DONE Weather - Get local weather
+- State "DONE"       from              [2026-02-14 Sat 06:46]
+#+begin_src bash :results output
+  curl "wttr.in/20187,US?u"
+  #+end_src
+
+  This is a little bit graphic/GUI -- it uses colors, symbols etc to display things in terminal.   Not straight ASCII.
+
+* IN-PROGRESS Mail
+- State "IN-PROGRESS" from              [2026-02-14 Sat 06:47]
+- notmuch
+
+* IN-PROGRESS Command line help
+- Clippia.  Installed once by hand.  Need to re-do, automate re-install procedures.
+* TODO Calendar
+
+* TODO RSS feeds
+* TODO Mastadon
+
+* TODO micro.blog
+
+* TODO org-social
+* TODO "News" headlines
+* TODO web browsing - heuristics to improve eww
+- eww hooks to cut out things that look like menus, headers, footers and un-renderable cruft, e.g. "just find things that look like blocks of text, keep only those and throw them into an org buffer" with functions to toggle.
+* Serach
+- Duckduck.go etc.
+* AI
+- Claude code, etc.

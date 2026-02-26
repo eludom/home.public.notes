@@ -1,0 +1,117 @@
+#+title:      CHAT - orgmode questions
+#+date:       [2026-02-15 Sun 05:44]
+#+filetags:   :public:tech:
+#+identifier: 20260215T054448
+#+last_saved: 2026-02-15 06:59
+
+
+* Automatically adding checkboxes in orgmode
+PROMPT:
+
+In org, if I have a checkblox like this
+
+- [ ] Order more notebooks
+
+When I execute org-meta-return I get
+
+"- "
+
+I want it to also add a new checkbox automatically
+
+- [ ]
+
+  How do I do this?
+
+Add this to your config:
+
+#+begin_src elisp
+(setq org-list-automatic-rules '((checkbox . t)))
+#+end_src
+
+Or if that doesn't work (depends on your Org version), use:
+
+#+begin_src elisp
+(defun my/org-meta-return-checkbox ()
+  "Insert new item with checkbox if current item has one."
+  (interactive)
+  (org-meta-return)
+  (when (save-excursion
+          (forward-line -1)
+          (org-at-item-checkbox-p))
+    (insert "[ ] ")))
+
+(with-eval-after-load 'org
+  (define-key org-mode-map (kbd "M-RET") #'my/org-meta-return-checkbox))
+#+end_src
+
+Alternatively, try =C-u M-RET= which should insert a checkbox item when you're on a checkbox line in most Org versions.
+
+MY reply
+
+(checkbox . t) is set
+C-u M-RET inserts "*** " headings, not another checkbox list 
+
+Try =C-S-RET= (org-insert-todo-heading) — that won't work for checkboxes either.
+
+For plain list checkboxes, use:
+
+=M-S-RET= (org-insert-todo-heading-respect-content)
+
+If that still doesn't work, the custom function I provided is your best bet. The built-in behavior varies by Org version and context.
+
+Which Org version are you running? (=M-x org-version=)
+
+My response:
+
+Org mode version 9.7.39 (9.7.39-b7bc0ed @ /home/gmj/.emacs.d/elpa/org-9.7.39/)
+
+ALT-SHIFT-RETURN works
+
+Great! =M-S-RET= is the answer then.
+
+To make it easier to remember:
+
+- =M-RET= — new list item (no checkbox)
+- =M-S-RET= — new item with checkbox (when on a checkbox line)
+
+You could also rebind =M-RET= to automatically do the right thing if you prefer:
+
+#+begin_src elisp
+(with-eval-after-load 'org
+  (define-key org-mode-map (kbd "M-RET") #'org-insert-todo-heading))
+#+end_src
+* git-auto-commit-mode save all types of files
+
+Right now, I have
+
+(use-package git-auto-commit-mode
+  :ensure t
+  )
+
+(add-hook 'org-mode-hook #'git-auto-commit-mode)
+
+Which auto commits org files.  I want to auto-commit all files if they are already under git control.  What changes do I need
+
+You can use =after-save-hook= to enable auto-commit for all files under git control:
+
+#+begin_src elisp
+(use-package git-auto-commit-mode
+  :ensure t
+  :hook (after-save . (lambda ()
+                        (when (and (buffer-file-name)
+                                   (vc-backend (buffer-file-name)))
+                          (git-auto-commit-mode 1)))))
+#+end_src
+
+Or more simply, you can enable it globally and let the package handle non-git files gracefully:
+
+#+begin_src elisp
+(use-package git-auto-commit-mode
+  :ensure t
+  :config
+  (setq-default gac-automatically-push-p nil) ; optional: set to t if you want auto-push
+  :hook (prog-mode . git-auto-commit-mode)
+  :hook (text-mode . git-auto-commit-mode))
+#+end_src
+
+The first approach is cleaner as it checks if the file is actually under version control before enabling the mode.

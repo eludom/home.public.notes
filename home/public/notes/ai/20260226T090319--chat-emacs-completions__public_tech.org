@@ -1,0 +1,99 @@
+#+title:      CHAT emacs completions
+#+date:       [2026-02-26 Thu 09:03]
+#+filetags:   :public:tech:
+#+identifier: 20260226T090319
+#+last_saved: 2026-02-26 09:53
+
+This is my February 2025 Emacs Carnival submission.
+
+I guess I should have read 
+[[https://jneidel.com/][jneidel's]] excellent [[https://jneidel.com/guide/emacs-completion/][Guide to Modern Emacs Completion: vertico, corfu & friends]] first :-)
+
+* My Completion Problem
+In my latest emacs bankruptcy I borrowed several completion package ?[[https://protesilaos.com/emacs/dotemacs#h:15edf2c3-4419-4101-928a-6e224958a741][from
+protos' config]]? without really understanding them. They work great. But I don't
+fully understand them. But then I don't fully understand a lot of things I use...
+
+I ran into a problem with denote-dired completions in that if typed "em" and "_statements" was in the completion list, it always used that.  What if I want to search for both "themes" and "statements"?
+
+
+* My Completion Solution
+Turns out *=C-u RET=* -  submits the literal input.
+
+* Recording my AI interactions (CHATs) as howto doducments
+
+This file is a general example of a way I'm using AI, in this case Claude via gptel.
+I enter prompts, sometimes a series of them to figure out what I need to know, save it
+in my denote directory (=~/notes/ai= in this case) then its there if I need to look at it again, or ask follow-up questions, or post it to a git repo so other people can see it.
+
+It's kinda like talking to someone over the cubical wall.
+
+It sure beats =man(1)= pages.
+
+
+** Prompt
+I' using the following emacs completion packages
+
+**** Configure the minibuffer and completions
+#+begin_src emacs-lisp
+(use-package vertico
+  :ensure t
+  :hook (after-init . vertico-mode))
+
+(use-package marginalia
+  :ensure t
+  :hook (after-init . marginalia-mode))
+
+(use-package orderless
+  :ensure t
+  :config
+  (setq completion-styles '(orderless basic))
+  (setq completion-category-defaults nil)
+  (setq completion-category-overrides nil))
+
+(use-package savehist
+  :ensure nil ; it is built-in
+  :hook (after-init . savehist-mode))
+
+(use-package corfu
+  :ensure t
+  :hook (after-init . global-corfu-mode)
+  :bind (:map corfu-map ("<tab>" . corfu-complete))
+  :config
+  (setq tab-always-indent 'complete)
+  (setq corfu-preview-current nil)
+  (setq corfu-min-width 20)
+
+  (setq corfu-popupinfo-delay '(1.25 . 0.5))
+  (corfu-popupinfo-mode 1) ; shows documentation after `corfu-popupinfo-delay'
+
+  ;; Sort by input history (no need to modify `corfu-sort-function').
+  (with-eval-after-load 'savehist
+    (corfu-history-mode 1)
+    (add-to-list 'savehist-additional-variables 'corfu-history)))
+    #+end_src
+
+When I run denote-dired it asks me for the REGEXP to match and gives me a recent list of completions below.  I can use arrows to select or type a substring to pick one.    Which packages are giving me those completion lists?     When I type a substring for something that has a completion, say, "em" when "_statements" is in the completion list, and then hit return it uses "_statements".  This is usually what I want.   But sometimes I want to type in a string to match, e.g1. "em" to match both "_statements" and "them", but I cant figure out how to short circuit the use of the completion.
+
+** Response
+Great question! Let me break this down:
+
+*** Which packages provide the completion list?
+
+- *Vertico* - displays the vertical completion list in the minibuffer
+- *Orderless* - provides the fuzzy/substring matching (so "em" matches "_stat*em*ents")
+- *Marginalia* - adds the annotations (extra info) next to completion candidates
+- *Savehist* - remembers your recent selections and sorts them to the top
+
+*** How to submit your literal input instead of the selected completion
+
+You have a few options:
+
+1. *=M-RET=* (or =vertico-exit-input=) - submits exactly what you typed, ignoring any selected candidate
+
+2. *=C-u RET=* - also submits the literal input
+
+3. *Move to no selection first* - press =C-p= (up) until nothing is selected, then =RET=
+
+So in your example: type "em", then press =M-RET= to submit the literal string "em" as your regexp, which will match both "_statements" and "them".
+

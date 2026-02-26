@@ -2,7 +2,9 @@
 #+date:       [2026-02-09 Mon 08:37]
 #+filetags:   :microblog:public:writing:
 #+identifier: 20260209T083723
-#+last_saved: 2026-02-09 12:34
+#+last_saved: 2026-02-10 07:31
+#+options: toc:nil html-postamble:nil
+#+options: author:nil date:nil creator:nil
 
 In the 18 years I spent section hiking the Appalachian Trail I kept running into "Echos of Earl".
 Earl Shaffer was the first-ever AT thru-hiker, completing the trail in 1948.  In 1998 he came through on his third and final thru-hike at the age of 79.  Ten years later I started my section hike.  I ran into several people who knew Earl or had met him on his final thru-hike.
@@ -16,7 +18,7 @@ These are the verbal flotsam and jetsam of a hike that I picked up decades after
 In 2020 I spent several nights at the "Laughing Heart" hostel in Hot Springs, North Carolina.
 The caretakers at the time were "Tigger"and "Chuck Norris".  "Chuck" told me that he had been hiking (thru-hiking I think) in Shenandoah National Park and came across Earl at Dark Hollow Falls near Big Meadows.  IIRC Chuck said he had a crowd around him.   This might have been because his hike was getting national attention (more on that later) or just because Dark Hollow Falls is popular and not too difficult.  It's slightly off the AT. 
 
-** Bob Peoples, Kincora Hostel,
+** Bob Peoples, Kincora Hostel
 In 2018 I stayed at Bob People's "Kincora" Hostel in Tennessee.  Again, IIRC, 1998 was about the first year Bob and his wife were welcoming hikers.  Bob related a few stories about Earl on his final "long cruise".  In one he said Earl had a loaf of Wonder Bread as part of his food.  Earl sat "right there" balling up the slices to carry out: "Same nutrition, less space".  Bob said he hiked with Earl some on that trip.
 
 ** Shuttle Driver, Harpers Ferry
@@ -39,7 +41,7 @@ I'm pretty sure there were [[https://www.outdoors.org/resources/amc-outdoors/his
 
 In '98 as Earl was coming through southern Maine he based himself out of "The Cabin".   Honey and her husband "Bear" would shuttle him back each night.  His hike was apparently national news.   Honey told me that one day she went up into the Bigelow Range (might have the range wrong) twice in one day with a CBS camera crew looking for Earl.   The picture at the top of this blog post is of Earl seated in the living room of "The Cabin" playing guitar seated next to Chester Dziengelewski,the first ever SOBO (Southbound) thru-hiker.   When Earl died they bought some of his furniture at the estate sale.  Some of it was in use in their downstairs hostel.
 
-** Sugarfoot, somewhere in southern Maine
+** Sugarfoot, somewhere in southern Maine[fn:1]
 I've hiked with "[[https://www.trailjournals.com/sugarfoot][Sugarfoot]]" on part of a few of his attempts to thru-hike.   He tells me he ran into Earl in 98 in southern Maine.   Earl was hiking by himself at the time, despite the fact that he had a hiking partner for some/most of that hike (being out there alone at 79 may not be the wisest move ... Ken :-))
 To hear Sugarfoot relate it, Earl did nothing but complain and was not pleasant to be around.
 
@@ -51,4 +53,11 @@ So maybe he was having a bad day or maybe the years had taken their toll as they
 
 The trail is an intensely social place.   Each year as a new class of would-be thru-hikers works it's way north or south there is a grapevine fueled by word of mouth, log book entries at the shelters, in hostels and more recently texting, various apps and web sites and the like.   Each year as a new class of hikers starts, the old stories are mostly gone and new stories are being made.  I found it interesting that 10 to 28 years on I was still able to pick up oral tradition from a man who first traversed the trail in 1948.   It's the stories that connect us.  It's the stories we share.  Earl's story was foundational for the AT and his memory lives on.
 
+* Footnotes
 
+[fn:1] Sugarfoot informs me "I was southbounding Vermont and was nearly out of that ravine when Earl in pith helmet started down. I greeted him and we sat down on facing rocks about
+three feet apart. It started to rain lightly. I asked if he was going to put anything on. He answered, “Na, that’s for sissies.”... It started to rain
+harder, a real frog drowner. We couldn’t see each other and still he sat. Eventually he broke it off. I finished with the rocks and put on my rain suit ...
+His biggest complaints were the rerouting of the trail away from towns and that no one wanted to hike with him."
+For context, the hill in question was the last two miles downhill (NOBO) to Route 9 by Burlington, VT.  I (George) hiked that last year.  It's nasty at the bottom.  Rocks.  Even with poles and no rain I was worried about breaking a leg for
+the last mile or so.  Earl was about to come down that.  In the rain.  Without poles.   At 79.  Yikes !!!

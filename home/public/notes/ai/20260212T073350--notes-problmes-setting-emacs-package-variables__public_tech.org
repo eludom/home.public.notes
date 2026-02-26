@@ -1,0 +1,71 @@
+#+title:      Notes - problmes setting emacs package variables
+#+date:       [2026-02-12 Thu 07:33]
+#+filetags:   :public:tech:
+#+identifier: 20260212T073350
+
+#+begin_src elisp
+#+last_saved: 2026-02-12 07:40
+
+  (use-package git-auto-commit-mode
+    :ensure t
+    )
+
+  (setq gac-debounce-interval 15)
+
+#+end_src
+
+In my emacs config startup file ge.org, I'm seeing it getting compiled to ge.el
+but gac-debounce-interval remains the default value of 0 after startup.
+There is nothing in custom.el setting it.    git-aut-commit-mode has not been updated in 4 years.
+Clues
+
+The issue is that =gac-debounce-interval= is being set *before* =git-auto-commit-mode= is loaded, so the variable doesn't exist yet (or gets overwritten when the package loads).
+
+*Solutions:*
+
+1. *Use =:custom= in use-package:*
+#+begin_src elisp
+(use-package git-auto-commit-mode
+  :ensure t
+  :custom
+  (gac-debounce-interval 15))
+#+end_src
+
+2. *Use =:config= to set after loading:*
+#+begin_src elisp
+(use-package git-auto-commit-mode
+  :ensure t
+  :config
+  (setq gac-debounce-interval 15))
+#+end_src
+
+3. *Use =setopt= or =customize-set-variable=* (if it's a defcustom):
+#+begin_src elisp
+(use-package git-auto-commit-mode
+  :ensure t)
+
+(customize-set-variable 'gac-debounce-interval 15)
+#+end_src
+
+Only the third option works.  Is there something that has changed in the last 4 year in  use-package and how it handles (or does not) handle setting variables with older packages via :custom and :config?
+
+No, =use-package= hasn't changed in a way that would break =:custom= or =:config= for older packages. The behavior you're seeing suggests something else is going on.
+
+*Likely culprits:*
+
+1. *Deferred loading*: =git-auto-commit-mode= is a minor mode with no commands you'd typically call interactively, so =use-package= may defer loading indefinitely. Try:
+   #+begin_src elisp
+   (use-package git-auto-commit-mode
+     :ensure t
+     :demand t  ; force immediate loading
+     :custom
+     (gac-debounce-interval 15))
+   #+end_src
+
+2. *Check if it's actually loading*: Add =:init (message "gac loading...")= and =:config (message "gac loaded, interval=%s" gac-debounce-interval)= to see what's happening.
+
+3. *Something else resetting it*: After startup, run =M-x describe-variable RET gac-debounce-interval RET= — it will show where the variable was last set.
+
+*Why =customize-set-variable= works*: It registers the setting in a way that persists across package loads and handles defcustom setters properly.
+
+The most likely issue is that without =:demand t= or a =:hook=/=:bind=, the package never actually loads during init, so =:config= never runs.

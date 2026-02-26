@@ -1,0 +1,409 @@
+#+title:      CHAT - NixOS install questions
+#+date:       [2026-02-10 Tue 08:36]
+#+filetags:   :public:tech:
+#+identifier: 20260210T083624
+#+last_saved: 2026-02-14 11:23
+
+
+This is a series of questions to Claude during NixOS installs
+
+
+
+* Packages to install 
+On NixOS the following commands are not installed.  How do I find which packages I need to install to enable these commands: openssh
+bind
+wget
+plocate
+zip
+unzip
+lsof
+ispell
+
+Show less
+6:34 AM
+
+Identified NixOS package lookup methods and mapped commands to packages
+
+
+
+
+
+On NixOS, you can find which packages provide specific commands using these methods:
+
+Method 1: nix-locate (recommended)
+First install nix-index:
+#+begin_src bash
+nix-shell -p nix-index
+nix-index  # builds the database (takes a few minutes first time)
+#+end_src
+
+Then search for commands:
+#+begin_src bash
+nix-locate --top-level --whole-name --type x --type s bin/openssh
+#+end_src
+
+Method 2: Online search
+Visit https://search.nixos.org and search for the command name.
+
+Your specific packages
+Here are the packages for your commands:
+
+Command	Package
+openssh	openssh
+bind	bind
+wget	wget
+plocate	plocate
+zip	zip
+unzip	unzip
+lsof	lsof
+ispell	ispell
+Installing them
+Add to your configuration.nix:
+#+begin_src nix
+environment.systemPackages = with pkgs; [
+openssh
+bind
+wget
+plocate
+zip
+unzip
+lsof
+ispell
+];
+#+end_src
+
+Then rebuild:
+#+begin_src bash
+sudo nixos-rebuild switch
+#+end_src
+
+Temporary installation (for testing)
+#+begin_src bash
+nix-shell -p openssh bind wget plocate zip unzip lsof ispell
+#+end_src
+
+* Rebuild and switch
+then how do I rebuild the system and switch
+
+6:41 AM
+
+Identified NixOS rebuild request and formatted response appropriately
+
+
+To rebuild and switch to your new NixOS configuration:
+
+#+begin_src bash
+sudo nixos-rebuild switch
+#+end_src
+
+What this does
+Builds the new system configuration
+Activates it immediately
+Sets it as the default boot option
+Other useful rebuild commands
+Command	What it does
+sudo nixos-rebuild switch	Build, activate, and set as boot default
+sudo nixos-rebuild boot	Build and set as boot default (active on reboot)
+sudo nixos-rebuild test	Build and activate temporarily (reverts on boot)
+sudo nixos-rebuild build	Just build, don't activate
+sudo nixos-rebuild switch --upgrade	Also upgrade channel packages
+Rollback if something breaks
+#+begin_src bash
+sudo nixos-rebuild switch --rollback
+#+end_src
+
+Or at boot, select a previous generation from the bootloader menu.
+
+Check what would change (dry-run)
+#+begin_src bash
+sudo nixos-rebuild dry-build
+#+end_src
+
+* Removing packages
+If I remove a package from configure.nix and rebuild will it be uninstalled?
+
+6:47 AM
+
+Unpacked NixOS removal mechanics and garbage collection nuances
+
+
+
+Yes, removing a package from configuration.nix and rebuilding will remove it from your system profile.
+
+What happens
+#+begin_src bash
+
+Remove package from environment.systemPackages
+Then:
+sudo nixos-rebuild switch
+#+end_src
+
+Package is removed from your PATH immediately
+Package is no longer available in your system
+Old system generations still reference it (for rollback)
+But the store remains
+The package files stay in /nix/store until garbage collection:
+
+#+begin_src bash
+
+Remove unreferenced packages from /nix/store
+sudo nix-collect-garbage
+
+Also delete old generations (more aggressive)
+sudo nix-collect-garbage -d
+
+Or delete generations older than N days
+sudo nix-collect-garbage --delete-older-than 30d
+#+end_src
+
+Check disk usage
+#+begin_src bash
+
+See what would be deleted
+nix-store --gc --print-dead
+
+See store size
+du -sh /nix/store
+#+end_src
+
+Summary
+Removing from configuration.nix + rebuild = immediately unavailable
+Garbage collection = actually freed from disk
+
+* Are these packages available or do they have wrong names?
+I want to install these packags on nix-os.   Are any of the package names wrong or not avalable | bash | git | stow | emacs | ed | keepassxc | notmuch | offlineimap | zen | chromium | brave | libreoffice | hplip | simple-scan | sane-backends | ghostscript | enscript | openssh | bind | nmap | curl | wget | rsync | plocate | imagemagick | eog | gthumb | mpv | zip | unzip | python3 | python-pip | pipx | python-pylint | python-flake8 | base-devel | shellcheck | hugo | qemu | quickemu | edk2-ovmf | swtpm | protonvpn-gui | samba | cifs-utils | python-openai | claude-code | lsof | xclip | pass | gpg | ispell |
+
+7:01 AM
+
+Audited package names against NixOS conventions and identified discrepancies
+
+
+Several package names need to be adjusted for NixOS. Here are the issues:
+
+Packages that need different names
+Your name	NixOS name	Notes
+python-pip	(included with python3)	pip comes with python3
+python-pylint	python3Packages.pylint	
+python-flake8	python3Packages.flake8	
+base-devel	(not needed)	Arch meta-package, no equivalent
+edk2-ovmf	OVMF or OVMFFull	
+python-openai	python3Packages.openai	
+gpg	gnupg	
+zen	zen-browser	If you mean Zen Browser
+eog	gnome.eog	GNOME package
+simple-scan	gnome.simple-scan	GNOME package
+Packages not in nixpkgs
+Package	Status
+claude-code	Not in nixpkgs, install via npm or download
+Corrected configuration.nix snippet
+#+begin_src nix
+environment.systemPackages = with pkgs; [
+bash git stow emacs ed keepassxc notmuch offlineimap
+zen-browser chromium brave libreoffice hplip
+gnome.simple-scan sane-backends ghostscript enscript
+openssh bind nmap curl wget rsync plocate
+imagemagick gnome.eog gthumb mpv zip unzip
+python3 pipx shellcheck hugo qemu quickemu
+OVMF swtpm protonvpn-gui samba cifs-utils
+lsof xclip pass gnupg ispell
+python3Packages.pylint
+python3Packages.flake8
+python3Packages.openai
+];
+#+end_src
+
+For claude-code
+Install separately:
+#+begin_src bash
+npm install -g @anthropic-ai/claude-code
+#+end_src
+
+* download buffer is full
+
+What does this mean during NixOS install?
+ 
+copying path '/nix/store/99lww24b77mfla50r12157zvb8g9w797-mpv-0.41.0-dev' from 'https://cache.nixos.org'...
+warning: download buffer is full; consider increasing the 'download-buffer-size' setting
+
+This warning means the download buffer (which temporarily holds data during package downloads) is filling up faster than the data can be written to disk.
+
+*Common causes:*
+- Slow disk I/O (especially on USB drives or older SSDs)
+- Fast network connection outpacing disk write speed
+
+*Quick fixes:*
+
+1. *Usually safe to ignore* - the install will continue, just slightly slower
+
+2. *If you want to suppress it*, you can increase the buffer size:
+   #+begin_src bash
+   export NIX_CONFIG="download-buffer-size = 134217728"
+   #+end_src
+   (This sets it to 128MB instead of the default)
+
+3. *Or add to your nix.conf:*
+   #+begin_src 
+   download-buffer-size = 134217728
+   #+end_src
+
+The install should complete fine despite this warning—it just means Nix is throttling downloads to let disk writes catch up.
+
+
+** Errors to tty and stdout
+
+I want the output of the echo command to go to both the logfile and the terminal when running this script.   shellcheck complains.  Is there a better way ?
+
+ In orgwatch.sh line 13:
+echo "--- Orgwatch $(date) ---" |& tee /dev/tty >> "${LOGFILE}"
+                                   ^--------------------------^ SC2129 (style): Consider using { cmd1; cmd2; } >> file instead of individual redirects.
+
+
+The shellcheck warning is about style, but =|& tee /dev/tty= is also problematic—=|&= pipes stderr too, which isn't needed for =echo=.
+
+*Better approaches:*
+
+1. *Simple function:*
+   #+begin_src bash
+   log() {
+       printf '%s\n' "$*" | tee -a "${LOGFILE}"
+   }
+   
+   log "--- Orgwatch $(date) ---"
+   #+end_src
+
+2. *Using tee directly (no /dev/tty needed):*
+   #+begin_src bash
+   echo "--- Orgwatch $(date) ---" | tee -a "${LOGFILE}"
+   #+end_src
+   =tee= already outputs to stdout (your terminal) and appends to the file with =-a=.
+
+3. *If you need to redirect multiple lines:*
+   #+begin_src bash
+   {
+       echo "--- Orgwatch $(date) ---"
+       echo "Another line"
+   } | tee -a "${LOGFILE}"
+   #+end_src
+
+The =/dev/tty= trick is only needed if stdout has been redirected elsewhere—if you're just running the script normally, =tee -a= handles both terminal and file output.
+
+* NixOS keeps suspending even while I'm working
+
+I'm ssh(1)ed into a NixOS laptop.  It keeps suspending even though I'm activly working on a login shell (ssh).
+How do I prevent that ?
+
+Add this to your NixOS configuration:
+
+#+begin_src nix
+services.logind.lidSwitchExternalPower = "ignore";
+services.logind.extraConfig = ''
+  IdleAction=ignore
+'';
+#+end_src
+
+Or for a quick temporary fix without rebuilding:
+
+#+begin_src bash
+systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target
+#+end_src
+
+To unmask later:
+
+#+begin_src bash
+systemctl unmask sleep.target suspend.target hibernate.target hybrid-sleep.target
+#+end_src
+
+If you're using GNOME or another DE, power management settings there may also override logind.
+** What do these trigger on?  Would it be possible to trigger on the fact that I'm active in a shell
+
+The logind idle detection only monitors local input devices (keyboard, mouse, touchpad)  it has no awareness of SSH activity or shell usage.
+
+*To trigger on SSH sessions*, you can use this in your config:
+
+#+begin_src nix
+services.logind.extraConfig = ''
+  IdleAction=ignore
+  IdleActionSec=30min
+  InhibitDelayMaxSec=5
+'';
+
+# Prevent suspend when SSH sessions are active
+systemd.sleep.extraConfig = ''
+  AllowSuspend=yes
+'';
+#+end_src
+
+But the real solution is *systemd-inhibit*. Add this to your shell login:
+
+#+begin_src bash
+# In ~/.bash_profile or equivalent on the NixOS machine
+if [[ -n "$SSH_CONNECTION" ]]; then
+  exec systemd-inhibit --what=idle:sleep --who="SSH session" --why="Remote user active" --mode=block "$SHELL"
+fi
+#+end_src
+
+This creates an inhibitor lock that blocks suspend for the duration of your SSH session.
+
+*Check current inhibitors:*
+
+#+begin_src bash
+systemd-inhibit --list
+#+end_src
+
+You can also run a single command with inhibit:
+
+#+begin_src bash
+systemd-inhibit --what=idle:sleep sleep 3600  # block for 1 hour
+#+end_src
+
+** .bashrc not running
+On NixOS my login shell is bash but it's not running my ~/.bashrc.
+How do I fix that ?
+
+Bash only sources =~/.bashrc= for *interactive non-login shells*. SSH typically starts a *login shell*, which reads =~/.bash_profile= or =~/.profile= instead.
+
+*Solution:* Create or edit =~/.bash_profile=:
+
+#+begin_src bash
+[[ -f ~/.bashrc ]] && source ~/.bashrc
+#+end_src
+
+Alternatively, on NixOS you can manage this declaratively:
+
+#+begin_src nix
+programs.bash.enable = true;
+programs.bash.bashrcExtra = ''
+  # your bashrc content here
+'';
+#+end_src
+
+* /usr/bin/env
+On systems I've been using a lot of things tend to be in /bin or /usr/bin, e.g. /usr/bin/ssh-agent, but on NixOS it is in places like /run/current-system/sw/bin/ssh-agent
+
+I think this means I'm going to have to change most of my scripts to things like
+
+  /usr/bin/ssh-agent
+
+  to
+
+  /usr/bin/env ssh-agent
+
+Is this the right way to do it?  Will they keep working in non NixOS environments, and are there security issue
+
+Yes, using =/usr/bin/env ssh-agent= is the standard portable approach and will work on both NixOS and traditional Linux/Unix systems.
+
+*Security considerations:*
+
+The main concern is that =env= searches =$PATH=, so a malicious binary earlier in the path could be executed instead. This matters most for:
+- Setuid scripts (don't use =env= in these)
+- Scripts run by privileged users in untrusted environments
+
+For typical user scripts, this is generally acceptable and widely used (e.g., =#!/usr/bin/env python3= is ubiquitous).
+
+*Alternatives on NixOS:*
+
+If you want to keep hardcoded paths, you can also use =/run/current-system/sw/bin/= in NixOS-specific scripts, or better yet, let Nix manage the shebang by wrapping scripts with =makeWrapper= or =substituteAll= in your Nix derivationsthis patches in the exact Nix store path at build time.
+
+But for portable personal scripts, =/usr/bin/env= is the pragmatic choice.
+
+  

@@ -1,0 +1,11 @@
+#+title:      HOWTO - Smartphone Annoyances and Avoidance
+#+date:       [2026-02-14 Sat 07:41]
+#+filetags:   :public:tech:
+#+identifier: 20260214T074114
+#+last_saved: 2026-02-14 07:44
+
+
+These are notes-to-self about smart-phone annoyances and workarounds.
+
+* TODO ANNOYANCE - Gemini/Assistant listening to my podcasts
+Yesterday I was listening to a podcast in the car on the speakers.  Apparently Google Gemini/Assistant/whatever was listening and kept butting in with unhelpful interruptions about what I was listening to (history).  Just give me a frickn MP3 player and go away.

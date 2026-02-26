@@ -1,0 +1,193 @@
+#+title:      CHAT - automatic git commit
+#+date:       [2026-02-12 Thu 04:34]
+#+filetags:   :public:tech:
+#+identifier: 20260212T043418
+#+last_saved: 2026-02-12 06:36
+
+
+* Prompt 1: git auto commit in emacs
+In emacs, how can I do an automatic git commit when I save files? 
+
+You can use =after-save-hook= to trigger a git commit. Here are a few approaches:
+
+** Simple approach with a custom function
+
+#+begin_src elisp
+(defun auto-git-commit ()
+  "Automatically commit the current file."
+  (when (and (buffer-file-name)
+             (vc-git-root (buffer-file-name)))
+    (let ((default-directory (vc-git-root (buffer-file-name))))
+      (shell-command (format "git add %s && git commit -m 'Auto-commit: %s'"
+                             (shell-quote-argument (buffer-file-name))
+                             (file-name-nondirectory (buffer-file-name)))))))
+
+(add-hook 'after-save-hook #'auto-git-commit)
+#+end_src
+
+** Using git-auto-commit-mode (recommended)
+
+Install the =git-auto-commit-mode= package from MELPA:
+
+#+begin_src elisp
+(use-package git-auto-commit-mode
+  :ensure t)
+#+end_src
+
+Then enable it per-file with a local variable:
+
+#+begin_src 
+# Local Variables:
+# git-auto-commit-mode: t
+# End:
+#+end_src
+
+Or enable for specific modes:
+
+#+begin_src elisp
+(add-hook 'org-mode-hook #'git-auto-commit-mode)
+#+end_src
+
+You can customize the commit message:
+
+#+begin_src elisp
+(setq gac-automatically-push-p t)  ; also push automatically
+(setq gac-default-message "Auto-save")
+#+end_src
+
+The =git-auto-commit-mode= package is more robust and handles edge cases better than a simple hook.
+
+
+*** What are the downsides of doing this?
+
+** Downsides of automatic git commits
+
+*/ Commit history noise
+- Creates many small, granular commits with generic messages
+- Makes =git log= harder to read and navigate
+- Difficult to understand project evolution at a glance
+- =git blame= becomes less useful
+
+*/ Commits incomplete work
+- May commit broken or half-finished code
+- Harder to maintain a "clean" history where each commit represents a logical change
+- Violates the principle of atomic commits
+
+*/ Repository bloat
+- More commits means more objects in =.git=
+- Can slow down operations on large repos over time
+
+*/ Collaboration issues
+- If auto-pushing, teammates see constant stream of WIP commits
+- Messy history harder to review in PRs
+- Rebasing/squashing becomes necessary more often
+
+*/ Loss of intentionality
+- Commit messages lose meaning
+- You stop thinking about what constitutes a "change"
+- Can develop bad habits for projects where it matters
+
+**** When it makes sense anyway
+- Personal notes/org files (like a wiki or journal)
+- Dotfiles you want versioned but don't care about history
+- Solo projects where you value backup over clean history
+- When combined with periodic squashing
+
+*** Can I later combine commits and add a single commit message?
+
+Yes, use *interactive rebase* to squash commits:
+
+#+begin_src bash
+git rebase -i HEAD~5  # combine last 5 commits
+#+end_src
+
+In the editor, change =pick= to =squash= (or =s=) for commits you want to combine:
+
+#+begin_src 
+pick abc1234 auto-commit
+squash def5678 auto-commit
+squash ghi9012 auto-commit
+#+end_src
+
+Save, then write your new unified commit message.
+
+*Other options:*
+
+- =git reset --soft HEAD~5 && git commit -m "Your message"= — faster for simple cases
+- =git merge --squash= — when merging branches
+
+In *Magit*: =r i= (rebase interactive), mark commits with =s= to squash, then =C-c C-c=.
+
+*** What repo will be used?
+Will it be the one in the directory with the file or the first one in it's tree of parents with a git repo?
+
+Git uses the first =.git= directory found by walking up the directory tree from the file's location.
+
+So if you save =/home/user/projects/myapp/src/lib/utils.el=, git searches:
+
+1. =/home/user/projects/myapp/src/lib/.git=
+2. =/home/user/projects/myapp/src/.git=
+3. =/home/user/projects/myapp/.git= ← uses this if found
+4. =/home/user/projects/.git=
+5. ...continues to root
+
+The first =.git= directory (or file, for worktrees/submodules) encountered wins.
+
+You can verify which repo a file belongs to with:
+
+#+begin_src shell
+git -C /path/to/file/directory rev-parse --show-toplevel
+#+end_src
+
+Or in Emacs:
+
+#+begin_src emacs-lisp :results output
+(vc-git-root buffer-file-name)
+#+end_src
+
+#+RESULTS:
+
+* Prompt 2:auto commit with messages
+with git-auto-commit-mode can I have it prompt me for commit messages, and possibly display diffs (a la magit) to remind me what changed?
+
+Unfortunately, =git-auto-commit-mode= is designed for fully automatic commits without interaction. For what you want, you're better off with a custom solution using Magit:
+
+#+begin_src elisp
+(defun my/commit-on-save ()
+  "Prompt for commit after saving if file has changes."
+  (when (and (buffer-file-name)
+             (vc-git-root (buffer-file-name))
+             (vc-git-registered (buffer-file-name)))
+    (let ((default-directory (vc-git-root (buffer-file-name))))
+      ;; Stage the current file
+      (vc-git-register (list (buffer-file-name)))
+      ;; Open magit commit, which shows diff
+      (magit-commit-create))))
+
+(add-hook 'after-save-hook #'my/commit-on-save)
+#+end_src
+
+Or for more control, show the diff first then prompt:
+
+#+begin_src elisp
+(defun my/review-and-commit-on-save ()
+  "Show diff and prompt for commit after saving."
+  (when (and (buffer-file-name)
+             (vc-git-root (buffer-file-name))
+             ;; Check if file actually has changes
+             (not (string-empty-p
+                   (shell-command-to-string
+                    (format "git diff HEAD -- %s"
+                            (shell-quote-argument (buffer-file-name)))))))
+    (when (y-or-n-p "Commit this file? ")
+      (let ((default-directory (vc-git-root (buffer-file-name))))
+        (magit-diff-buffer-file)  ; show diff
+        (shell-command (format "git add %s"
+                               (shell-quote-argument (buffer-file-name))))
+        (magit-commit-create)))))
+
+(add-hook 'after-save-hook #'my/review-and-commit-on-save)
+#+end_src
+
+You might prefer enabling this selectively rather than globally—perhaps via a minor mode or directory-local variable to avoid constant prompts.
+

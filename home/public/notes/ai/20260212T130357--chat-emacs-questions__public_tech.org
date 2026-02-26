@@ -1,0 +1,39 @@
+#+title:      CHAT - emacs questions
+#+date:       [2026-02-12 Thu 13:03]
+#+filetags:   :public:tech:
+#+identifier: 20260212T130357
+#+last_saved: 2026-02-14 13:16
+
+
+* Dired Find Files
+In dired how do I do I run find to get a list of all files with a given name under $HOME, e.g. .gitignore
+
+In Dired, use =find-name-dired=:
+
+#+begin_src 
+M-x find-name-dired RET
+#+end_src
+
+It will prompt you for:
+1. *Directory:* =~= (or =$HOME=)
+2. *Pattern:* =.gitignore=
+
+This creates a Dired buffer with all matching files.
+
+*Alternative:* For more complex queries, use =find-dired= (=M-x find-dired=) which lets you specify raw =find= arguments:
+
+#+begin_src 
+Directory: ~
+Find args: -name ".gitignore"
+#+end_src
+
+* In org-agenda my consistency graphs are not being displayed
+
+In org-agenda my consistency graphs are not being displayed
+
+I have these settings
+
+  (setq org-habit-show-all-today t)
+  (setq org-agenda-habit-graph-column 50) ;; Set the width of the progress bar
+  (add-to-list 'org-modules 'org-habit) 
+

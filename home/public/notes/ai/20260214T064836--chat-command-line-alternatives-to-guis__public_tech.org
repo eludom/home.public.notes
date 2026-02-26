@@ -1,0 +1,150 @@
+#+title:      CHAT - command line alternatives to GUIs
+#+date:       [2026-02-14 Sat 06:48]
+#+filetags:   :public:tech:
+#+identifier: 20260214T064836
+#+last_saved: 2026-02-14 06:56
+
+This is part of my project to live on the command line and avoid GUIs as much as possible.
+The non-AI portion of things I'm doing or need to work out in
+
+- [[denote:20260214T063438][HOWTO - living on the command line]]
+
+This is a list of AI-suggested command line options
+* Command Line Alternatives to GUI tools
+** Browsers/ serach
+oidable) - w3m, lynx, or browsh
+#+begin_src bash
+w3m duckduckgo.com
+#+end_src
+** Chat - weechat (IRC, Matrix, Slack via plugins)
+#+begin_src bash
+weechat
+#+end_src
+** YouTube - yt-dlp + mpv
+#+begin_src bash
+mpv "https://youtube.com/watch?v=..."
+#+end_src
+
+*** Dictionary
+#+begin_src bash
+curl "dict://dict.org/d:ephemeral"
+#+end_src
+
+** Stock prices
+#+begin_src bash
+curl "rate.sx/AAPL"
+#+end_src
+#+end_src
+
+Since you're in Emacs, you likely already have mu4e, elfeed, and org-agenda covering several of these!
+
+Prompt:  I think part of that list got cut off.  Can you repeat?
+
+
+Apologies for the truncation. Here's a more complete list:
+
+** Weather
+#+begin_src bash
+curl wttr.in
+curl wttr.in/YourCity
+#+end_src
+
+** Stock prices
+#+begin_src bash
+curl rate.sx/AAPL
+#+end_src
+
+** Dictionary/Thesaurus
+#+begin_src bash
+dict <word>
+#+end_src
+
+** Calendar/Scheduling
+org-agenda in Emacs handles this well
+
+** Email
+mu4e, notmuch, or mutt
+
+** RSS/News
+elfeed in Emacs, or newsboat
+
+** File management
+dired, ranger, or lf
+
+** Music
+mpd + ncmpcpp, or cmus
+
+** Chat/IRC
+erc in Emacs, or weechat, irssi
+
+** Git
+magit in Emacs, or tig
+
+** Web browsing (when unavoidable)
+eww in Emacs, or lynx, w3m
+
+** PDF viewing
+pdf-tools in Emacs, or zathura with keyboard bindings
+
+** Note-taking
+org-mode
+
+** Password management
+pass (and pass.el in Emacs)
+
+** System monitoring
+htop, btop
+
+** JSON/API exploration
+curl + jq
+
+Prompt:  I think part of that list got cut off.  Can you repeat?  I'm interested in how I can check/use fastmail calendars on the command line and import to emacs org mode.  I use notmuch for mail.
+
+For Fastmail calendars on the command line and importing to Emacs org-mode:
+** Calendars and org mode 
+*Command line access:*
+
+#+begin_src bash
+# vdirsyncer - syncs CalDAV to local .ics files
+# Install: pip install vdirsyncer
+
+# Configure ~/.config/vdirsyncer/config:
+[pair fastmail]
+a = "fastmail_remote"
+b = "fastmail_local"
+collections = ["from a"]
+
+[storage fastmail_remote]
+type = "caldav"
+url = "https://caldav.fastmail.com/"
+username = "you@fastmail.com"
+password.fetch = ["command", "pass", "fastmail-app-password"]
+
+[storage fastmail_local]
+type = "filesystem"
+path = "~/.calendars/fastmail/"
+fileext = ".ics"
+
+# Then sync with:
+vdirsyncer discover fastmail
+vdirsyncer sync fastmail
+#+end_src
+
+*Interactive TUI:*
+#+begin_src bash
+# khal - terminal calendar viewer
+khal list today 7d
+khal interactive
+#+end_src
+
+*Import to org-mode:*
+
+#+begin_src elisp
+;; Use org-caldav or ical2org
+;; Or simple shell approach:
+;; ical2orgpy ~/.calendars/fastmail/*.ics >> ~/org/calendar.org
+#+end_src
+
+The =org-caldav= package can sync bidirectionally with Fastmail's CalDAV if you prefer staying in Emacs entirely.
+
+Want me to expand on any of these?

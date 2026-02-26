@@ -1,0 +1,70 @@
+#+title:      CHAT - shell scripting questions
+#+date:       [2026-02-11 Wed 08:12]
+#+filetags:   :public:tech:
+#+identifier: 20260211T081207
+#+last_saved: 2026-02-11 08:32
+
+
+* electric pair mode
+Prompt: When editing a shell script in emacs how can I make typing "{" on a selected region (a shell variable name) automatically add the matching "}" at the end of the region?
+
+You can use =electric-pair-mode= with a custom configuration, or better yet, use =wrap-region= or the built-in =insert-pair= functionality.
+
+*Quick solution with =insert-pair=:*
+
+#+begin_src elisp
+(defun my-wrap-with-braces ()
+  (interactive)
+  (insert-pair nil ?{ ?}))
+
+(define-key sh-mode-map (kbd "{") 
+  (lambda () (interactive)
+    (if (use-region-p)
+        (insert-pair nil ?{ ?})
+      (self-insert-command 1))))
+#+end_src
+
+*Or use =wrap-region= package:*
+
+#+begin_src elisp
+(use-package wrap-region
+  :hook (sh-mode . wrap-region-mode)
+  :config
+  (wrap-region-add-wrapper "{" "}" nil 'sh-mode))
+#+end_src
+
+*Simplest approach - use =electric-pair-mode=:*
+
+If you already have =electric-pair-mode= enabled, selecting a region and typing ={= should automatically wrap it with ={}=. Enable it with:
+
+#+begin_src elisp
+(add-hook 'sh-mode-hook 'electric-pair-mode)
+#+end_src
+
+The =electric-pair-mode= approach works out of the box for wrapping regions in most recent Emacs versions (26+).
+
+* How do I fix this warning
+
+In orgwatch.sh line 38:
+git add *.diff
+        ^-- SC2035 (info): Use ./*glob* or -- *glob* so names with dashes won't become options.
+
+The warning is from =shellcheck= and warns that filenames starting with =-= could be interpreted as options.
+
+*Fix it by using one of these approaches:*
+
+#+begin_src bash
+# Option 1: Prefix with ./
+git add ./*.diff
+
+# Option 2: Use -- to signal end of options
+git add -- *.diff
+#+end_src
+
+*Why this matters:*
+
+If a file were named =-f.diff=, the command =git add *.diff= would expand to =git add -f.diff=, and git might try to interpret =-f.diff= as a flag.
+
+The =--= tells git "everything after this is a filename, not an option."
+
+*For your case:* Since you're adding =.diff= files that are presumably generated with predictable names, either fix works. I'd use =git add -- *.diff= as it's cleaner and the intent is clear.

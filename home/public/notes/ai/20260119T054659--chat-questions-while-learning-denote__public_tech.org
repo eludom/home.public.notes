@@ -1,0 +1,174 @@
+#+title:      HOWTO - questions while learning denote
+#+date:       [2026-01-19 Mon 05:46]
+#+filetags:   :public:tech:writing:
+#+identifier: 20260119T054659
+#+last_saved: 2026-02-23 14:56
+
+
+These are questions I ask while learning/migrating to denote.
+
+* What's the difference between dired and denote-dired
+
+The main difference between =dired= and =denote-dired= is their intended use within Emacs.
+
+- *Dired* is a built-in Emacs mode that functions as a directory editor. It allows you to navigate directories, manage files, and perform various file operations (like copying, renaming, deleting) from within Emacs.
+
+- *Denote-dired* is a specialized extension or add-on related to the Denote package. Denote is a tool for managing notes in Emacs, and denote-dired integrates with Dired to enhance its capabilities for managing, organizing, and interacting with notes specifically.
+
+In essence, while Dired serves as a general-purpose file explorer and manager, denote-dired is tailored to improve workflows within Dired for note-taking and note management using Denote.
+
+** Tell me about the most used denote-dired features and how to use them
+
+Denote-dired is a part of the Denote package, which is focused on note-taking and organization within Emacs. Here are some commonly used features of denote-dired and how to use them:
+
+1. *Tagging Notes:*
+   - Denote allows users to tag their notes, and denote-dired integrates this functionality within Dired.
+   - To tag a note, open Dired, navigate to the file you wish to tag, and use Denote's tagging commands, typically available through keybindings or the command =M-x denote-dired-rename-file=.
+
+2. *Renaming Files:*
+   - A core feature is renaming files following Denote's convention, making it easier to manage and organize notes.
+   - You can batch rename files with meaningful identifiers and tags using Dired commands enhanced by Denote.
+
+3. *Creating New Notes:*
+   - You can create new notes directly from within a Dired directory using a command like =M-x denote=, which will prompt for title, tags, and then create a new note file in the directory.
+
+4. *Searching and Filtering Notes:*
+   - Utilize Dired's filtering capabilities combined with Denote to search for notes based on tags or other metadata.
+   - You can list files matching certain tags, utilizing Denote's indexing and search utilities within Dired.
+
+5. *Integration with Org and Other Modes:*
+   - Denote-dired extends functionality to integrate with Org Mode and other note formats if you prefer to manage notes in other formats within Dired.
+
+To enable denote-dired features in Emacs, ensure you have the Denote package installed and properly configured in your Emacs setup. You can customize and bind specific denote-dired functions to keys for easier access while using Dired.
+
+** What does this do?
+(add-hook ’dired-mode-hook #‘denote-dired-mode) 
+
+This line of Emacs Lisp automatically enables =denote-dired-mode= whenever you open a Dired buffer.
+
+*What it does:*
+- =denote-dired-mode= is a minor mode that fontifies (colors/highlights) Denote file names in Dired buffers, making it easier to visually parse the components of Denote filenames (date, title, keywords).
+
+*Practical effect:*
+- Without it: =20260119T054659--my-note-title__tag1_tag2.org=
+- With it: The date, title, and tags are displayed with distinct faces/colors for better readability.
+
+*Note:* If you only want this in specific directories (like your notes folder), you can use =denote-dired-mode-in-directories= instead and specify which directories should have the fontification applied.
+
+* Denote links to specific headings
+In denote, when I store a link, it always seems to be to the document, not a heading within the document.
+How can I store links to specificic headings in denote docs
+
+In Denote, you can link to specific headings using *denote-org-extras* (if using Org files) or by combining Denote with Org's built-in linking.
+
+** Options:
+
+*** 1. Use =denote-org-extras-link-to-heading=
+#+begin_src elisp
+M-x denote-org-extras-link-to-heading
+#+end_src
+This creates a link to a specific heading within a Denote file. You need to enable:
+#+begin_src elisp
+(require 'denote-org-extras)
+#+end_src
+
+*** 2. Use Org's standard heading links
+After linking to a Denote file, you can manually append =::*Heading Name= to the link:
+#+begin_src org
+[[denote:20260119T054659::*My Heading][Description]]
+#+end_src
+
+*** 3. Use =org-store-link= on the heading
+1. Navigate to the heading in the target file
+2. Run =M-x org-store-link= (or =C-c l= if bound)
+3. Go to where you want the link
+4. Run =M-x org-insert-link= (or =C-c C-l=)
+
+This stores a link with the heading's custom ID or search target.
+
+*** 4. Use custom IDs
+Add =:PROPERTIES:= drawer with =:CUSTOM_ID:= to headings:
+#+begin_src org
+** My Heading
+:PROPERTIES:
+:CUSTOM_ID: my-heading
+:END:
+#+end_src
+Then link with =[[denote:20260119T054659::#my-heading]]=
+
+The =denote-org-extras-link-to-heading= approach is the most "Denote-native" solution.
+
+
+* Where are the keywords coming from ?
+
+I've changed denote-driectory to only point to ~/FOO/  but when I craete a new denote note, it's still listing keywords that are only defined in ~/BAR.   Where is it getting these?
+
+The keywords are coming from =denote-known-keywords=, which is a customizable variable that persists independently of your =denote-directory=.
+
+Check its current value:
+
+#+begin_src elisp
+C-h v denote-known-keywords
+#+end_src
+
+To fix this, either:
+
+1. *Clear it* to only use keywords inferred from existing files:
+#+begin_src elisp
+(setq denote-known-keywords nil)
+#+end_src
+
+2. *Set it explicitly* to your preferred keywords:
+#+begin_src elisp
+(setq denote-known-keywords '("project" "idea" "reference"))
+#+end_src
+
+By default, Denote combines =denote-known-keywords= with keywords it discovers from existing files in =denote-directory=. If you previously had files in =~/BAR/= and those keywords got saved to your config (or the variable was set when that was your directory), they'll persist.
+
+
+
+* Where is denote--keyword-history being stored across invocations of emacs
+
+The =denote--keyword-history= variable is stored in your *savehist* file, assuming you have =savehist-mode= enabled.
+
+Denote adds =denote--keyword-history= to =savehist-additional-variables=, which means it gets persisted automatically when Emacs saves your minibuffer history.
+
+The file location is typically:
+- =~/.emacs.d/history= (default)
+- Or wherever =savehist-file= points to in your config
+
+To verify:
+#+begin_src elisp
+;; Check if savehist-mode is active
+savehist-mode
+
+;; Check if denote history is in the list
+(memq 'denote--keyword-history savehist-additional-variables)
+
+;; See the file location
+savehist-file
+#+end_src
+
+If histories aren't persisting, ensure you have =(savehist-mode 1)= in your config.
+ want the denote-keyword-history to reset when I run my custom funciton my/denote-switch-directory  
+
+You can add a line to reset the history in your function:
+
+#+begin_src elisp
+(defun my/denote-switch-directory ()
+  "Switch denote directory and reset keyword history."
+  (interactive)
+  ;; ... your existing directory switching logic ...
+  
+  (setq denote--keyword-history nil))
+#+end_src
+
+Or if you want it to happen automatically whenever =denote-directory= changes, you could use a variable watcher:
+
+#+begin_src elisp
+(add-variable-watcher 'denote-directory
+                      (lambda (_sym _val _op _where)
+                        (setq denote--keyword-history nil)))
+#+end_src
+
+The first approach is simpler and more explicit. The second catches all changes to =denote-directory=, regardless of how they occur.

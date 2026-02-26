@@ -1,0 +1,91 @@
+#+title:      CHAT - notmuch command line intro
+#+date:       [2026-02-13 Fri 17:33]
+#+filetags:   :public:tech:
+#+identifier: 20260213T173321
+#+last_saved: 2026-02-14 06:27
+
+
+* Notmuch on the command line
+
+Prompt: Give a quick into to how I can use notmuch on the command line to check, serach and read mail.
+
+* Notmuch Command Line Quick Guide
+
+** Basic Setup
+#+begin_src bash
+notmuch setup    # Initial configuration
+notmuch new      # Index new mail
+#+end_src
+
+** Searching Mail
+#+begin_src bash
+notmuch search "from:alice@example.com"
+notmuch search "subject:meeting"
+notmuch search "tag:unread"
+notmuch search "date:today"
+notmuch search "date:yesterday..today AND tag:inbox"
+#+end_src
+
+search is showing things lile
+
+thread:0000000000008757  November 07 [3/6] Dan Smith| George Jones; Saturday (inbox replied)
+thread:0000000000007f81 September 15 [2/3] Dan| George Jones; The history of Chucky Hebdo at CompuServe (inbox replied)
+
+but
+
+notmuch show 0000000000008757
+
+seems not to be working
+
+? Try:
+
+#+begin_src bash
+notmuch show thread:0000000000008757
+#+end_src
+
+The =show= command needs the full thread identifier including the =thread:= prefix.
+
+Other useful show options:
+#+begin_src bash
+# Show as plain text (default)
+notmuch show thread:0000000000008757
+
+# Show entire thread as mbox format
+notmuch show --format=mbox thread:0000000000008757
+
+# Show just the first message
+notmuch show --limit=1 thread:0000000000008757
+
+# Show specific message by Message-ID
+notmuch show id:message-id@example.com
+#+end_src
+
+
+** Reading Mail
+#+begin_src bash
+notmuch show <thread-id>           # Show full thread
+notmuch show --format=text <id>    # Plain text output
+notmuch show "from:alice"          # Show matching messages
+#+end_src
+
+** Managing Tags
+#+begin_src bash
+notmuch tag +read -unread -- tag:inbox    # Mark inbox as read
+notmuch tag +important -- from:boss@work
+notmuch tag -inbox +archive -- date:..1week
+#+end_src
+
+** Counting
+#+begin_src bash
+notmuch count tag:unread
+notmuch count "tag:inbox AND date:today"
+#+end_src
+
+** Useful Search Operators
+- =AND=, =OR=, =NOT=
+- =from:=, =to:=, =subject:=, =body:=
+- =tag:=, =folder:=
+- =date:= (supports relative dates like =2weeks..today=)
+
+Run =notmuch help <command>= for detailed options.
+
