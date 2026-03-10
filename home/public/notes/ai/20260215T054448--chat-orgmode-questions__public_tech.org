@@ -2,7 +2,7 @@
 #+date:       [2026-02-15 Sun 05:44]
 #+filetags:   :public:tech:
 #+identifier: 20260215T054448
-#+last_saved: 2026-02-15 06:59
+#+last_saved: 2026-03-08 16:16
 
 
 * Automatically adding checkboxes in orgmode
@@ -115,3 +115,564 @@ Or more simply, you can enable it globally and let the package handle non-git fi
 #+end_src
 
 The first approach is cleaner as it checks if the file is actually under version control before enabling the mode.
+* HTML export with author, date at the top
+In org mode, when exporting to HTML, how do you get the Author, date, email as well as title to appear at the top of the document and not in a small block by the "Validate" link (I also want "Validate" to go away)
+
+In your Org file, add these export options:
+
+#+begin_src org
+#+OPTIONS: author:t date:t email:t
+#+OPTIONS: html-validation-link:nil
+#+end_src
+
+Or to remove the validation link, you can also use:
+
+#+begin_src org
+#+HTML_LINK_HOME:
+#+HTML_LINK_UP:
+#+end_src
+
+The author/date/email should appear below the title by default with =author:t date:t email:t=. If they're appearing at the bottom instead, check that you have:
+
+#+begin_src org
+#+AUTHOR: Your Name
+#+EMAIL: you@example.com
+#+DATE: 2026-02-15
+#+end_src
+
+*To completely disable the postamble* (the footer section where "Validate" appears):
+
+#+begin_src org
+#+OPTIONS: html-postamble:nil
+#+end_src
+
+Or for more control, set it globally in your config:
+
+#+begin_src elisp
+(setq org-html-postamble nil)
+;; or to customize what appears:
+(setq org-html-postamble t)
+(setq org-html-postamble-format
+      '(("en" "<p class=\"author\">Author: %a</p>
+<p class=\"date\">Date: %d</p>")))
+#+end_src
+
+This moves author/date info to the postamble with your preferred format, or removes it entirely.
+
+#+OPTIONS: html-postamble:nil
+* How do I install LaTex on arch linux?
+
+On Arch Linux, install TeX Live (the standard LaTeX distribution):
+
+*Minimal installation:*
+#+begin_src bash
+sudo pacman -S texlive-basic
+#+end_src
+
+*Recommended (most common packages):*
+#+begin_src bash
+sudo pacman -S texlive-latexrecommended texlive-fontsrecommended
+#+end_src
+
+*Full installation (everything):*
+#+begin_src bash
+sudo pacman -S texlive
+#+end_src
+
+*For Org-mode PDF export, you'll typically want:*
+#+begin_src bash
+sudo pacman -S texlive-latexrecommended texlive-fontsrecommended texlive-latexextra
+#+end_src
+
+Verify installation:
+#+begin_src bash
+pdflatex --version
+#+end_src
+** latex error
+! LaTeX Error: File `ulem.sty' not found.
+
+The =ulem.sty= package is in =texlive-latexextra=. Install it:
+
+#+begin_src bash
+sudo pacman -S texlive-latexextra
+#+end_src
+
+This package contains many commonly needed LaTeX extras that Org-mode uses for PDF export.
+
+Still not found
+
+! LaTeX Error: File `ulem.sty' not found.
+
+Try updating the TeX Live filename database:
+
+#+begin_src bash
+sudo mktexlsr
+#+end_src
+
+If still not working, verify the package is installed and find the file:
+
+#+begin_src bash
+pacman -Ql texlive-latexextra | grep ulem
+#+end_src
+
+If nothing shows, the package structure may have changed. Search for it:
+
+#+begin_src bash
+pacman -Fy ulem.sty
+#+end_src
+
+This will tell you which package actually contains the file in current Arch repos.
+** Linebreaks and title page
+
+In my latex output, I want to add  explicit linebreaks/virtical whitespace in a few palces.   How do I do it?
+
+Also, I'm getting no title page (title, author, date, etc) at the start
+
+/For vertical whitespace/linebreaks:/
+
+Use LaTeX commands directly in your Org file:
+
+#+begin_src org
+Some text.
+
+@@latex:\vspace{1cm}@@
+
+More text after space.
+#+end_src
+
+Or for a newline:
+#+begin_src org
+@@latex:\\[0.5cm]@@
+#+end_src
+
+You can also use a LaTeX block for more control:
+#+begin_src org
+#+latex: \bigskip
+#+end_src
+
+Options: =\smallskip=, =\medskip=, =\bigskip=, or =\vspace{2em}=
+
+---
+
+/For the title page:/
+
+Add these to your Org file header:
+
+#+begin_src org
+#+title: Your Title
+#+author: Your Name
+#+date: 2026-03-07
+#+options: toc:nil
+#+latex_header: \maketitle
+#+end_src
+
+Or if =\maketitle= isn't being generated automatically, add:
+
+#+begin_src org
+#+begin_export latex
+\maketitle
+#+end_export
+#+end_src
+
+Right after your header block.
+
+If you want a /separate title page/, add:
+#+begin_src org
+#+latex_class_options: [titlepage]
+#+end_src
+
+
+This
+
+#+latex_class_options: [titlepage]
+
+is not generating anything
+
+Try adding this to your header:
+
+#+begin_src org
+#+options: title:t
+#+end_src
+
+If that doesn't work, explicitly insert the title page:
+
+#+begin_src org
+#+title: Your Title
+#+author: Your Name
+#+date: 2026-03-07
+
+#+begin_export latex
+\begin{titlepage}
+\maketitle
+\end{titlepage}
+#+end_export
+#+end_src
+
+---
+
+Or for a custom title page with more control:
+
+#+begin_src org
+#+begin_export latex
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+{\Huge\bfseries Your Title\par}
+\vspace{1.5cm}
+{\Large Your Name\par}
+\vspace{1cm}
+{\large March 7, 2026\par}
+\vfill
+\end{titlepage}
+#+end_export
+#+end_src
+
+---
+
+Also check that your LaTeX class supports title pages. What does your =#+latex_class:= line say (if any)? The default is =article=. You might try:
+
+#+begin_src org
+#+latex_class: report
+#+end_src
+
+The =report= and =book= classes handle title pages better than =article=.
+
+* html header placement
+
+If I use this
+#+OPTIONS: author:t date:t email:t title:t
+
+and this
+ 
+ ;; <h3 class=\"title\">%t foo</h3>
+   (setq org-html-preamble-format
+         '(("en"
+             <p class=\"subtitle\">%s</p>
+             <br>
+             <p class=\"subtitle\">%a</p>
+             <p class=\"subtitle\">%e</p>
+             <p class=\"subtitle\">%d</p>")))
+
+ 
+ Exports of of org to HTML are mostly right, but the title
+ (generated by the title:t) comes below the email, date etc.
+ I want it above.   Adding the <h3 class=\"title\" does it
+ but then things are messed up when I use latex export.
+
+ I want to use title:t, the org-html-preamble-format and have the title above everything else
+
+The issue is that =org-html-preamble= is inserted /before/ the main content, but the title from =title:t= is part of the main content area, not the preamble.
+
+You have a few options:
+
+*Option 1: Include title in preamble, disable title:t for HTML only*
+
+#+begin_src elisp
+(setq org-html-preamble-format
+      '(("en"
+         "<h1 class=\"title\">%t</h1>
+          <p class=\"subtitle\">%s</p>
+          <br>
+          <p class=\"subtitle\">%a</p>
+          <p class=\"subtitle\">%e</p>
+          <p class=\"subtitle\">%d</p>")))
+#+end_src
+
+Then in your org file, use:
+#+begin_src 
+#+OPTIONS: title:nil
+#+BIND: org-latex-title-command "\\maketitle" 
+#+end_src
+
+*Option 2: Use export-specific settings*
+
+In your org file:
+#+begin_src 
+#+LATEX_HEADER: 
+#+OPTIONS: title:t
+#+HTML_HEAD_EXTRA: <style>.title { display: none; }</style>
+#+end_src
+
+And put =%t= in your preamble.
+
+*Option 3: Customize =org-html-format-spec=* to control ordering, but this is more complex.
+
+*Simplest fix:* Use Option 1 with =#+BIND:= to keep LaTeX export working normally while controlling HTML via the preamble.
+
+I'm not sure option 2 is right.   SHould there be a _begin _end ?
+
+You're right to question that - I made an error. The =#+LATEX_HEADER:= line was incomplete/empty and didn't make sense.
+
+Option 2 was meant to hide the auto-generated title via CSS and rely on the preamble's =%t= instead. A corrected version:
+
+#+begin_src org
+#+OPTIONS: title:t
+#+HTML_HEAD: <style>.title { display: none; }</style>
+#+end_src
+
+This hides the HTML-generated title (which appears in the wrong place) while your preamble's =%t= shows it in the correct position.
+
+But honestly, *Option 1 is cleaner* - just put the title in your preamble with =%t= and use:
+
+#+begin_src org
+#+OPTIONS: html-postamble:t title:nil
+#+BIND: org-export-with-title t
+#+end_src
+
+Or per-export-backend settings in your file:
+
+#+begin_src org
+#+OPTIONS: title:nil
+#+LATEX: \maketitle
+#+end_src
+
+The =#+BEGIN`/`#+END` blocks aren't needed here - those are for source blocks, examples, etc. The `#+HTML_HEAD:` and `#+OPTIONS:` are single-line keywords.
+
+I need to be able to do 
+
+#+OPTIONS: title:nil
+
+for only HTML
+
+You can use backend-specific options with:
+
+#+begin_src org
+#+HTML_OPTIONS: title:nil
+#+end_src
+
+Or if that doesn't work in your Org version, use:
+
+#+begin_src org
+#+BIND: org-html-with-title nil
+#+end_src
+
+Or set it in your config only for HTML export:
+
+#+begin_src elisp
+  (setq org-html-with-title nil)
+#+end_src
+
+This way LaTeX export still gets =title:t= (the default) while HTML gets =title:nil= and uses your preamble's =%t= instead.
+
+None of those are doing it
+
+Let me think about this differently. You could try using a file-local variable at the end of your org file:
+
+#+begin_src org
+* Footnotes
+
+# Local Variables:
+# org-html-with-title: nil
+# End:
+#+end_src
+
+Or, use an export filter in your config:
+
+#+begin_src elisp
+(defun my/org-html-no-title (backend)
+  (when (eq backend 'html)
+    (setq-local org-export-with-title nil)))
+
+(add-hook 'org-export-before-processing-hook #'my/org-html-no-title)
+#+end_src
+
+#+RESULTS:
+| my/org-html-no-title |
+
+This sets =title:nil= only when exporting to HTML, leaving LaTeX export unaffected.
+
+Does either of those work?
+
+Even this is not doing it:
+
+    (defun my/org-html-no-title (backend)
+      (when (eq backend 'html)
+        (progn 
+          (setq org-export-with-title nil)
+          (message "my/org-html-no-title ran"))))
+
+    (add-hook 'org-export-before-processing-hook #'my/org-html-no-title)
+
+       (setq org-html-preamble-format
+             '(("en"
+      	   "<h1 class=\"title\">%t</h1>
+                 <p class=\"subtitle\">%s</p>
+                 <br>
+                 <p class=\"subtitle\">%a</p>
+                 <p class=\"subtitle\">%e</p>
+                 <p class=\"subtitle\">%d</p>")))
+
+       The
+
+       my/org-html-no-title
+
+       shows up in the *Messages* buffer, but the tile is still being printed after the preamble as well
+
+The issue is that =org-export-with-title= controls the =<title>= tag in =<head>=, not the =<h1>= in the body. The body title is controlled by =org-html-head-include-default-style= or more specifically, it's inserted by the HTML export backend regardless.
+
+Try this instead:
+
+#+begin_src elisp
+(defun my/org-html-no-title (backend)
+  (when (eq backend 'html)
+    (setq-local org-html-toplevel-hlevel 0))) ; hack that can suppress title
+#+end_src
+
+Or more reliably, use a *post-processing filter* to remove the duplicate:
+
+#+begin_src elisp
+(defun my/remove-html-body-title (output backend info)
+  (when (eq backend 'html)
+    ;; Remove the first h1.title after the preamble
+    (replace-regexp-in-string
+     "<h1 class=\"title\">[^<]*</h1>\\s-*\n?" "" output nil nil 1))
+  output)
+
+(add-to-list 'org-export-filter-final-output-functions #'my/remove-html-body-title)
+#+end_src
+
+Or the *simplest solution* - use the in-file option:
+
+#+begin_src org
+#+OPTIONS: title:nil
+#+end_src
+
+This =#+OPTIONS: title:nil= specifically suppresses the =<h1 class="title">= in the body while your preamble still has access to =%t=.
+
+Does =#+OPTIONS: title:nil= in the file work for you?
+
+What string holds the title in org ?  How would I set it to FOO 
+
+The title is stored in the export communication channel (info plist), not a simple variable. But you can access and override it several ways:
+
+** During export (in filters/hooks):
+
+#+begin_src elisp
+;; In a filter function, title is accessed via:
+(plist-get info :title)  ; returns a parsed secondary string
+
+;; To get it as plain text:
+(org-export-data (plist-get info :title) info)
+#+end_src
+
+** To override the title for export:
+
+*Option 1: In the file itself:*
+#+begin_src org
+#+TITLE: FOO
+#+end_src
+
+*Option 2: Programmatically before export:*
+#+begin_src elisp
+(defun my/override-title (backend)
+  (when (eq backend 'html)
+    (goto-char (point-min))
+    (if (re-search-forward "^#\\+TITLE:" nil t)
+        (replace-match "#+TITLE: FOO")
+      (insert "#+TITLE: FOO\n"))))
+
+(add-hook 'org-export-before-processing-hook #'my/override-title)
+#+end_src
+
+*Option 3: Using a filter to modify the output:*
+#+begin_src elisp
+(defun my/change-title-in-output (output backend info)
+  (when (eq backend 'html)
+    (replace-regexp-in-string
+     "<h1 class=\"title\">[^<]*</h1>"
+     "<h1 class=\"title\">FOO</h1>"
+     output))
+  output)
+
+(add-to-list 'org-export-filter-final-output-functions #'my/change-title-in-output)
+#+end_src
+
+*Option 4: Override in the info plist (cleanest):*
+#+begin_src elisp
+(defun my/set-title (info backend)
+  (plist-put info :title '("FOO")))
+
+(add-hook 'org-export-before-finalizing-hook #'my/set-title)
+#+end_src
+
+What's your actual goal - do you want to transform the title somehow, or set a fixed value?
+
+I'm still trying to get the final title to not print.
+The one in the preamble is fine.
+But the exporter insists on printing the title after the preamble 
+
+The body title comes from =org-html-template=. Try this filter to strip it out after export:
+
+#+begin_src elisp
+(defun my-org-export-title-advice (orig-fun &rest args)
+  "Override default title."
+  "My Custom Title")
+
+(advice-add 'org-export-store-default-title :around #'my-org-export-title-advice)
+  
+  (defun my/remove-body-title (output backend info)
+    (if (eq backend 'html)
+        (replace-regexp-in-string
+         "<h1 class=\"title\">[^<]*</h1>\n?" "" output)
+      output))
+
+  (add-to-list 'org-export-filter-final-output-functions #'my/remove-body-title)
+#+end_src
+
+This runs after the HTML is generated and removes the =<h1 class="title">= element.
+
+If that doesn't work, check if your title actually has nested tags:
+
+#+begin_src elisp
+(defun my/remove-body-title (output backend info)
+  (if (eq backend 'html)
+      (replace-regexp-in-string
+       "<h1 class=\"title\">.*?</h1>\n?" "" output nil nil)
+    output))
+#+end_src
+
+Or nuclear option - remove ALL h1.title elements:
+
+#+begin_src elisp
+(defun my/remove-body-title (output backend info)
+  (if (eq backend 'html)
+      (replace-regexp-in-string
+       "<h1 class=\"title\">\\(.\\|\n\\)*?</h1>[ \t]*\n?" "" output)
+    output))
+#+end_src
+
+Does the filter function get called? Add =(message "filter ran")= inside to verify.
+
+* org mode table current row
+
+In org mode info says:
+
+The row specification only counts data lines and ignores horizontal
+separator lines, or "hlines".  Like with columns, you can use absolute
+row numbers ‘@1’, ‘@2’, ..., ‘@N’, and row numbers relative to the
+current row like ‘@+3’ or ‘@-1’.
+
+
+What determines the current row?
+
+In org-mode tables, the *current row* is determined by *where point (cursor) is located* when you evaluate a formula or reference.
+
+** Specifically:
+
+- *In a formula*: The current row is the row containing the cell where the formula result will be placed
+- *During recalculation*: When org-mode recalculates a table (e.g., with =C-c C-c= or =C-c *=), it evaluates each formula in the context of its target cell
+
+** Example:
+
+#+begin_src 
+| A | B |   C |
+|---+---+-----|
+| 1 | 2 | @-1 |   ← if formula here uses @-1, it refers to the hline row (skipped) → actually row 1
+| 3 | 4 |     |
+#+end_src
+
+If you have a column formula like =$3=@-1$1=, it means "take the value from column 1, one data row up from wherever this formula is being applied."
+
+** Key point:
+
+For *column formulas* (=:
