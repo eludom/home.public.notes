@@ -1,0 +1,665 @@
+#+title:      org-meetup-chat
+#+date:       [2026-03-11 Wed 12:39]
+#+filetags:   :map:
+#+identifier: 20260311T123951
+#+last_saved: 2026-03-11 14:17
+
+https://orgmode.org/worg/orgmeetup.html
+
+
+https://bbb.emacsverse.org/html5client/?sessionToken=esvelte1izffbysi
+
+[12:03] yantar92 is now the presenter
+[12:03] [George Jones : VIEWER]: Are we having fun yet?
+[12:05] [torusJKL : VIEWER]: Hi, first time here. Should I see or hear anything?
+[12:05] [Zororg : VIEWER]: Did orgmode site have update recently?
+
+https://orgmode.org/
+
+
+[12:03] yantar92 is now the presenter
+[12:03] [George Jones : VIEWER]: Are we having fun yet?
+[12:05] [torusJKL : VIEWER]: Hi, first time here. Should I see or hear anything?
+[12:05] [Zororg : VIEWER]: Did orgmode site have update recently?
+
+https://orgmode.org/
+
+Or am i seeing the example syntax being exactly how org mode operates in emacs?
+toggle, link and so?
+[12:08] [Zororg : VIEWER]: Nice
+[12:09] [codaman : VIEWER]: This is my first time here.  Are we allowed to ask questions, or is their an agenda for today?
+[12:10] [Zororg : VIEWER]: I use emacs git , sometimes i see high memory usage and hard to figure whats causing this.
+
+Even with profiler-report I see many times on completing-read or vertico.
+
+But the culprit would be buffer-undo-list or something else.
+
+even one time org-agenda was conusming high memory due to one org file..
+[12:10] [George Jones : VIEWER]: I have a denote-silo like thing I created recently I'd show, get feedback on (any denote users hers?)
+[12:10] [George Jones : VIEWER]: here
+[12:11] [codaman : VIEWER]: Yes, love Denote
+[12:11] [torusJKL : VIEWER]: I'm a light Denote user.
+[12:11] [codaman : VIEWER]: haven't used Silos yet; scared I will fragment myself
+[12:11] [yantar92 : MODERATOR]: https://protesilaos.com/emacs/denote-silo
+[12:11] George Jones is now the presenter, set by yantar92
+[12:12] [Zororg : VIEWER]: i want to use denote badly, but lazily just use datetree single org file 
+[12:12] [codaman : VIEWER]: yes
+[12:15] [codaman : VIEWER]: for Silos, are your org-agenda items in separate views, one for each silo? 
+[12:16] [codaman : VIEWER]: so the diary is decoupled from the silos
+[12:16] [codaman : VIEWER]: well, what about context?
+[12:17] [codaman : VIEWER]: very clever, I want it
+[12:18] [codaman : VIEWER]: Next question for everyone: I'm wondering, more than ever, what is the current/popular/most effective AI solution.  Is the community leaning towards any tool more than others (gptel, agent-shell, claude-code-ide, etc)?
+[12:19] [torusJKL : VIEWER]: Would be great to have a look at the code @George
+[12:20] yantar92 is now the presenter, set by yantar92
+[12:21] [codaman : VIEWER]: for Denote, it's great for creating and finding files.  I had left it, but without it I would need to use something like org-roam. 
+[12:22] [codaman : VIEWER]: Denote allows to type '/.' to see the folders in the minibuffer and know that _tag or --filetitle will immediately find a file.
+[12:22] [torusJKL : VIEWER]: George, when you create a new note do you create a link first and than the new note or create first the note and than link it to another Denote file?
+[12:23] [codaman : VIEWER]: in that example
+[12:23] [George Jones : VIEWER]: Code is here https://codeberg.org/eludom/home.public.elisp-public/src/branch/master/elisp-public/gmj-denote-config.el
+[12:24] [codaman : VIEWER]: the search shows all the files but you have to browse to the list of files to select. With Denote, the completion exposes the files and the file you want is already selected so you just press enter to select it
+[12:24] [George Jones : VIEWER]: Not isolated from my other denote config, so start at (defvar gmj/denote-directories and go to the bottom of fille
+[12:25] [codaman : VIEWER]: ahh
+[12:25] [codaman : VIEWER]: ripgrep?
+[12:25] [yantar92 : MODERATOR]: https://github.com/alphapapa/org-ql
+[12:25] [Morgan : VIEWER]: do you use sparse trees?
+[12:26] [codaman : VIEWER]: can you show another example with the org ql search to find the nodes?
+[12:26] [Zororg : VIEWER]: wait.. how do you search with query?
+
+which exact command?
+
+org-ql-find?
+[12:26] [George Jones : VIEWER]: torusJKL  I usuallly just create notes and link if it makes sense
+[12:27] [Zororg : VIEWER]: Nowadays i'm finding literate config laggy to handle.
+[12:27] [codaman : VIEWER]: this search seems very flexible
+[12:27] [yantar92 : MODERATOR]: helm-org-ql
+[12:28] [codaman : VIEWER]: so you do you care about searching for tags?
+[12:29] [George Jones : VIEWER]: I'm interested in the question that was poted about AI.   I'm manly just using GPTel for dialogs and claude-code command line for fixing my old hand-coded scripts, etc.
+[12:29] [codaman : VIEWER]: I haven't used org-ql for searching files. I've only used for searching tags.  This is very nice.  Very fast and flexible. 
+[12:29] [codaman : VIEWER]: Did you share your code for the search with helm+orgql?
+[12:31] [codaman : VIEWER]: I want to use your code as a headstart, then edit.  
+[12:31] [yantar92 : MODERATOR]: https://github.com/yantar92/emacs-config/blob/master/config.org#live-helm-org-ql-search-in-org
+[12:32] [Zororg : VIEWER]: Any activity from alphapapa these days?
+
+used to see them alot in systemcrafters and reddit.
+[12:33] [Morgan : VIEWER]: but sparse trees don't mix with your fancy org-ql stuff?
+[12:34] [Zororg : VIEWER]: how to avoid deleting content when heading is collapsed?
+
+is there a config?
+
+I use it delete alot, but its easy to remove if not vc chunks
+[12:35] [Morgan : VIEWER]: oh ok.  i don't use wither at the moment so I was just curious.  thanks 😊
+[12:35] [Morgan : VIEWER]: *either
+[12:35] [George Jones : VIEWER]: what are the little dots betweeen headings?
+[12:36] [yantar92 : MODERATOR]: org-fold-catch-invisible-edits-commands
+[12:36] [Zororg : VIEWER]: thanks!
+[12:37] [George Jones : VIEWER]: thanks
+[12:37] [Zororg : VIEWER]: but if i mark from heading start (^) and do Backspace, it still deletes... hehe
+[12:37] [yantar92 : MODERATOR]: prettify-symbols-mode
+[12:37] [yantar92 : MODERATOR]: built-in
+[12:38] [Zororg : VIEWER]: i've delete-selection to t
+[12:38] [yantar92 : MODERATOR]: delete-active-region
+[12:40] [Morgan : VIEWER]: we seem to always have an AI discussion here 😜 are you still interested in talking about AI stuff or are you getting sick of it?
+[12:41] [Zororg : VIEWER]: i mean, what i see from btop
+[12:41] [Zororg : VIEWER]: Sometimes from 400Mb goes to >1 GB
+[12:42] [yantar92 : MODERATOR]: M-x memory-report
+[12:43] [Zororg : VIEWER]: do you use undo-fu-session?
+
+even buffer-undo-list makes laggy as well
+[12:43] [yantar92 : MODERATOR]: M-x malloc-trim
+[12:44] [Zororg : VIEWER]: I tried igc with pgtk, it took even more memory lol
+[12:44] [Zororg : VIEWER]: still not merged into master yet?
+[12:44] [yantar92 : MODERATOR]: https://yhetil.org/emacs-devel/874impxjj2.fsf@telefonica.net/
+[12:44] [yantar92 : MODERATOR]: IGC branch - new garbage collector (incremental)
+[12:46] [yantar92 : MODERATOR]: clear-image-cache
+[12:46] [Zororg : VIEWER]: Nice.
+
+had been using EWM, so did not wanted to be laggy
+
+https://codeberg.org/ezemtsov/ewm/
+[12:47] [yantar92 : MODERATOR]: (setq gc-cons-percentage 0.2)
+  (setq gc-cons-threshold (* 200 1000 1000))
+        (add-hook
+         'after-init-hook
+         (lambda () (setq gc-cons-threshold (* 20 1000 1000))))
+[12:48] [Zororg : VIEWER]: is it suggested to run
+M-x garbage-collect sometimes?
+[12:48] [Morgan : VIEWER]: a while ago I remeber there was some "explain-pause" library
+[12:49] [yantar92 : MODERATOR]: https://emacsconf.org/2023/talks/gc/
+[12:49] [Morgan : VIEWER]: I see.  it became the problem it sought to overcome
+[12:50] [Nick Anderson : VIEWER]: I like gptel, and im also really liking agent-shell.
+[12:50] [codaman : VIEWER]: *workflow
+[12:51] [codaman : VIEWER]: gptel...does it support latest models? like Opus 4.6?
+[12:52] [George Jones : VIEWER]: workflow++   what are people doing?
+[12:52] [codaman : VIEWER]: ok, thanks 
+[12:54] [codaman : VIEWER]: does anyone have a workflow which uses AI to synthesize notes from separate files? for example if I want AI to look at all 'happy' tags, then provide insights, how do you do that?
+[12:55] [codaman : VIEWER]: the result would be something like, "you seem to be happy on payday or when having your favorite food"
+[12:56] [codaman : VIEWER]: The idea is to find notes from different files and send only those notes (nodes/headings) to the AI to get insights 
+[12:56] [Nick Anderson : VIEWER]: I have processes for that, but they are outside emacs. Basically inferecne each one with structured data output "enrichment" and then you can query that and maybe inference against that to get some narrowed categories
+[12:58] [torusJKL : VIEWER]: Codaman, maybe use the Emacs SKILL from Agent-Shell that does an eval and receives the relevant text.
+[13:00] [codaman : VIEWER]: are you able to pull just content from search results headings?  instead of sending the whole project, send search results?
+[13:01] [torusJKL : VIEWER]: If you can write a function that does that than you should be able to eval it using the Emacs skill.
+[13:01] [codaman : VIEWER]: Ok, I just recently installed agent-shell so I will lookup how to do that. Thanks. 
+[13:02] [Nick Anderson : VIEWER]: For each result, I think you will want a structured response, that you store, that perhaps you will store some embeddings (for similarity match etc ...). And then you will have wild categories all over the place unless you direct it. So, from the enrichments, you can have llm to normalize the categories. then you can find things that are similar to your happy tags and surface their summaries.
+[13:03] [codaman : VIEWER]: My tags are predictable and disciplined.  I use groups for tags too.
+[13:03] [Nick Anderson : VIEWER]: your tags are, but the enrichments that come out of what you ask the llm to extract for you may not be ... unless you are very good about providing the subcategories it should subdivide into.
+[13:03] [codaman : VIEWER]: I can use org-ql to retrieve tags, but I am wondering if someone has a workflow to then send that to gptel or somewhere. 
+[13:03] [Nick Anderson : VIEWER]: there is the gptel meta
+[13:05] [Zororg : VIEWER]: alright, I've to go.
+Thank you for the meet and discussion!
+[13:05] [Nick Anderson : VIEWER]: trying to find the link i cant find the link
+[13:05] [codaman : VIEWER]: My headings are disciplined too.  Usually start with VERB: and an emotion. For example: "'ATE: ice cream and loved it". The heading also have a CREATED:: property.  I do not have a separate diary.  The entire org files are the diary since all headings have a date.
+[13:06] [Nick Anderson : VIEWER]: i thoguth so , but i cant find it
+[13:06] [Nick Anderson : VIEWER]: it's another package
+[13:07] [yantar92 : MODERATOR]: https://codeberg.org/bajsicki/gptel-got
+[13:07] [yantar92 : MODERATOR]: that has a tool for tags
+[13:07] [torusJKL : VIEWER]: Codaman, this skill selects a region of a file using eval:
+https://github.com/xenodium/emacs-skills/blob/main/skills/select/SKILL.md
+[13:08] [codaman : VIEWER]: THANK YOU!!!!!
+[13:10] [codaman : VIEWER]: This was very helpful. Thank you again. 
+[13:11] [Sacha Chua : VIEWER]: Ooh, I had fun making my org-insert-link dwim function look up bookmarks in an Org file and automatically link the region to the bookmark if matching
+[13:12] [George Jones : VIEWER]: share?
+[13:12] [Sacha Chua : VIEWER]: Don't have multiple matching bookmarks 😉
+[13:12] Sacha Chua is now the presenter, set by yantar92
+[13:14] [codaman : VIEWER]: Sacha do you also use denote link or some other file link?
+[13:14] [Nick Anderson : VIEWER]: there is this org-similarty thing too https://github.com/brunoarine/org-similarity
+[13:15] [George Jones : VIEWER]: related tangent, Sacha: how do you capture your bookmarks
+[13:15] [George Jones : VIEWER]: (I was just wrestling with org-protocol)
+[13:18] [yantar92 : MODERATOR]: https://github.com/yantar92/emacs-config/blob/master/config.org#dynamic-block-to-retrieve-google-docs-contents-in-org-format
+[13:19] yantar92 is now the presenter, set by yantar92
+[13:21] [George Jones : VIEWER]: I've long had ~/elisp-public/
+[13:21] [George Jones : VIEWER]: general stuff stays in my config.   Other stuff gets farmed out to ~/elisp-public
+[13:22] Sacha Chua is now the presenter, set by yantar92
+[13:23] [yantar92 : MODERATOR]: https://sachachua.com/blog/2026/03/emacs-lisp-and-nodejs-getting-the-bolded-words-from-a-section-of-a-google-document/
+[13:23] [yantar92 : MODERATOR]: blog post about google api
+[13:25] yantar92 is now the presenter, set by yantar92
+[13:25] [codaman : VIEWER]: Sacha I use Apple Music. I have been trying to figure out how to play songs from Emacs.  I know I can use the URL on a external browser.  But this solution means I can play it from within Emacs, right?
+[13:25] [codaman : VIEWER]: (This is very nice by the way)
+[13:26] [Sacha Chua : VIEWER]: Oh yeah, I just use mpv in my follow
+[13:26] [yantar92 : MODERATOR]: play-sound
+[13:26] [yantar92 : MODERATOR]: (function)
+[13:27] [Sacha Chua : VIEWER]: https://sachachua.com/dotemacs/index.html#videos
+[13:27] [Sacha Chua : VIEWER]: my-org-video-follow
+[13:28] [Sacha Chua : VIEWER]: I don't know if it works with Apple Music, though
+[13:28] [Sacha Chua : VIEWER]: Oooh, there seems to be an apple music cli player
+[13:28] [Sacha Chua : VIEWER]: so you can probably wrap something around that
+[13:30] [codaman : VIEWER]: One last question: Has anyone figured out a good workflow for mobile org files?  I know there are several apps, but are people just exporting to markdown (Obsidian) for mobile notes?
+[13:31] [Morgan : VIEWER]: orgro for viewing a single file.  orgzly for agenda view
+[13:31] [codaman : VIEWER]: I am Apple, (I know, I know, I know!!!)
+[13:31] [yantar92 : MODERATOR]: https://orgmode.org/tools.html
+[13:33] [Morgan : VIEWER]: orgro has support for checkboxes so is pretty great as a shopping list app
+[13:33] [kickingvegas : VIEWER]: My personal approach is to avoid data sync and use a terminal emulator to get at your org files through emacsclient
+[13:34] [codaman : VIEWER]: I struggle to get Blink keybinding to work. I tried but I cannot get the ipad file mappings to work like they do on my Doom Emacs. (I use Tailscale with Blink)
+[13:35] [Morgan : VIEWER]: i've heard horror stories of how bad it is to do storage on apple.  android seems to be pretty easy
+[13:35] [Nick Anderson : VIEWER]: I use syncthing. To avoid sync issues, I have one capture file per other device (like one for my phone, one for a tablet etc ... ) and then from my workstation i can easily grab content and pull into my larger corpus. So i cant really access everythging from the mobile apps, but i can capture which is what i mostly care about, and i can get to everything from my workstation.
+[13:36] [codaman : VIEWER]: I have no storage issues with Apple devices; neither locally nor in iCloud.
+[13:36] [codaman : VIEWER]: I prefer the Tailscale access though.  Like kickingvegas said, it's a lot easier to have a 'home cloud' 
+[13:37] [Sacha Chua : VIEWER]: I miss the swipy keyboard thing when I'm in termux. It's sort of available, but you have to swipe the input to the side, type, and then tell it to send it in.
+[13:37] [Sacha Chua : VIEWER]: Oooh I should probably focus on getting some kind of whisper speech recognition going.
+[13:37] [Sacha Chua : VIEWER]: but typing is more discreet.
+[13:39] [Nick Anderson : VIEWER]: Termux is great
+[13:39] [Nick Anderson : VIEWER]: i use that for serious emacs on android
+[13:39] [Morgan : VIEWER]: latest version of android has added a built-in feature (no app download needed) to run a debian virtual machine
+[13:40] [Morgan : VIEWER]: haven't tried it, but my termux is borked so it might be the next thing i try
+[13:40] [Sacha Chua : VIEWER]: Question: Is there a nice way to get sentence-at-point to understand Org items?
+[13:40] [Sacha Chua : VIEWER]: Right now I'm just overriding it with advice.
+[13:40] [Sacha Chua : VIEWER]: This is a test:
+
+- The quick brown fox jumps over the lazy dog.
+
+It fails if you call (sentence-at-point) from, say, fox
+[13:41] [Sacha Chua : VIEWER]: Ah, good, there's a way to override it and Org is already doing some of it, thanks
+[13:42] [Sacha Chua : VIEWER]: Yup, it just needs an extra entry in there
+[13:42] [Sacha Chua : VIEWER]: (thing-at-point-provider-alist)
+[13:43] [Morgan : VIEWER]: i haven't looked into it but it seems to be entirely seperate from android.  no file access or anything.  but it does have GUI access
+[13:43] [yantar92 : MODERATOR]: https://keepandroidopen.org/
+[13:46] [Morgan : VIEWER]: not really anything to report because i haven't started but i was planning on factoring out the org-habit function that determines if a habit is done in a user customizable function
+[13:46] [Morgan : VIEWER]: we've had a couple discussions on people wanting to extend org-habit, with like numeric habits and stuff and I wanted to extend it to understand org-clock
+[13:47] [yantar92 : MODERATOR]: https://list.orgmode.org/orgmode/87v7g9kq6m.fsf@gmail.com/
+[13:47] [yantar92 : MODERATOR]: person expressed interest to refactor org-habit
+[13:47] [Morgan : VIEWER]: sounds good.  i'll cc them on my work then
+[13:51] [Morgan : VIEWER]: that sounds fun.  i'd show up
+[13:54] [kickingvegas : VIEWER]: Would like to request some tools of mine to be added (Scrim, Captee)
+[13:54] [Sacha Chua : VIEWER]: Christian Tietze - he has office hours
+[13:54] [kickingvegas : VIEWER]: Also Journelly
+[13:54] [codaman : VIEWER]: is Prot still in Cyprus? if so, has anyone heard if he's safe?
+[13:56] [kickingvegas : VIEWER]: Sorta related, but my recent Org support for Casual uses org section predicates a lot to narrow down command choices
+[13:59] [torusJKL : VIEWER]: https://xenodium.com/journelly-for-ios
+[14:00] [yantar92 : MODERATOR]: https://git.sr.ht/~bzg/orgweb/tree/master/item/tools.org
+[14:01] [yantar92 : MODERATOR]: https://orgmode.org/tools.html
+[14:01] [yantar92 : MODERATOR]: https://orgmode.org/tools.org
+[14:02] [Nick Anderson : VIEWER]: org-download?
+[14:02] [Nick Anderson : VIEWER]: org-web-tools?
+[14:02] [Nick Anderson : VIEWER]: .ive used org-web-tools a lot to yank pages to org
+[14:03] [Nick Anderson : VIEWER]: the archive thing is nifty as well
+[14:04] [yantar92 : MODERATOR]: https://github.com/chenyanming/shrface
+[14:04] [yantar92 : MODERATOR]: view websites as Org files. Any website
+[14:04] [yantar92 : MODERATOR]: from eww
+[14:04] [Nick Anderson : VIEWER]: that one is new to me, thanks
+[14:07] [Nick Anderson : VIEWER]: bye, thanks again
+[14:07] [George Jones : VIEWER]: thanks
+[14:07] [oylenshpeegul : VIEWER]: Thanks all!
+
+[12:03] yantar92 is now the presenter
+[12:03] [George Jones : VIEWER]: Are we having fun yet?
+[12:05] [torusJKL : VIEWER]: Hi, first time here. Should I see or hear anything?
+[12:05] [Zororg : VIEWER]: Did orgmode site have update recently?
+
+https://orgmode.org/
+
+
+
+
+Or am i seeing the example syntax being exactly how org mode operates in emacs?
+toggle, link and so?
+[12:08] [Zororg : VIEWER]: Nice
+[12:09] [codaman : VIEWER]: This is my first time here.  Are we allowed to ask questions, or is their an agenda for today?
+[12:10] [Zororg : VIEWER]: I use emacs git , sometimes i see high memory usage and hard to figure whats causing this.
+
+Even with profiler-report I see many times on completing-read or vertico.
+
+But the culprit would be buffer-undo-list or something else.
+
+even one time org-agenda was conusming high memory due to one org file..
+[12:10] [George Jones : VIEWER]: I have a denote-silo like thing I created recently I'd show, get feedback on (any denote users hers?)
+[12:10] [George Jones : VIEWER]: here
+[12:11] [codaman : VIEWER]: Yes, love Denote
+[12:11] [torusJKL : VIEWER]: I'm a light Denote user.
+[12:11] [codaman : VIEWER]: haven't used Silos yet; scared I will fragment myself
+[12:11] [yantar92 : MODERATOR]: https://protesilaos.com/emacs/denote-silo
+[12:11] George Jones is now the presenter, set by yantar92
+[12:12] [Zororg : VIEWER]: i want to use denote badly, but lazily just use datetree single org file 
+[12:12] [codaman : VIEWER]: yes
+[12:15] [codaman : VIEWER]: for Silos, are your org-agenda items in separate views, one for each silo? 
+[12:16] [codaman : VIEWER]: so the diary is decoupled from the silos
+[12:16] [codaman : VIEWER]: well, what about context?
+[12:17] [codaman : VIEWER]: very clever, I want it
+[12:18] [codaman : VIEWER]: Next question for everyone: I'm wondering, more than ever, what is the current/popular/most effective AI solution.  Is the community leaning towards any tool more than others (gptel, agent-shell, claude-code-ide, etc)?
+[12:19] [torusJKL : VIEWER]: Would be great to have a look at the code @George
+[12:20] yantar92 is now the presenter, set by yantar92
+[12:21] [codaman : VIEWER]: for Denote, it's great for creating and finding files.  I had left it, but without it I would need to use something like org-roam. 
+[12:22] [codaman : VIEWER]: Denote allows to type '/.' to see the folders in the minibuffer and know that _tag or --filetitle will immediately find a file.
+[12:22] [torusJKL : VIEWER]: George, when you create a new note do you create a link first and than the new note or create first the note and than link it to another Denote file?
+[12:23] [codaman : VIEWER]: in that example
+[12:23] [George Jones : VIEWER]: Code is here https://codeberg.org/eludom/home.public.elisp-public/src/branch/master/elisp-public/gmj-denote-config.el
+[12:24] [codaman : VIEWER]: the search shows all the files but you have to browse to the list of files to select. With Denote, the completion exposes the files and the file you want is already selected so you just press enter to select it
+[12:24] [George Jones : VIEWER]: Not isolated from my other denote config, so start at (defvar gmj/denote-directories and go to the bottom of fille
+[12:25] [codaman : VIEWER]: ahh
+[12:25] [codaman : VIEWER]: ripgrep?
+[12:25] [yantar92 : MODERATOR]: https://github.com/alphapapa/org-ql
+[12:25] [Morgan : VIEWER]: do you use sparse trees?
+[12:26] [codaman : VIEWER]: can you show another example with the org ql search to find the nodes?
+[12:26] [Zororg : VIEWER]: wait.. how do you search with query?
+
+which exact command?
+
+org-ql-find?
+[12:26] [George Jones : VIEWER]: torusJKL  I usuallly just create notes and link if it makes sense
+[12:27] [Zororg : VIEWER]: Nowadays i'm finding literate config laggy to handle.
+[12:27] [codaman : VIEWER]: this search seems very flexible
+[12:27] [yantar92 : MODERATOR]: helm-org-ql
+[12:28] [codaman : VIEWER]: so you do you care about searching for tags?
+[12:29] [George Jones : VIEWER]: I'm interested in the question that was poted about AI.   I'm manly just using GPTel for dialogs and claude-code command line for fixing my old hand-coded scripts, etc.
+[12:29] [codaman : VIEWER]: I haven't used org-ql for searching files. I've only used for searching tags.  This is very nice.  Very fast and flexible. 
+[12:29] [codaman : VIEWER]: Did you share your code for the search with helm+orgql?
+[12:31] [codaman : VIEWER]: I want to use your code as a headstart, then edit.  
+[12:31] [yantar92 : MODERATOR]: https://github.com/yantar92/emacs-config/blob/master/config.org#live-helm-org-ql-search-in-org
+[12:32] [Zororg : VIEWER]: Any activity from alphapapa these days?
+
+used to see them alot in systemcrafters and reddit.
+[12:33] [Morgan : VIEWER]: but sparse trees don't mix with your fancy org-ql stuff?
+[12:34] [Zororg : VIEWER]: how to avoid deleting content when heading is collapsed?
+
+is there a config?
+
+I use it delete alot, but its easy to remove if not vc chunks
+[12:35] [Morgan : VIEWER]: oh ok.  i don't use wither at the moment so I was just curious.  thanks 😊
+[12:35] [Morgan : VIEWER]: *either
+[12:35] [George Jones : VIEWER]: what are the little dots betweeen headings?
+[12:36] [yantar92 : MODERATOR]: org-fold-catch-invisible-edits-commands
+[12:36] [Zororg : VIEWER]: thanks!
+[12:37] [George Jones : VIEWER]: thanks
+[12:37] [Zororg : VIEWER]: but if i mark from heading start (^) and do Backspace, it still deletes... hehe
+[12:37] [yantar92 : MODERATOR]: prettify-symbols-mode
+[12:37] [yantar92 : MODERATOR]: built-in
+[12:38] [Zororg : VIEWER]: i've delete-selection to t
+[12:38] [yantar92 : MODERATOR]: delete-active-region
+[12:40] [Morgan : VIEWER]: we seem to always have an AI discussion here 😜 are you still interested in talking about AI stuff or are you getting sick of it?
+[12:41] [Zororg : VIEWER]: i mean, what i see from btop
+[12:41] [Zororg : VIEWER]: Sometimes from 400Mb goes to >1 GB
+[12:42] [yantar92 : MODERATOR]: M-x memory-report
+[12:43] [Zororg : VIEWER]: do you use undo-fu-session?
+
+even buffer-undo-list makes laggy as well
+[12:43] [yantar92 : MODERATOR]: M-x malloc-trim
+[12:44] [Zororg : VIEWER]: I tried igc with pgtk, it took even more memory lol
+[12:44] [Zororg : VIEWER]: still not merged into master yet?
+[12:44] [yantar92 : MODERATOR]: https://yhetil.org/emacs-devel/874impxjj2.fsf@telefonica.net/
+[12:44] [yantar92 : MODERATOR]: IGC branch - new garbage collector (incremental)
+[12:46] [yantar92 : MODERATOR]: clear-image-cache
+[12:46] [Zororg : VIEWER]: Nice.
+
+had been using EWM, so did not wanted to be laggy
+
+https://codeberg.org/ezemtsov/ewm/
+[12:47] [yantar92 : MODERATOR]: (setq gc-cons-percentage 0.2)
+  (setq gc-cons-threshold (* 200 1000 1000))
+        (add-hook
+         'after-init-hook
+         (lambda () (setq gc-cons-threshold (* 20 1000 1000))))
+[12:48] [Zororg : VIEWER]: is it suggested to run
+M-x garbage-collect sometimes?
+[12:48] [Morgan : VIEWER]: a while ago I remeber there was some "explain-pause" library
+[12:49] [yantar92 : MODERATOR]: https://emacsconf.org/2023/talks/gc/
+[12:49] [Morgan : VIEWER]: I see.  it became the problem it sought to overcome
+[12:50] [Nick Anderson : VIEWER]: I like gptel, and im also really liking agent-shell.
+[12:50] [codaman : VIEWER]: *workflow
+[12:51] [codaman : VIEWER]: gptel...does it support latest models? like Opus 4.6?
+[12:52] [George Jones : VIEWER]: workflow++   what are people doing?
+[12:52] [codaman : VIEWER]: ok, thanks 
+[12:54] [codaman : VIEWER]: does anyone have a workflow which uses AI to synthesize notes from separate files? for example if I want AI to look at all 'happy' tags, then provide insights, how do you do that?
+[12:55] [codaman : VIEWER]: the result would be something like, "you seem to be happy on payday or when having your favorite food"
+[12:56] [codaman : VIEWER]: The idea is to find notes from different files and send only those notes (nodes/headings) to the AI to get insights 
+[12:56] [Nick Anderson : VIEWER]: I have processes for that, but they are outside emacs. Basically inferecne each one with structured data output "enrichment" and then you can query that and maybe inference against that to get some narrowed categories
+[12:58] [torusJKL : VIEWER]: Codaman, maybe use the Emacs SKILL from Agent-Shell that does an eval and receives the relevant text.
+[13:00] [codaman : VIEWER]: are you able to pull just content from search results headings?  instead of sending the whole project, send search results?
+[13:01] [torusJKL : VIEWER]: If you can write a function that does that than you should be able to eval it using the Emacs skill.
+[13:01] [codaman : VIEWER]: Ok, I just recently installed agent-shell so I will lookup how to do that. Thanks. 
+[13:02] [Nick Anderson : VIEWER]: For each result, I think you will want a structured response, that you store, that perhaps you will store some embeddings (for similarity match etc ...). And then you will have wild categories all over the place unless you direct it. So, from the enrichments, you can have llm to normalize the categories. then you can find things that are similar to your happy tags and surface their summaries.
+[13:03] [codaman : VIEWER]: My tags are predictable and disciplined.  I use groups for tags too.
+[13:03] [Nick Anderson : VIEWER]: your tags are, but the enrichments that come out of what you ask the llm to extract for you may not be ... unless you are very good about providing the subcategories it should subdivide into.
+[13:03] [codaman : VIEWER]: I can use org-ql to retrieve tags, but I am wondering if someone has a workflow to then send that to gptel or somewhere. 
+[13:03] [Nick Anderson : VIEWER]: there is the gptel meta
+[13:05] [Zororg : VIEWER]: alright, I've to go.
+Thank you for the meet and discussion!
+[13:05] [Nick Anderson : VIEWER]: trying to find the link i cant find the link
+[13:05] [codaman : VIEWER]: My headings are disciplined too.  Usually start with VERB: and an emotion. For example: "'ATE: ice cream and loved it". The heading also have a CREATED:: property.  I do not have a separate diary.  The entire org files are the diary since all headings have a date.
+[13:06] [Nick Anderson : VIEWER]: i thoguth so , but i cant find it
+[13:06] [Nick Anderson : VIEWER]: it's another package
+[13:07] [yantar92 : MODERATOR]: https://codeberg.org/bajsicki/gptel-got
+[13:07] [yantar92 : MODERATOR]: that has a tool for tags
+[13:07] [torusJKL : VIEWER]: Codaman, this skill selects a region of a file using eval:
+https://github.com/xenodium/emacs-skills/blob/main/skills/select/SKILL.md
+[13:08] [codaman : VIEWER]: THANK YOU!!!!!
+[13:10] [codaman : VIEWER]: This was very helpful. Thank you again. 
+[13:11] [Sacha Chua : VIEWER]: Ooh, I had fun making my org-insert-link dwim function look up bookmarks in an Org file and automatically link the region to the bookmark if matching
+[13:12] [George Jones : VIEWER]: share?
+[13:12] [Sacha Chua : VIEWER]: Don't have multiple matching bookmarks 😉
+[13:12] Sacha Chua is now the presenter, set by yantar92
+[13:14] [codaman : VIEWER]: Sacha do you also use denote link or some other file link?
+[13:14] [Nick Anderson : VIEWER]: there is this org-similarty thing too https://github.com/brunoarine/org-similarity
+[13:15] [George Jones : VIEWER]: related tangent, Sacha: how do you capture your bookmarks
+[13:15] [George Jones : VIEWER]: (I was just wrestling with org-protocol)
+[13:18] [yantar92 : MODERATOR]: https://github.com/yantar92/emacs-config/blob/master/config.org#dynamic-block-to-retrieve-google-docs-contents-in-org-format
+[13:19] yantar92 is now the presenter, set by yantar92
+[13:21] [George Jones : VIEWER]: I've long had ~/elisp-public/
+[13:21] [George Jones : VIEWER]: general stuff stays in my config.   Other stuff gets farmed out to ~/elisp-public
+[13:22] Sacha Chua is now the presenter, set by yantar92
+[13:23] [yantar92 : MODERATOR]: https://sachachua.com/blog/2026/03/emacs-lisp-and-nodejs-getting-the-bolded-words-from-a-section-of-a-google-document/
+[13:23] [yantar92 : MODERATOR]: blog post about google api
+[13:25] yantar92 is now the presenter, set by yantar92
+[13:25] [codaman : VIEWER]: Sacha I use Apple Music. I have been trying to figure out how to play songs from Emacs.  I know I can use the URL on a external browser.  But this solution means I can play it from within Emacs, right?
+[13:25] [codaman : VIEWER]: (This is very nice by the way)
+[13:26] [Sacha Chua : VIEWER]: Oh yeah, I just use mpv in my follow
+[13:26] [yantar92 : MODERATOR]: play-sound
+[13:26] [yantar92 : MODERATOR]: (function)
+[13:27] [Sacha Chua : VIEWER]: https://sachachua.com/dotemacs/index.html#videos
+[13:27] [Sacha Chua : VIEWER]: my-org-video-follow
+[13:28] [Sacha Chua : VIEWER]: I don't know if it works with Apple Music, though
+[13:28] [Sacha Chua : VIEWER]: Oooh, there seems to be an apple music cli player
+[13:28] [Sacha Chua : VIEWER]: so you can probably wrap something around that
+[13:30] [codaman : VIEWER]: One last question: Has anyone figured out a good workflow for mobile org files?  I know there are several apps, but are people just exporting to markdown (Obsidian) for mobile notes?
+[13:31] [Morgan : VIEWER]: orgro for viewing a single file.  orgzly for agenda view
+[13:31] [codaman : VIEWER]: I am Apple, (I know, I know, I know!!!)
+[13:31] [yantar92 : MODERATOR]: https://orgmode.org/tools.html
+[13:33] [Morgan : VIEWER]: orgro has support for checkboxes so is pretty great as a shopping list app
+[13:33] [kickingvegas : VIEWER]: My personal approach is to avoid data sync and use a terminal emulator to get at your org files through emacsclient
+[13:34] [codaman : VIEWER]: I struggle to get Blink keybinding to work. I tried but I cannot get the ipad file mappings to work like they do on my Doom Emacs. (I use Tailscale with Blink)
+[13:35] [Morgan : VIEWER]: i've heard horror stories of how bad it is to do storage on apple.  android seems to be pretty easy
+[13:35] [Nick Anderson : VIEWER]: I use syncthing. To avoid sync issues, I have one capture file per other device (like one for my phone, one for a tablet etc ... ) and then from my workstation i can easily grab content and pull into my larger corpus. So i cant really access everythging from the mobile apps, but i can capture which is what i mostly care about, and i can get to everything from my workstation.
+[13:36] [codaman : VIEWER]: I have no storage issues with Apple devices; neither locally nor in iCloud.
+[13:36] [codaman : VIEWER]: I prefer the Tailscale access though.  Like kickingvegas said, it's a lot easier to have a 'home cloud' 
+[13:37] [Sacha Chua : VIEWER]: I miss the swipy keyboard thing when I'm in termux. It's sort of available, but you have to swipe the input to the side, type, and then tell it to send it in.
+[13:37] [Sacha Chua : VIEWER]: Oooh I should probably focus on getting some kind of whisper speech recognition going.
+[13:37] [Sacha Chua : VIEWER]: but typing is more discreet.
+[13:39] [Nick Anderson : VIEWER]: Termux is great
+[13:39] [Nick Anderson : VIEWER]: i use that for serious emacs on android
+[13:39] [Morgan : VIEWER]: latest version of android has added a built-in feature (no app download needed) to run a debian virtual machine
+[13:40] [Morgan : VIEWER]: haven't tried it, but my termux is borked so it might be the next thing i try
+[13:40] [Sacha Chua : VIEWER]: Question: Is there a nice way to get sentence-at-point to understand Org items?
+[13:40] [Sacha Chua : VIEWER]: Right now I'm just overriding it with advice.
+[13:40] [Sacha Chua : VIEWER]: This is a test:
+
+- The quick brown fox jumps over the lazy dog.
+
+It fails if you call (sentence-at-point) from, say, fox
+[13:41] [Sacha Chua : VIEWER]: Ah, good, there's a way to override it and Org is already doing some of it, thanks
+[13:42] [Sacha Chua : VIEWER]: Yup, it just needs an extra entry in there
+[13:42] [Sacha Chua : VIEWER]: (thing-at-point-provider-alist)
+[13:43] [Morgan : VIEWER]: i haven't looked into it but it seems to be entirely seperate from android.  no file access or anything.  but it does have GUI access
+[13:43] [yantar92 : MODERATOR]: https://keepandroidopen.org/
+[13:46] [Morgan : VIEWER]: not really anything to report because i haven't started but i was planning on factoring out the org-habit function that determines if a habit is done in a user customizable function
+[13:46] [Morgan : VIEWER]: we've had a couple discussions on people wanting to extend org-habit, with like numeric habits and stuff and I wanted to extend it to understand org-clock
+[13:47] [yantar92 : MODERATOR]: https://list.orgmode.org/orgmode/87v7g9kq6m.fsf@gmail.com/
+[13:47] [yantar92 : MODERATOR]: person expressed interest to refactor org-habit
+[13:47] [Morgan : VIEWER]: sounds good.  i'll cc them on my work then
+[13:51] [Morgan : VIEWER]: that sounds fun.  i'd show up
+[13:54] [kickingvegas : VIEWER]: Would like to request some tools of mine to be added (Scrim, Captee)
+[13:54] [Sacha Chua : VIEWER]: Christian Tietze - he has office hours
+[13:54] [kickingvegas : VIEWER]: Also Journelly
+[13:54] [codaman : VIEWER]: is Prot still in Cyprus? if so, has anyone heard if he's safe?
+[13:56] [kickingvegas : VIEWER]: Sorta related, but my recent Org support for Casual uses org section predicates a lot to narrow down command choices
+
+Or am i seeing the example syntax being exactly how org mode operates in emacs?
+toggle, link and so?
+[12:08] [Zororg : VIEWER]: Nice
+[12:09] [codaman : VIEWER]: This is my first time here.  Are we allowed to ask questions, or is their an agenda for today?
+[12:10] [Zororg : VIEWER]: I use emacs git , sometimes i see high memory usage and hard to figure whats causing this.
+
+Even with profiler-report I see many times on completing-read or vertico.
+
+But the culprit would be buffer-undo-list or something else.
+
+even one time org-agenda was conusming high memory due to one org file..
+[12:10] [George Jones : VIEWER]: I have a denote-silo like thing I created recently I'd show, get feedback on (any denote users hers?)
+[12:10] [George Jones : VIEWER]: here
+[12:11] [codaman : VIEWER]: Yes, love Denote
+[12:11] [torusJKL : VIEWER]: I'm a light Denote user.
+[12:11] [codaman : VIEWER]: haven't used Silos yet; scared I will fragment myself
+[12:11] [yantar92 : MODERATOR]: https://protesilaos.com/emacs/denote-silo
+[12:11] George Jones is now the presenter, set by yantar92
+[12:12] [Zororg : VIEWER]: i want to use denote badly, but lazily just use datetree single org file 
+[12:12] [codaman : VIEWER]: yes
+[12:15] [codaman : VIEWER]: for Silos, are your org-agenda items in separate views, one for each silo? 
+[12:16] [codaman : VIEWER]: so the diary is decoupled from the silos
+[12:16] [codaman : VIEWER]: well, what about context?
+[12:17] [codaman : VIEWER]: very clever, I want it
+[12:18] [codaman : VIEWER]: Next question for everyone: I'm wondering, more than ever, what is the current/popular/most effective AI solution.  Is the community leaning towards any tool more than others (gptel, agent-shell, claude-code-ide, etc)?
+[12:19] [torusJKL : VIEWER]: Would be great to have a look at the code @George
+[12:20] yantar92 is now the presenter, set by yantar92
+[12:21] [codaman : VIEWER]: for Denote, it's great for creating and finding files.  I had left it, but without it I would need to use something like org-roam. 
+[12:22] [codaman : VIEWER]: Denote allows to type '/.' to see the folders in the minibuffer and know that _tag or --filetitle will immediately find a file.
+[12:22] [torusJKL : VIEWER]: George, when you create a new note do you create a link first and than the new note or create first the note and than link it to another Denote file?
+[12:23] [codaman : VIEWER]: in that example
+[12:23] [George Jones : VIEWER]: Code is here https://codeberg.org/eludom/home.public.elisp-public/src/branch/master/elisp-public/gmj-denote-config.el
+[12:24] [codaman : VIEWER]: the search shows all the files but you have to browse to the list of files to select. With Denote, the completion exposes the files and the file you want is already selected so you just press enter to select it
+[12:24] [George Jones : VIEWER]: Not isolated from my other denote config, so start at (defvar gmj/denote-directories and go to the bottom of fille
+[12:25] [codaman : VIEWER]: ahh
+[12:25] [codaman : VIEWER]: ripgrep?
+[12:25] [yantar92 : MODERATOR]: https://github.com/alphapapa/org-ql
+[12:25] [Morgan : VIEWER]: do you use sparse trees?
+[12:26] [codaman : VIEWER]: can you show another example with the org ql search to find the nodes?
+[12:26] [Zororg : VIEWER]: wait.. how do you search with query?
+
+which exact command?
+
+org-ql-find?
+[12:26] [George Jones : VIEWER]: torusJKL  I usuallly just create notes and link if it makes sense
+[12:27] [Zororg : VIEWER]: Nowadays i'm finding literate config laggy to handle.
+[12:27] [codaman : VIEWER]: this search seems very flexible
+[12:27] [yantar92 : MODERATOR]: helm-org-ql
+[12:28] [codaman : VIEWER]: so you do you care about searching for tags?
+[12:29] [George Jones : VIEWER]: I'm interested in the question that was poted about AI.   I'm manly just using GPTel for dialogs and claude-code command line for fixing my old hand-coded scripts, etc.
+[12:29] [codaman : VIEWER]: I haven't used org-ql for searching files. I've only used for searching tags.  This is very nice.  Very fast and flexible. 
+[12:29] [codaman : VIEWER]: Did you share your code for the search with helm+orgql?
+[12:31] [codaman : VIEWER]: I want to use your code as a headstart, then edit.  
+[12:31] [yantar92 : MODERATOR]: https://github.com/yantar92/emacs-config/blob/master/config.org#live-helm-org-ql-search-in-org
+[12:32] [Zororg : VIEWER]: Any activity from alphapapa these days?
+
+used to see them alot in systemcrafters and reddit.
+[12:33] [Morgan : VIEWER]: but sparse trees don't mix with your fancy org-ql stuff?
+[12:34] [Zororg : VIEWER]: how to avoid deleting content when heading is collapsed?
+
+is there a config?
+
+I use it delete alot, but its easy to remove if not vc chunks
+[12:35] [Morgan : VIEWER]: oh ok.  i don't use wither at the moment so I was just curious.  thanks 😊
+[12:35] [Morgan : VIEWER]: *either
+[12:35] [George Jones : VIEWER]: what are the little dots betweeen headings?
+[12:36] [yantar92 : MODERATOR]: org-fold-catch-invisible-edits-commands
+[12:36] [Zororg : VIEWER]: thanks!
+[12:37] [George Jones : VIEWER]: thanks
+[12:37] [Zororg : VIEWER]: but if i mark from heading start (^) and do Backspace, it still deletes... hehe
+[12:37] [yantar92 : MODERATOR]: prettify-symbols-mode
+[12:37] [yantar92 : MODERATOR]: built-in
+[12:38] [Zororg : VIEWER]: i've delete-selection to t
+[12:38] [yantar92 : MODERATOR]: delete-active-region
+[12:40] [Morgan : VIEWER]: we seem to always have an AI discussion here 😜 are you still interested in talking about AI stuff or are you getting sick of it?
+[12:41] [Zororg : VIEWER]: i mean, what i see from btop
+[12:41] [Zororg : VIEWER]: Sometimes from 400Mb goes to >1 GB
+[12:42] [yantar92 : MODERATOR]: M-x memory-report
+[12:43] [Zororg : VIEWER]: do you use undo-fu-session?
+
+even buffer-undo-list makes laggy as well
+[12:43] [yantar92 : MODERATOR]: M-x malloc-trim
+[12:44] [Zororg : VIEWER]: I tried igc with pgtk, it took even more memory lol
+[12:44] [Zororg : VIEWER]: still not merged into master yet?
+[12:44] [yantar92 : MODERATOR]: https://yhetil.org/emacs-devel/874impxjj2.fsf@telefonica.net/
+[12:44] [yantar92 : MODERATOR]: IGC branch - new garbage collector (incremental)
+[12:46] [yantar92 : MODERATOR]: clear-image-cache
+[12:46] [Zororg : VIEWER]: Nice.
+
+had been using EWM, so did not wanted to be laggy
+
+https://codeberg.org/ezemtsov/ewm/
+[12:47] [yantar92 : MODERATOR]: (setq gc-cons-percentage 0.2)
+  (setq gc-cons-threshold (* 200 1000 1000))
+        (add-hook
+         'after-init-hook
+         (lambda () (setq gc-cons-threshold (* 20 1000 1000))))
+[12:48] [Zororg : VIEWER]: is it suggested to run
+M-x garbage-collect sometimes?
+[12:48] [Morgan : VIEWER]: a while ago I remeber there was some "explain-pause" library
+[12:49] [yantar92 : MODERATOR]: https://emacsconf.org/2023/talks/gc/
+[12:49] [Morgan : VIEWER]: I see.  it became the problem it sought to overcome
+[12:50] [Nick Anderson : VIEWER]: I like gptel, and im also really liking agent-shell.
+[12:50] [codaman : VIEWER]: *workflow
+[12:51] [codaman : VIEWER]: gptel...does it support latest models? like Opus 4.6?
+[12:52] [George Jones : VIEWER]: workflow++   what are people doing?
+[12:52] [codaman : VIEWER]: ok, thanks 
+[12:54] [codaman : VIEWER]: does anyone have a workflow which uses AI to synthesize notes from separate files? for example if I want AI to look at all 'happy' tags, then provide insights, how do you do that?
+[12:55] [codaman : VIEWER]: the result would be something like, "you seem to be happy on payday or when having your favorite food"
+[12:56] [codaman : VIEWER]: The idea is to find notes from different files and send only those notes (nodes/headings) to the AI to get insights 
+[12:56] [Nick Anderson : VIEWER]: I have processes for that, but they are outside emacs. Basically inferecne each one with structured data output "enrichment" and then you can query that and maybe inference against that to get some narrowed categories
+[12:58] [torusJKL : VIEWER]: Codaman, maybe use the Emacs SKILL from Agent-Shell that does an eval and receives the relevant text.
+[13:00] [codaman : VIEWER]: are you able to pull just content from search results headings?  instead of sending the whole project, send search results?
+[13:01] [torusJKL : VIEWER]: If you can write a function that does that than you should be able to eval it using the Emacs skill.
+[13:01] [codaman : VIEWER]: Ok, I just recently installed agent-shell so I will lookup how to do that. Thanks. 
+[13:02] [Nick Anderson : VIEWER]: For each result, I think you will want a structured response, that you store, that perhaps you will store some embeddings (for similarity match etc ...). And then you will have wild categories all over the place unless you direct it. So, from the enrichments, you can have llm to normalize the categories. then you can find things that are similar to your happy tags and surface their summaries.
+[13:03] [codaman : VIEWER]: My tags are predictable and disciplined.  I use groups for tags too.
+[13:03] [Nick Anderson : VIEWER]: your tags are, but the enrichments that come out of what you ask the llm to extract for you may not be ... unless you are very good about providing the subcategories it should subdivide into.
+[13:03] [codaman : VIEWER]: I can use org-ql to retrieve tags, but I am wondering if someone has a workflow to then send that to gptel or somewhere. 
+[13:03] [Nick Anderson : VIEWER]: there is the gptel meta
+[13:05] [Zororg : VIEWER]: alright, I've to go.
+Thank you for the meet and discussion!
+[13:05] [Nick Anderson : VIEWER]: trying to find the link i cant find the link
+[13:05] [codaman : VIEWER]: My headings are disciplined too.  Usually start with VERB: and an emotion. For example: "'ATE: ice cream and loved it". The heading also have a CREATED:: property.  I do not have a separate diary.  The entire org files are the diary since all headings have a date.
+[13:06] [Nick Anderson : VIEWER]: i thoguth so , but i cant find it
+[13:06] [Nick Anderson : VIEWER]: it's another package
+[13:07] [yantar92 : MODERATOR]: https://codeberg.org/bajsicki/gptel-got
+[13:07] [yantar92 : MODERATOR]: that has a tool for tags
+[13:07] [torusJKL : VIEWER]: Codaman, this skill selects a region of a file using eval:
+https://github.com/xenodium/emacs-skills/blob/main/skills/select/SKILL.md
+[13:08] [codaman : VIEWER]: THANK YOU!!!!!
+[13:10] [codaman : VIEWER]: This was very helpful. Thank you again. 
+[13:11] [Sacha Chua : VIEWER]: Ooh, I had fun making my org-insert-link dwim function look up bookmarks in an Org file and automatically link the region to the bookmark if matching
+[13:12] [George Jones : VIEWER]: share?
+[13:12] [Sacha Chua : VIEWER]: Don't have multiple matching bookmarks 😉
+[13:12] Sacha Chua is now the presenter, set by yantar92
+[13:14] [codaman : VIEWER]: Sacha do you also use denote link or some other file link?
+[13:14] [Nick Anderson : VIEWER]: there is this org-similarty thing too https://github.com/brunoarine/org-similarity
+[13:15] [George Jones : VIEWER]: related tangent, Sacha: how do you capture your bookmarks
+[13:15] [George Jones : VIEWER]: (I was just wrestling with org-protocol)
+[13:18] [yantar92 : MODERATOR]: https://github.com/yantar92/emacs-config/blob/master/config.org#dynamic-block-to-retrieve-google-docs-contents-in-org-format
+[13:19] yantar92 is now the presenter, set by yantar92
+[13:21] [George Jones : VIEWER]: I've long had ~/elisp-public/
+[13:21] [George Jones : VIEWER]: general stuff stays in my config.   Other stuff gets farmed out to ~/elisp-public
+[13:22] Sacha Chua is now the presenter, set by yantar92
+[13:23] [yantar92 : MODERATOR]: https://sachachua.com/blog/2026/03/emacs-lisp-and-nodejs-getting-the-bolded-words-from-a-section-of-a-google-document/
+[13:23] [yantar92 : MODERATOR]: blog post about google api
+[13:25] yantar92 is now the presenter, set by yantar92
+[13:25] [codaman : VIEWER]: Sacha I use Apple Music. I have been trying to figure out how to play songs from Emacs.  I know I can use the URL on a external browser.  But this solution means I can play it from within Emacs, right?
+[13:25] [codaman : VIEWER]: (This is very nice by the way)
+[13:26] [Sacha Chua : VIEWER]: Oh yeah, I just use mpv in my follow
+[13:26] [yantar92 : MODERATOR]: play-sound
+[13:26] [yantar92 : MODERATOR]: (function)
+[13:27] [Sacha Chua : VIEWER]: https://sachachua.com/dotemacs/index.html#videos
+[13:27] [Sacha Chua : VIEWER]: my-org-video-follow
+[13:28] [Sacha Chua : VIEWER]: I don't know if it works with Apple Music, though
+[13:28] [Sacha Chua : VIEWER]: Oooh, there seems to be an apple music cli player
+[13:28] [Sacha Chua : VIEWER]: so you can probably wrap something around that
+[13:30] [codaman : VIEWER]: One last question: Has anyone figured out a good workflow for mobile org files?  I know there are several apps, but are people just exporting to markdown (Obsidian) for mobile notes?
+[13:31] [Morgan : VIEWER]: orgro for viewing a single file.  orgzly for agenda view
+[13:31] [codaman : VIEWER]: I am Apple, (I know, I know, I know!!!)
+[13:31] [yantar92 : MODERATOR]: https://orgmode.org/tools.html
+[13:33] [Morgan : VIEWER]: orgro has support for checkboxes so is pretty great as a shopping list app
+[13:33] [kickingvegas : VIEWER]: My personal approach is to avoid data sync and use a terminal emulator to get at your org files through emacsclient
+[13:34] [codaman : VIEWER]: I struggle to get Blink keybinding to work. I tried but I cannot get the ipad file mappings to work like they do on my Doom Emacs. (I use Tailscale with Blink)
+[13:35] [Morgan : VIEWER]: i've heard horror stories of how bad it is to do storage on apple.  android seems to be pretty easy
+[13:35] [Nick Anderson : VIEWER]: I use syncthing. To avoid sync issues, I have one capture file per other device (like one for my phone, one for a tablet etc ... ) and then from my workstation i can easily grab content and pull into my larger corpus. So i cant really access everythging from the mobile apps, but i can capture which is what i mostly care about, and i can get to everything from my workstation.
+[13:36] [codaman : VIEWER]: I have no storage issues with Apple devices; neither locally nor in iCloud.
+[13:36] [codaman : VIEWER]: I prefer the Tailscale access though.  Like kickingvegas said, it's a lot easier to have a 'home cloud' 
+[13:37] [Sacha Chua : VIEWER]: I miss the swipy keyboard thing when I'm in termux. It's sort of available, but you have to swipe the input to the side, type, and then tell it to send it in.
+[13:37] [Sacha Chua : VIEWER]: Oooh I should probably focus on getting some kind of whisper speech recognition going.
+[13:37] [Sacha Chua : VIEWER]: but typing is more discreet.
+[13:39] [Nick Anderson : VIEWER]: Termux is great
+[13:39] [Nick Anderson : VIEWER]: i use that for serious emacs on android
+[13:39] [Morgan : VIEWER]: latest version of android has added a built-in feature (no app download needed) to run a debian virtual machine
+[13:40] [Morgan : VIEWER]: haven't tried it, but my termux is borked so it might be the next thing i try
+[13:40] [Sacha Chua : VIEWER]: Question: Is there a nice way to get sentence-at-point to understand Org items?
+[13:40] [Sacha Chua : VIEWER]: Right now I'm just overriding it with advice.
+[13:40] [Sacha Chua : VIEWER]: This is a test:
+
+- The quick brown fox jumps over the lazy dog.
+
+It fails if you call (sentence-at-point) from, say, fox
+[13:41] [Sacha Chua : VIEWER]: Ah, good, there's a way to override it and Org is already doing some of it, thanks
+[13:42] [Sacha Chua : VIEWER]: Yup, it just needs an extra entry in there
+[13:42] [Sacha Chua : VIEWER]: (thing-at-point-provider-alist)
+[13:43] [Morgan : VIEWER]: i haven't looked into it but it seems to be entirely seperate from android.  no file access or anything.  but it does have GUI access
+[13:43] [yantar92 : MODERATOR]: https://keepandroidopen.org/
+[13:46] [Morgan : VIEWER]: not really anything to report because i haven't started but i was planning on factoring out the org-habit function that determines if a habit is done in a user customizable function
+[13:46] [Morgan : VIEWER]: we've had a couple discussions on people wanting to extend org-habit, with like numeric habits and stuff and I wanted to extend it to understand org-clock
+[13:47] [yantar92 : MODERATOR]: https://list.orgmode.org/orgmode/87v7g9kq6m.fsf@gmail.com/
+[13:47] [yantar92 : MODERATOR]: person expressed interest to refactor org-habit
+[13:47] [Morgan : VIEWER]: sounds good.  i'll cc them on my work then
+[13:51] [Morgan : VIEWER]: that sounds fun.  i'd show up
+[13:54] [kickingvegas : VIEWER]: Would like to request some tools of mine to be added (Scrim, Captee)
+[13:54] [Sacha Chua : VIEWER]: Christian Tietze - he has office hours
+[13:54] [kickingvegas : VIEWER]: Also Journelly
+[13:54] [codaman : VIEWER]: is Prot still in Cyprus? if so, has anyone heard if he's safe?
+[13:56] [kickingvegas : VIEWER]: Sorta related, but my recent Org support for Casual uses org section predicates a lot to narrow down command choices
+[13:59] [torusJKL : VIEWER]: https://xenodium.com/journelly-for-ios
+[14:00] [yantar92 : MODERATOR]: https://git.sr.ht/~bzg/orgweb/tree/master/item/tools.org
+[14:01] [yantar92 : MODERATOR]: https://orgmode.org/tools.html
+[14:01] [yantar92 : MODERATOR]: https://orgmode.org/tools.org
+[14:02] [Nick Anderson : VIEWER]: org-download?
+[14:02] [Nick Anderson : VIEWER]: org-web-tools?
+[14:02] [Nick Anderson : VIEWER]: .ive used org-web-tools a lot to yank pages to org
+[14:03] [Nick Anderson : VIEWER]: the archive thing is nifty as well
+[14:04] [yantar92 : MODERATOR]: https://github.com/chenyanming/shrface
+[14:04] [yantar92 : MODERATOR]: view websites as Org files. Any website
+[14:04] [yantar92 : MODERATOR]: from eww
+[14:04] [Nick Anderson : VIEWER]: that one is new to me, thanks
+[14:07] [Nick Anderson : VIEWER]: bye, thanks again
+[14:07] [George Jones : VIEWER]: thanks
+[14:07] [oylenshpeegul : VIEWER]: Thanks all!

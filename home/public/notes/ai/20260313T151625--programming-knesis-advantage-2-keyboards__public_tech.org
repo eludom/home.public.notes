@@ -1,0 +1,12 @@
+#+title:      programming knesis advantage 2 keyboards
+#+date:       [2026-03-13 Fri 15:16]
+#+filetags:   :public:tech:
+#+identifier: 20260313T151625
+#+last_saved: 2026-03-13 15:18
+
+
+How do I program a Knesis advantage 2 keyboard with a specific dealy before the TAB
+
+^L  oc  <RET>  TAB  <RET>
+
+

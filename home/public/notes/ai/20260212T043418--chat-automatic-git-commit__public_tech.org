@@ -2,7 +2,7 @@
 #+date:       [2026-02-12 Thu 04:34]
 #+filetags:   :public:tech:
 #+identifier: 20260212T043418
-#+last_saved: 2026-02-12 06:36
+#+last_saved: 2026-03-12 11:46
 
 
 * Prompt 1: git auto commit in emacs
@@ -190,4 +190,46 @@ Or for more control, show the diff first then prompt:
 #+end_src
 
 You might prefer enabling this selectively rather than globally—perhaps via a minor mode or directory-local variable to avoid constant prompts.
+
+
+* Squash from Google Search/Gemini
+In Magit, you can squash commits using an interactive rebase session or by using fixup/squash commits with . [1, 2]  
+Method 1: Using Interactive Rebase 
+This method is suitable for organizing a series of commits into one or more squashed commits. 
+
+1. Open the Magit status buffer by typing . 
+2. Navigate to the log section, and place your cursor on the oldest of the commits you want to squash (this will be the commit that all subsequent commits are squashed into). 
+3. Press r to bring up the rebase popup, then press i to start an interactive rebase. This opens a buffer with a list of the commits. 
+4. In the rebase buffer, move your cursor to the other commits you want to combine, and for each, press s to mark them for squash into the commit above it. 
+5. Press  to start the rebase. 
+6. A new buffer will appear, prompting you to edit the combined commit message. Edit as desired, then press  again to finalize the squash operation. [1, 5, 6, 7, 8]  
+
+Method 2: Using Fixup/Squash Commits with  
+This streamlined workflow is great for adding small fixes or related changes to a specific, older commit. 
+
+1. Configure : For this to work automatically during rebase, you should have  set to  in your Git config. 
+2. Stage the changes you want to add to the older commit. 
+3. In the Magit status buffer, press  to open the commit popup, then press  (for fixup) or  (for squash). 
+
+	• Fixup () automatically uses the target commit's message, skipping the message edit step later. 
+	• Squash () prompts you to write a new, combined commit message later. 
+
+4. A log buffer will appear; navigate to the specific commit you want to fix up or squash into and select it (usually by pressing ). This creates a new "fixup!" or "squash!" commit that targets the selected commit. 
+5. Later, when you are ready to combine the commits, initiate an interactive rebase (as described above) using  or . With  enabled, Magit will automatically order the fixup commits correctly and mark them for squashing, so you just need to press  to confirm and complete the rebase. [2, 9, 10, 11, 12]  
+
+AI can make mistakes, so double-check responses
+
+[1] https://www.lvguowei.me/post/magit-rebase/
+[2] https://www.reddit.com/r/emacs/comments/2x1uzv/simple_but_really_useful_magit_feature_staging/
+[3] https://www.youtube.com/watch?v=V5KrD7CmO4o
+[4] https://patrickleet.medium.com/a-guide-to-git-with-trunk-based-development-1e6345c65c78
+[5] https://systemcrafters.net/mastering-git-with-magit/using-interactive-rebase/
+[6] https://www.masteringemacs.org/article/introduction-magit-emacs-mode-git
+[7] https://www.masteringemacs.org/article/introduction-magit-emacs-mode-git
+[8] https://systemcrafters.net/mastering-git-with-magit/using-interactive-rebase/
+[9] https://www.reddit.com/r/emacs/comments/2q7ohw/til_how_to_squash_commits_using_magit/
+[10] https://docs.magit.vc/devel/magit/Editing-any-reachable-commit.html
+[11] https://emacs.stackexchange.com/questions/71531/how-to-properly-use-magit-fixup
+[12] https://docs.magit.vc/magit/Editing-any-reachable-commit-and-rebasing-immediately.html
+
 

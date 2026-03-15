@@ -1,0 +1,466 @@
+#+title:      CHAT org-capture and brave
+#+date:       [2026-03-11 Wed 16:07]
+#+filetags:   :emacs:public:tech:
+#+identifier: 20260311T160749
+#+last_saved: 2026-03-13 16:30
+
+
+* Summary
+To capture HTML pages from the Brave browser into Emacs using org-capture on Arch Linux, you need three pieces working together:
+
+- org-protocol enabled in Emacs
+- a system handler for the org-protocol:// URL scheme
+- a browser bookmarklet (or extension) that sends the page URL/title/selection
+
+Once configured, clicking the bookmarklet in Brave will send the current page to Emacs and trigger an org-capture template.
+
+* 1. Enable org-protocol in Emacs
+Add this to your Emacs configuration:
+
+#+begin_src emacs-lisp
+(require 'org-protocol)
+#+end_src
+
+You also need a capture template that org-protocol will call:
+
+#+begin_src emacs-lisp
+(setq org-capture-templates
+      '(("w" "Web page" entry
+         (file "~/org/web.org")
+         "* %:description\n:PROPERTIES:\n:URL: %:link\n:END:\n\n%:initial\n\n%U\n")))
+#+end_src
+
+Important variables provided by org-protocol:
+
+- %:link        → page URL
+- %:description → page title
+- %:initial     → selected text
+- %U            → timestamp
+
+* 2. Register org-protocol with the system (Arch Linux)
+You must tell Linux what to do with org-protocol:// URLs.
+
+Create this file:
+
+~/.local/share/applications/org-protocol.desktop
+
+Contents:
+
+#+begin_src ini
+[Desktop Entry]
+Name=org-protocol
+Exec=emacsclient %u
+Type=Application
+Terminal=false
+MimeType=x-scheme-handler/org-protocol
+#+end_src
+
+Then register it:
+
+#+begin_src bash
+xdg-mime default org-protocol.desktop x-scheme-handler/org-protocol
+update-desktop-database ~/.local/share/applications
+#+end_src
+
+Test it:
+
+#+begin_src bash
+xdg-open "org-protocol://capture?template=w&url=https://example.com&title=Test"
+#+end_src
+
+If Emacs pops up a capture buffer, it works.
+
+* 3. Ensure emacsclient works
+org-protocol calls emacsclient, so Emacs must be running as a server.
+
+Add to your config:
+
+#+begin_src emacs-lisp
+(require 'server)
+(unless (server-running-p)
+  (server-start))
+#+end_src
+
+Or start Emacs with:
+
+#+begin_src bash
+emacs --daemon
+#+end_src
+
+* 4. Add a Brave bookmarklet
+Brave supports bookmarklets (no extension required).
+
+Create a bookmark with this as the URL:
+
+#+begin_src javascript
+javascript:location.href='org-protocol://capture?template=w&url='
++encodeURIComponent(location.href)
++'&title='+encodeURIComponent(document.title)
++'&body='+encodeURIComponent(window.getSelection());
+#+end_src
+
+When clicked:
+
+- Brave calls org-protocol://
+- Linux launches emacsclient
+- Emacs runs org-capture
+- The page is stored in your template
+
+* 5. Optional: capture full page instead of selection
+If you want the selected HTML/text captured:
+
+Use %:body in your template.
+
+Example:
+
+#+begin_src emacs-lisp
+"* %:description
+:PROPERTIES:
+:URL: %:link
+:END:
+
+#+begin_quote
+%:body
+#+end_quote
+"
+#+end_src
+
+* 6. Quick troubleshooting checklist
+If it doesn't work:
+
+- Verify handler:
+  #+begin_src bash
+  xdg-mime query default x-scheme-handler/org-protocol
+  #+end_src
+
+- Verify emacs server:
+  #+begin_src bash
+  emacsclient -e "(+ 1 2)"
+  #+end_src
+
+- Test manually:
+  #+begin_src bash
+  xdg-open "org-protocol://capture?template=w&url=test&title=test"
+  #+end_src
+
+* 7. Resulting workflow
+Your capture workflow becomes:
+
+1. Visit a page in Brave
+2. Select text (optional)
+3. Click bookmarklet
+4. Emacs opens org-capture buffer
+5. Save → page stored in org file
+
+* 8. If you'd like
+I can also show you a **much nicer org-capture template for research/web notes** (with automatic source blocks, quotes, and tags). It makes captured pages far more useful when you revisit them later.
+
+* Summary
+You are seeing the correct behavior: in org-protocol captures, **`%:initial` is the selected text from the browser**, and **`%:body` is usually the same thing unless the browser explicitly sends a separate body parameter**. The bookmarklet I gave you only sends the selection, so `%:body` and `%:initial` end up identical.
+
+If you want the **entire HTML page**, you must explicitly send `document.body.innerHTML` (or `innerText`) in the bookmarklet.
+
+Below are three useful variants.
+
+* 1. Current behavior (selection only)
+This is what you effectively have now.
+
+Bookmarklet:
+
+#+begin_src javascript
+javascript:location.href='org-protocol://capture?template=w&url='
++encodeURIComponent(location.href)
++'&title='+encodeURIComponent(document.title)
++'&body='+encodeURIComponent(window.getSelection());
+#+end_src
+
+Then:
+
+- `%:body` → selected text
+- `%:initial` → same selected text
+
+* 2. Capture the entire page text
+If you want the **whole readable page content**, use `innerText`.
+
+Bookmarklet:
+
+#+begin_src javascript
+javascript:location.href='org-protocol://capture?template=w&url='
++encodeURIComponent(location.href)
++'&title='+encodeURIComponent(document.title)
++'&body='+encodeURIComponent(document.body.innerText);
+#+end_src
+
+Your template can then do:
+
+#+begin_src emacs-lisp
+"* %:description
+:PROPERTIES:
+:URL: %:link
+:END:
+
+#+begin_quote
+%:body
+#+end_quote
+"
+#+end_src
+
+This produces a large but readable capture.
+
+* 3. Capture full HTML (sometimes better)
+If you want **raw HTML** (useful for later processing):
+
+Bookmarklet:
+
+#+begin_src javascript
+javascript:location.href='org-protocol://capture?template=w&url='
++encodeURIComponent(location.href)
++'&title='+encodeURIComponent(document.title)
++'&body='+encodeURIComponent(document.body.innerHTML);
+#+end_src
+
+Now `%:body` contains the full page HTML.
+
+* 4. My preferred research capture template
+This is the one I actually recommend for web research.
+
+#+begin_src emacs-lisp
+(setq org-capture-templates
+      '(("w" "Web research" entry
+         (file "~/org/web.org")
+         "* %:description
+:PROPERTIES:
+:URL: %:link
+:CAPTURED: %U
+:END:
+
+** Notes
+
+%?
+
+** Excerpt
+#+begin_quote
+%:initial
+#+end_quote
+")))
+#+end_src
+
+Workflow:
+
+- select interesting text
+- click bookmarklet
+- excerpt is stored automatically
+- you write notes above it
+
+This avoids saving huge HTML blobs but preserves the useful quote.
+
+* 5. Small trick most org-protocol users miss
+You can **have two bookmarklets**:
+
+- *Capture Selection*
+- *Capture Full Page*
+
+I usually name them:
+
+- `org:quote`
+- `org:page`
+
+That way you decide at capture time.
+
+* 6. If you want, I can also show you
+A **very nice “Org-roam style web capture”** that automatically creates:
+
+- permanent IDs
+- backlinks
+- clean citation blocks
+
+It's one of the most powerful org-protocol setups and fits well with an Emacs-centric workflow like yours.
+
+
+After the capture using
+
+    ;; w - Web research (org-protocol)
+  (add-to-list 'org-capture-templates
+               `("w" "Web research" entry
+                 (file+datetree "~/org/web.org")
+                 ,(concat "* %:description\n"
+                          ":PROPERTIES:\n"
+                          ":URL: %:link\n"
+                          ":END:\n\n"
+  			"** Notes\n"
+  			"%?\n"
+  			"** Excerpt\n"
+                          "#+begin_quote\n"
+                          "%:initial\n"
+                          "#+end_quote\n\n"
+                          "%U\n"))
+               t)
+
+        The cursor is where I want it (after notes) but the, the emacs window is at the front, but focus is not on the emacs window.   How do I fix that
+
+The issue is that the window is raised but not focused. Add this to your config:
+
+#+begin_src elisp
+(defun my/focus-frame-after-capture ()
+  (select-frame-set-input-focus (selected-frame)))
+
+(add-hook 'org-capture-mode-hook #'my/focus-frame-after-capture)
+#+end_src
+
+Or if that doesn't work (depends on your window manager), try:
+
+#+begin_src elisp
+(add-hook 'org-capture-mode-hook
+          (lambda ()
+            (raise-frame)
+            (x-focus-frame (selected-frame))))
+#+end_src
+
+For some Linux window managers, you may also need:
+
+#+begin_src elisp
+(add-hook 'org-capture-mode-hook
+          (lambda ()
+            (call-process "wmctrl" nil nil nil "-a" "emacs")))
+#+end_src
+
+This requires =wmctrl= to be installed (=sudo apt install wmctrl=).
+
+Which desktop environment/window manager are you using?
+
+Good queston.   Arch/Manjaro
+
+On Manjaro, check which one you're running:
+
+#+begin_src bash
+echo $XDG_CURRENT_DESKTOP
+#+end_src
+
+#+RESULTS:
+: KDE
+
+or
+
+#+begin_src bash
+echo $DESKTOP_SESSION
+#+end_src
+
+In the meantime, try the =wmctrl= approach first since it works across most DEs:
+
+#+begin_src bash
+sudo pacman -S wmctrl
+#+end_src
+
+Then in your config:
+
+#+begin_src elisp
+(add-hook 'org-capture-mode-hook
+          (lambda ()
+            (call-process "wmctrl" nil nil nil "-a" "emacs")))
+#+end_src
+
+If you're on *Wayland* (GNOME Wayland, KDE Plasma Wayland), =wmctrl= won't work and you'll need a different approach. Check with:
+
+#+begin_src bash
+echo $XDG_SESSION_TYPE
+#+end_src
+
+If it says =wayland=, let me know which DE and I'll give you the right solution.
+
+KDE
+
+Good, KDE Plasma. Now check if you're on X11 or Wayland:
+
+#+begin_src bash
+
+#+end_src
+
+#+RESULTS:
+: wayland
+
+If it's *x11*, the wmctrl solution will work:
+
+#+begin_src bash
+sudo pacman -S wmctrl
+#+end_src
+
+#+begin_src elisp
+(add-hook 'org-capture-mode-hook
+          (lambda ()
+            (call-process "wmctrl" nil nil nil "-a" "emacs")))
+#+end_src
+
+If it's *wayland*, use =kdotool= instead:
+
+#+begin_src bash
+yay -S kdotool
+#+end_src
+
+#+begin_src elisp
+(add-hook 'org-capture-mode-hook
+          (lambda ()
+            (call-process "kdotool" nil nil nil "search" "--name" "emacs" "windowactivate")))
+#+end_src
+
+Which one does it return?
+
+wayland
+
+On KDE Wayland, use =kdotool=:
+
+#+begin_src bash
+yay -S kdotool
+#+end_src
+
+Then add to your config:
+
+#+begin_src elisp
+(add-hook 'org-capture-mode-hook
+          (lambda ()
+            (call-process "kdotool" nil nil nil "search" "--name" "emacs" "windowactivate")))
+#+end_src
+
+#+RESULTS:
+| #[nil ((call-process kdotool nil nil nil search --name emacs windowactivate)) nil] |
+
+If you don't have =yay=, you can use =pamac=:
+
+#+begin_src bash
+pamac install kdotool
+#+end_src
+
+Or build from AUR manually. Let me know if it works!
+
+yay -S kdetool failed with
+(1/1) checking for file conflicts                                                              [########################################################] 100%
+error: failed to commit transaction (conflicting files)
+libgcc: /usr/lib/libgcc_s.so exists in filesystem (owned by gcc-libs)
+libgcc: /usr/lib/libgcc_s.so.1 exists in filesystem (owned by gcc-libs)
+libgcc: /usr/share/licenses/gcc-libs/RUNTIME.LIBRARY.EXCEPTION exists in filesystem (owned by gcc-libs)
+Errors occurred, no packages were upgraded.
+ -> error installing repo packages
+error installing repo packages
+ 
+
+That's a common Manjaro package conflict. Fix it first:
+
+#+begin_src bash
+sudo pacman -Syu --overwrite '/usr/lib/libgcc*' --overwrite '/usr/share/licenses/gcc-libs/*'
+#+end_src
+
+Then try again:
+
+#+begin_src bash
+yay -S kdotool
+#+end_src
+
+Alternatively, if you want to avoid the conflict entirely, try installing from source:
+
+#+begin_src bash
+git clone https://github.com/jinliu/kdotool.git
+cd kdotool
+cargo build --release
+sudo cp target/release/kdotool /usr/local/bin/
+#+end_src
+
+(This requires =cargo= - install with =sudo pacman -S rust= if needed)

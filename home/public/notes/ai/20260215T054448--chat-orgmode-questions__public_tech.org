@@ -2,7 +2,7 @@
 #+date:       [2026-02-15 Sun 05:44]
 #+filetags:   :public:tech:
 #+identifier: 20260215T054448
-#+last_saved: 2026-03-08 16:16
+#+last_saved: 2026-03-12 12:39
 
 
 * Automatically adding checkboxes in orgmode
@@ -676,3 +676,104 @@ If you have a column formula like =$3=@-1$1=, it means "take the value from colu
 ** Key point:
 
 For *column formulas* (=:
+* org agenda setting first field
+#+begin_example
+
+20260116T103011--diary__planning:Sched.15x:  TODO Ask E-Trade how to access account if I loose my phone
+
+In org agenda my file, "diary.org" is is hardlinked to a denote file  20260116T103011--diary__planning.org
+The longer name is showing up in the first column of the agenda.   How can I force it to use the shorter
+name or some arbitarary value?
+
+In Org Agenda, the first column typically shows the category, which defaults to the filename. You have a few options:
+
+,** Option 1: Set =#+CATEGORY= in the file
+
+Add this near the top of your =20260116T103011--diary__planning.org= file:
+
+,#+begin_src org
+,#+CATEGORY: diary
+,#+end_src
+
+,** Option 2: Set category per heading
+
+Add a property to specific headings:
+
+,#+begin_src org
+,* TODO Ask E-Trade how to access account if I loose my phone
+:PROPERTIES:
+:CATEGORY: diary
+:END:
+,#+end_src
+
+,** Option 3: Adjust the agenda prefix format
+
+Customize how much space the category gets:
+
+,#+begin_src elisp
+(setq org-agenda-prefix-format
+      '((agenda . " %i %-12:c%?-12t% s")
+        (todo . " %i %-12:c")
+        (tags . " %i %-12:c")
+        (search . " %i %-12:c")))
+,#+end_src
+
+Change =%-12:c= to =%-8:c= for a shorter category column (8 chars), which will truncate long names.
+
+,** Option 4: Truncate category display
+
+,#+begin_src elisp
+(setq org-agenda-category-max-length 8)
+,#+end_src
+
+---
+
+,*Simplest fix:* Add =#+CATEGORY: diary= to your denote file.
+#+end_example
+
+** Whats the difference/function of diary and overview
+  
+#+CATEGORY: diary
+
+#+STARTUP:     overview
+
+These are completely different settings:
+
+* =#+CATEGORY: diary=
+
+Sets a *tag/label* for agenda display:
+- Controls what appears in the first column of Org Agenda
+- Used for filtering in agenda views (e.g., =C-c a / c diary=)
+- Inherited by all headings in the file (unless overridden)
+
+* =#+STARTUP: overview=
+
+Controls *initial folding state* when you open the file:
+- =overview= — show only top-level headings (everything folded)
+- =content= — show all headings, but no body text
+- =showall= — fully expanded
+- =showeverything= — expanded, including drawers
+
+---
+
+So =CATEGORY= affects agenda appearance, while =STARTUP= affects how the file looks when you first open it.
+
+How do I set overview as the default state for all org files
+
+Add this to your Emacs config:
+
+#+begin_src elisp
+(setq org-startup-folded 'overview)
+#+end_src
+
+#+RESULTS:
+: overview
+
+Other options:
+- ='overview= — only top-level headings
+- ='content= — all headings, no body
+- ='showall= — fully expanded
+- ='show2levels=, ='show3levels=, etc. — show N levels of headings
+- =nil= — respect individual file settings only
+
+The =#+STARTUP:= keyword in individual files will override this default.

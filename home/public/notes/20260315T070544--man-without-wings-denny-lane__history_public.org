@@ -1,0 +1,164 @@
+#+title:      Man without Wings - Denny Lane
+#+date:       [2026-03-15 Sun 07:05]
+#+filetags:   :history:public:
+#+identifier: 20260315T070544
+#+last_saved: 2026-03-15 07:06
+
+
+
+Prompt: Paul McCartney just released a video "Man on the Run" chronicaling his life after leaving the Beatles, trying to find himself, his own ideneity and the career of Wings as part of that.    At the end that film, Dennie Lane left wings which more or less ended the band.    Given what's know of Lane's life and career over the next 10 years, what would be the plot and highights of a similiar video by/about him.
+
+This is great material for a documentary concept. Here's a treatment structured for your org-mode workflow:
+
+#+begin_src org
+* "Man Without Wings" — A Documentary Treatment
+** The Denny Laine Story, 1981–1991
+
+** Framing Concept
+
+Where /Man on the Run/ is Paul McCartney's story of escaping
+the shadow of the Beatles by building something new, Denny
+Laine's story is the inverse: a man who spent a decade in
+/someone else's/ shadow, and must now find out who he is when
+that shadow is gone.  The film's central question isn't
+"Can I follow the Beatles?" — it's the harder one:
+"Who am I when I'm not standing next to someone famous?"
+
+The bitter irony is that Laine had already lived this once
+before.  He left the Moody Blues in 1966 — just before they
+pivoted to /Days of Future Passed/ and became legends.
+Justin Hayward replaced him.  History repeated itself
+at an even larger scale with Wings.
+
+** Act I: The Slow Unraveling (1980–1981)
+
+The film opens not at a dramatic rupture but at a slow
+leak.  McCartney's January 1980 marijuana arrest in Japan
+didn't end Wings instantly — it just let the air out.  The
+sell-out tour was cancelled.  The band drifted.  Denny
+released /Japanese Tears/ in the limbo period, an album
+of leftover Wings sessions renamed and rebranded as a solo
+record — itself a metaphor for his whole situation.
+
+Key beats:
+- The Japan arrest and its chilling effect on McCartney's
+  willingness to tour
+- John Lennon's murder (December 1980) hardening McCartney's
+  resolve /not/ to tour — the final death blow for Wings
+- Denny's April 27, 1981 announcement that he's leaving:
+  framed not as a dramatic exit but as a man who finally
+  accepts the band is already gone
+- The camera lingers on the contrast: Paul retreats to the
+  studio and rebuilds his solo stardom.  Denny has no such
+  safety net.
+
+** Act II: Still in the Orbit (1982–1983)
+
+A strange in-between period.  Denny is nominally "free" but
+still gravitating around McCartney.  He contributes guitar to
+/Tug of War/ (1982) and /Pipes of Peace/ (1983).  He
+co-writes "Rainclouds," the B-side to "Ebony and Ivory" —
+a song that goes to #1 worldwide, with Denny's name buried on
+the flip side.  He adds backing vocals to George Harrison's
+"All Those Years Ago," the Lennon tribute — a small but
+poignant appearance at the edges of the Beatles' grief.
+
+His own first post-Wings album, /Anyone Can Fly/ (1982),
+arrives on the small Scratch Records label.  The title is
+either defiant or wistful depending on the day.
+
+Meanwhile the personal life is detonating.  His marriage to
+the flamboyant American rock scenester Jo Jo Laine — herself
+a figure out of a separate, wilder film — collapses.  The
+divorce is expensive and acrimonious.  Then in April–May 1983,
+Jo Jo sells her memoirs to the /Sunday People/ tabloid under
+the headline "My Galaxy of Pop Star Lovers."  The installments,
+with chapter titles like "Lust at First Sight," detail life on
+the Wings tours in unflattering terms.  McCartney's people
+reportedly pursue legal options.  For Denny, it's public
+humiliation layered on professional drift.
+
+** Act III: The Long Grind (1984–1986)
+
+The mid-1980s are the film's darkest valley.  The MTV era has
+no use for Denny Laine.  Wings is now cultural kitsch —
+flared trousers, feathered hair, the whole aesthetic mocked
+as Stone Age in the age of synth-pop and shoulder pads.
+Paul McCartney is somehow navigating the decade and
+staying relevant.  Denny is releasing albums on small labels
+(/Hometown Girls/, 1985) that achieve cult followings but
+no chart positions, distributed mainly in the UK and Europe.
+
+The film's gut-punch moment comes in 1986: bankruptcy.
+The costly divorce and the failed solo career have caught
+up with him.  To settle his debts, Denny is forced to sell
+his songwriting share of the Wings catalog back to McCartney
+— including his co-write on "Mull of Kintyre," at the time
+the UK's best-selling single of all time (outselling even
+Lennon/McCartney titles).  The tabloids run with it:
+*"Mug of Kintyre."*
+
+The film pauses here.  A song he co-wrote while standing
+on a Scottish hillside with Paul, looking out over the mull
+they both loved — now Paul's entirely.  The camera doesn't
+need to editorialize.
+
+** Act IV: Rebuilding on His Own Terms (1987–1991)
+
+Out of bankruptcy, Denny keeps making records on his own
+terms.  /Wings on My Feet/ (1987), /Lonely Road/ (1988),
+/Master Suite/ (1988) — the titles read like a man processing
+his situation in real time.  They don't chart.  He doesn't
+care, or learns not to.  The interviews from this era
+show a man who has quietly accepted what he is: a working
+musician, a very good one, who happened to play on some
+of the most important records of the 1970s.
+
+The closing act emphasizes a kind of hard-won equanimity.
+He tours relentlessly.  He performs "Go Now" every night —
+his one solo moment of genuine stardom, from a band he
+also left too early.  He plays his guitar.
+
+A closing reflection, drawn from his later interviews:
+/"I never really had a big hit, but people will come up/
+/to me and say: 'I've got all of your solo stuff, I know/
+/every song you've ever written.' It's a compliment./
+/You've gotten across to more people than you thought."/
+
+** Possible Title Cards / Chapter Headings
+
+- "Go Now" (1964–1966): The First Exit
+- "Japanese Tears" (1980–1981): The Slow Dissolution
+- "Anyone Can Fly" (1982–1983): Still in the Gravity Well
+- "Mug of Kintyre" (1984–1986): The Reckoning
+- "Lonely Road" (1987–1991): The Long Work
+
+** Thematic Throughline
+
+The film resists the redemption arc cliché.  Denny doesn't
+become famous.  He doesn't get a big reunion moment (at
+least not in this decade — that comes much later with the
+Moody Blues Hall of Fame induction in 2018).  What he gets
+is something quieter: the discovery that his identity doesn't
+require a famous collaborator to validate it.  He was Brian
+Hines from Birmingham before he was Denny Laine, and he's
+still playing guitar at the end of the film.
+
+The shadow of McCartney never fully lifts — but that's true
+of everyone who ever stood near a Beatle.
+
+** Key Visual/Musical Moments to Feature
+
+- Footage from the Wings Over America tour, where McCartney
+  gave Denny a solo spot to perform "Go Now" — the only time
+  a Wings show stopped being a McCartney show
+- The contrast between /Tug of War/-era McCartney (polished,
+  successful, duetting with Stevie Wonder) and the Scratch
+  Records studio Denny is working in at the same time
+- Performance clips from small UK venues, 1987–1990, showing
+  a musician who has made peace with his scale
+#+end_src
+
+A few additional notes worth flagging: the Denny/Jo Jo story is its own film — she was a genuinely extraordinary figure who knew everyone from Jimi Hendrix to Rod Stewart to the Marquess of Bath, and her tabloid memoirs caused real damage to Denny's reputation at his most vulnerable moment. And the bankruptcy/songwriting sale has an almost Greek quality to it — the one song most associated with his name, the one he co-wrote by literally standing on a Scottish hillside with his friend, ending up wholly owned by that friend while Denny was declared insolvent.
+
+The contrast with /Man on the Run/ is the point: McCartney's film is about a star who finds himself. Denny's would be about a very good musician learning to be content being exactly that.
