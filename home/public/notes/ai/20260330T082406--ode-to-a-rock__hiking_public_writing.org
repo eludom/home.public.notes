@@ -1,0 +1,39 @@
+#+title:      Ode to a Rock
+#+date:       [2026-03-30 Mon 08:24]
+#+filetags:   :hiking:public:writing:
+#+identifier: 20260330T082406
+#+last_saved: 2026-03-30 08:52
+
+
+Last weekend I went out with the [[https://www.patc.net/][Potomac Appalachian Trail Club]] (PATC)  [[https://sites.google.com/view/cadillactrailcrew/Home][Cadillac Crew]] to do some trail work
+There was this rock ...
+
+*Ode to a Rock*
+
+To the tune of "Que Será, Será"
+With apologies to Doris Day
+
+#+begin_verse
+One Cadillac Crew work trip past,
+I asked the leader
+"What would we do?
+Would we cut blow-downs?
+Would we dig duff?"
+Here's what he said to me:
+
+[Choris]
+It's a rock, a rock,
+Right in the new trail, said he
+To move it's too hard so we,
+Let it be, you see.
+It's a rock, a rock.
+
+When we had hiked to the work-site,
+Assessing runoff,
+Water downhill.
+Would we build check dams?
+Or water bars?
+Rolling grade dips, indeed !
+
+[Choris]
+#+end_verse

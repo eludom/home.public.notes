@@ -1,0 +1,29 @@
+#+title:      Moving files in denote
+#+date:       [2026-08-27 Thu 09:45]
+#+filetags:   :chat:emacs:howto:public:
+#+identifier: 20260827T094556
+
+in denote, I have ~/notes and ~/notes/ai directories (denote-directory points to the first).
+Is it OK to just move a file from one to the other or do  I have to use a denote command?
+
+#+begin_reasoning
+The user is asking about Denote, an Emacs note-taking package, and whether they can move files between directories like ~/notes and ~/notes/ai. Since Denote identifies notes by their file identifier rather than path, moving files with standard commands like `mv` or dired works fine. The links between notes use identifier-based references, so they'll continue resolving correctly regardless of where the files are located.
+
+The main caveat is if ~/notes/ai is set up as its own silo using .dir-locals.el — in that case, moving a file out of it would change which silo it belongs to and could affect link resolution. But as a plain subdirectory, moving files around poses no issues.
+#+end_reasoning
+
+Yes — a plain =mv= (or =R= in Dired) is fine, as long as =~/notes/ai= is just a subdirectory and not a silo.
+
+Why it works:
+
+- Denote's "database" is the file name itself (identifier + title + keywords). Nothing is stored about the path.
+- =denote-directory-files= scans =denote-directory= recursively, so files in subdirectories are found automatically.
+- Links are =denote:IDENTIFIER=, resolved by identifier search, not path — so links to/from the moved file keep working.
+
+Caveats:
+
+- *Silos*: if =~/notes/ai= has a =.dir-locals.el= setting =denote-directory= to itself, then it's a separate silo and moving files across the boundary will break links (identifiers are only resolved within a silo).
+- If the file is visited in a buffer, kill/re-open it (or =M-x revert-buffer=) so the buffer points at the new path.
+- Don't change the identifier or the =--=/=__= separators by hand; if you want to change the title/keywords too, use =denote-rename-file= afterwards.
+
+There's no "denote-move-file" command; moving is intentionally left to Dired.
