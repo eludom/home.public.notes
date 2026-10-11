@@ -1,0 +1,72 @@
+#+title:      Recent changes in Raspberry Pi
+#+date:       [2026-08-29 Sat 09:18]
+#+filetags:   :howto:public:research:tech:
+#+identifier: 20260829T091806
+
+* Queries
+
+** recent changes in raspberry pi                                      :chat:
+:PROPERTIES:
+:CREATED:  [2026-08-29 Sat 09:14]
+:MODEL:    anthropic/claude-opus-5
+:END:
+
+*** Question
+Tell me what's changed in Raspberry pi systems in the last 3 years hardware wise, price wise and what they can be used for.
+
+**** Answer
+
+
+#+begin_reasoning
+I'm thinking through the major Raspberry Pi developments over the past few years, keeping in mind my knowledge extends to early 2025. I should be careful about what's most recent and present this in Org format since that's what the user is working with. The key shifts have been around hardware iterations and the resolution of supply chain issues that plagued the market through 2023.
+
+Beyond the Pi 4 era, there's been significant expansion in the product line: the Zero 2 W brought quad-core performance to the budget segment, while the Pico microcontroller line evolved with the Pico W adding wireless and the newer Pico 2 introducing the RP2350 chip with dual architecture options. The Pi 5 in late 2023 marked a major leap with the BCM2712 processor, PCIe support, and dual 4K HDMI outputs, though it demands more power and thermal management than previous generations. Alongside the Pi 5, there's been a push into AI acceleration with the Hailo-8L-based AI Kit and HAT+ modules, plus the Compute Module 5 arriving in November 2024 to support industrial and embedded applications.
+
+The Pi 500 keyboard computer launched in December 2024 as a spiritual successor to the Pi 400, integrating the Pi 5 into a full keyboard form factor at $90. Camera capabilities expanded with the Module 3's autofocus and HDR, the Global Shutter variant for specialized imaging, and the AI Camera with the IMX500 sensor for on-device ML inference. The company also went public on the London Stock Exchange in June 2024, and the OS evolved to Bookworm with Wayland as the default on Pi 5 systems, while the RP2350 introduced enhanced security features and HSTX support for high-speed data transfer.
+
+Regarding pricing history, the 2021–2023 chip shortage drove street prices up 2–3x, making Pi 4 units scarce until late 2023 when supply normalized and the company refocused on individual customers. The Pi Zero W's successor, the Pi Zero 2 W, launched at $15 (up from the original $10), while the Pi 4 2GB saw a price bump to $45 from its original $35. By 2024, the Pi 5 2GB settled at $50, though Pi 4 pricing remained stable at $35.
+
+As for current models, the Pi 4 lineup now comes in 1GB (discontinued), 2GB ($45), 4GB ($55), and 8GB ($75) variants. Late 2024 and into 2025 brought fresh memory cost pressures—I recall Raspberry Pi announcing price increases on some 2GB and 4GB models due to rising DRAM expenses, though I'm not entirely certain of the exact timing or scope.
+
+The Pi 5 and its variants have opened up practical use cases: pairing it with NVMe storage makes it a credible desktop or home server platform, while Docker and K3s deployments are now feasible. Edge AI and ML work with Hailo accelerators or IMX500 AI cameras, home automation via Home Assistant, Pi-hole DNS filtering, retro gaming, and media centers are all common. The CM4 and CM5 serve industrial applications, and the Pico remains the go-to for microcontroller projects.
+
+I'll organize this in Org format with lists and nested headings to keep it readable but comprehensive. My knowledge is solid through early 2025, so I should note that cutoff point.
+#+end_reasoning
+
+/Note:/ my reliable knowledge runs to roughly early 2025; anything after that you should double-check.
+
+**/ Hardware
+
+- /Raspberry Pi 5/ (Oct 2023) — the big one. BCM2712, 4× Cortex-A76 @ 2.4 GHz (~2–3× Pi 4), custom "RP1" southbridge giving real USB 3 bandwidth, /PCIe 2.0 x1/ on an FPC connector, dual 4Kp60 HDMI, RTC + power button, 2 MIPI lanes. Downsides: no headphone jack, needs 5 V/5 A USB-PD for full peripheral power, and effectively requires active cooling.
+- /Pi 5 variants/: 2 GB (2024), 16 GB (Jan 2025).
+- /NVMe became normal/ via the M.2 HAT+ and the new HAT+ spec — SD-card wear and slowness are now avoidable.
+- /AI accelerators/: AI Kit (Hailo-8L, 13 TOPS) and AI HAT+ (13/26 TOPS) over PCIe; /AI Camera/ (Sony IMX500 with on-sensor inference).
+- /Compute Module 5/ (Nov 2024) for industrial/embedded use; CM4S earlier for CM1 form-factor upgrades.
+- /Microcontrollers/: Pico W (2022, $6, WiFi), then /Pico 2/ (2024) with RP2350 — dual Cortex-M33 /or/ dual RISC-V Hazard3 cores, security features, HSTX; Pico 2 W late 2024.
+- /Cameras/: Camera Module 3 (autofocus, HDR), Global Shutter Camera.
+- /Desktop form factors/: Pi 500 keyboard-computer and a branded monitor (Dec 2024). (I believe a "500+" iwith mechanical keyboard and SSD followed in 2025 — unverified.)
+- /Software/: Pi OS moved to Debian Bookworm (2023) and Wayland/labwc by default on Pi 5; "Raspberry Pi Connect" gives official remote desktop/shell.
+
+**/ Price / availability
+
+- 2021–2023 was the /shortage era/: Pi 4 boards routinely resold at 2–3× MSRP, or simply unobtainable. Supply normalised around late 2023, with priority given to individual buyers.
+- Pi 5 launched at $60 (4 GB) / $80 (8 GB); 2 GB at $50, 16 GB at ~$120. So the entry price for the flagship crept up from the old $35 Pi 3/4 baseline.
+- Pi 4 remains in production as the cheaper option ($35–$75); Zero 2 W ~$15–18; Pico $4–7.
+- Real total cost rose more than MSRP suggests: the Pi 5 wants a 27 W PSU, active cooler, and ideally an NVMe HAT — easily $110–130 all-in.
+- DRAM prices have been rising, and Raspberry Pi has adjusted some SKU prices upward as a result; check current pricing rather than trusting launch figures.
+- The company IPO'd on the LSE in June 2024, which is worth knowing if you care about long-term direction.
+
+**/ What they're good for now
+
+- /Pi 5 + NVMe/: genuinely usable Linux desktop, and a solid home server — Docker, k3s, NAS, Nextcloud, Home Assistant, Jellyfin, Pi-hole.
+- /Edge AI/: object detection / vision pipelines at a few watts with Hailo HATs or the IMX500 camera — this is new in this window and the most notable capability shift.
+- /PCIe/ opens up SATA controllers, 2.5 GbE, capture cards, TPUs.
+- /CM4/CM5/: embedded product design, digital signage, industrial control.
+- /Pico / RP2350/: real-time and motor/sensor work where Linux is the wrong tool; also a cheap RISC-V dev target.
+- /Still fine on older/cheaper boards/: retro gaming, kiosks, ad-blocking DNS, print servers, small sensor nodes.
+
+Rough rule: if it's I/O-heavy or needs a desktop, Pi 5; if it's a low-power always-on gadget, Zero 2 W; if it's timing-critical or battery-powered, Pico.
+*** Follow-up question
+
+**** Answer
+

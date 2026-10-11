@@ -1,0 +1,201 @@
+#+title:      Exploring the state of E-books, Audio, TTS, and DRM alternatives
+#+date:       [2026-08-31 Mon 08:09]
+#+filetags:   :public:research:tech:
+#+identifier: 20260831T080942
+
+I saw an announcement of [[    https://smoores.dev/post/automating_immersive_reading/
+    ][Storyteller]] which lead me to explore options in the area of Ebooks, text-to-speech and DRM alternatives.   This was interaction with Claude.
+
+* New open source tool for auto-syncing speack to EBOOKS
+I'm not sure how I would use this.   I have a large-ish libary of audible books.   Can you elaborate?
+
+** NEW An open speech-model pipeline auto-syncs any ebook to its audiobook, chapter markers included :openModels:aiEnabled:export:
+    smoores.dev — independent developer Shane Friedman built Storyteller, an open-source ecosystem (web, Android/iOS, KOReader plugin) using open speech models (MMS, Wav2Vec2, CTC/Viterbi decoding) to force-align any ebook and its audiobook.
+    DELTA: word-synced narration highlighting used to mean Amazon's closed, publisher-gated Whispersync, or manually matching chapters by hand ("very manual and rather challenging" since most audiobooks lack chapter metadata); now an open pipeline does it for free, with a KOReader plugin ready to go.
+    https://smoores.dev/post/automating_immersive_reading/
+    
+
+#+begin_reasoning
+So for someone with a large Audible library, the workflow would involve using Libation to extract their audiobooks, then running Storyteller as a Docker server to combine those with matching ebooks and generate EPUB 3 files with synchronized media overlays—these can then be read in Storyteller's own apps, KOReader, Thorium, or Menestrello. I should note the DRM removal caveat and link to the relevant resources: the Storyteller platform GitHub and docs, the KOReader plugin, and Libation for managing their Audible collection.
+#+end_reasoning
+
+**/ What Storyteller actually does
+
+- You feed it two files you already own: the ebook (EPUB) and the audiobook (M4B/MP3s) of the same title.
+- It transcribes the audio with an open speech model, force-aligns the transcript to the ebook text, and writes an EPUB 3 with /media overlays/ (SMIL) — i.e. word/phrase-level timing baked into the book.
+- Result: read and listen simultaneously, switch modes mid-sentence, and get real chapter navigation even when the audiobook had none.
+
+*/ Concretely, with an Audible library
+
+1. /Get the audio out of Audible's container./ Storyteller needs plain M4B/MP3. [[https://github.com/rmcrackan/Libation][Libation]] is the usual tool for downloading and converting your own purchases. This is the legal grey zone in your jurisdiction; assumption: you're doing it for personal use of books you bought.
+2. /Source the matching ebook./ Kindle/Kobo purchases are DRM'd too; DRM-free EPUB (Standard Ebooks, publisher direct, library) is the frictionless path. The text edition should match the narration reasonably closely — abridged vs unabridged will align poorly.
+3. /Run the server./ Storyteller ships as a Docker container; you upload pairs through a web UI and it queues alignment jobs. Expect minutes-to-an-hour per book depending on CPU/GPU. [[https://smoores.dev/storyteller/][Docs]] / [[https://gitlab.com/smoores/storyteller][source]].
+4. /Read it./ Options: the Storyteller mobile apps (they sync to your server, OPDS-style), the [[https://github.com/smoores-dev/storyteller][KOReader plugin]] if you're on a Kobo/Kindle jailbreak, or any EPUB 3 media-overlay reader (Thorium, Menestrello).
+
+*/ Whether it's worth it for /large-ish/
+
+- Batch value is limited by needing a paired DRM-free ebook per audiobook — that's usually the bottleneck, not compute.
+- Best payoff on a handful of books you actually want immersive reading for: language learning, dense nonfiction, long fiction you alternate between commute and couch.
+- Secondary win: it gives you chapter-marked M4Bs for titles Audible shipped as one blob.
+
+* Tell me about libation
+  Tell me about libation
+
+#+begin_reasoning
+I'm thinking
+#+begin_reasoning
+ through the key features of Libation to explain to the user—it's an open source .NET application that manages your Audible library by decrypting AAX and AAXC files into M4B or MP3 formats, with capabilities like automatic chapter splitting, metadata handling, and cross-platform support through both a CLI tool and Hangover for Linux and Mac. It also handles PDF downloads, tagging, series organization, and search functionality, all centered around the "Liberate" workflow that authenticates through your Audible account without needing external activation bytes, while helping you maintain backups of your library.
+
+I should wrap up by noting there's a legal consideration to mention, then point to the GitHub repository and documentation for more details, keeping the whole explanation concise.
+#+end_reasoning
+
+**/ What it is
+
+- Open-source (GPLv3) .NET app by rmcrackan that acts as a full manager for /your own/ Audible account: it imports your library metadata, downloads titles, and removes the Audible DRM so you get plain M4B/MP3.
+- Repo: [[https://github.com/rmcrackan/Libation][github.com/rmcrackan/Libation]]. Windows, macOS, and Linux builds (the Linux/Mac GUI ships as "Libation"/Hangover depending on version; there's also a headless =LibationCli=).
+
+*/ How the workflow goes
+
+1. Add your Audible account(s) — it logs in through Audible's own OAuth flow, so no hunting for "activation bytes."
+2. /Scan Library/ pulls in every title, series, rating, cover, and description into a local SQLite catalog you can search and filter.
+3. Select books → /Liberate/. It downloads the AAX/AAXC and converts to M4B (or split MP3s), then tags them.
+4. Optional: it also grabs accompanying PDFs/supplements, and can re-download at higher quality if you originally got a lower bitrate.
+
+*/ Features that matter for a big library
+
+- /Chapters preserved/ — writes proper chapter markers, and can split one file per chapter. This is exactly the metadata Storyteller likes.
+- /Batch and background/ processing with a queue; fine for hundreds of titles overnight.
+- /Rich tagging/ from Audible metadata: author, narrator, series + book number, year, cover art — plays well with Audiobookshelf, Plex, Jellyfin.
+- /Custom naming templates/ for folder/file layout.
+- /Liberated/not-liberated state tracking/, so incremental runs only fetch new purchases.
+- CLI for cron jobs: =LibationCli liberate=, =scan=, =export=.
+
+*/ Caveats
+
+- It only touches books on your account; it isn't a piracy tool, but DRM circumvention is unlawful in some jurisdictions (US DMCA §1201, EU InfoSoc art. 6) regardless of ownership. Your call.
+- Audible occasionally changes its API/auth; expect the odd forced upgrade. Watch the [[https://github.com/rmcrackan/Libation/releases][releases page]].
+- Large first scans of 500+ book libraries can be slow and rate-limited.
+
+* Maybe I should just move to open ebooks
+
+Maybe I should just move to not buying DRMed content
+
+#+begin_reasoning
+I'm thinking through how to help the user transition to DRM-free content by covering practical sources for ebooks and audiobooks, weighing the tradeoffs involved, and suggesting a hybrid approach that might work best for their situation. For audiobooks, I'm looking at DRM-free options like Libro.fm (which supports indie bookstores), Librivox for public domain content, and specialized services like Graphic Audio. The tradeoff is that Audible has cheaper credits and exclusive titles, so the practical approach is keeping both—using Audible for exclusives while buying new releases DRM-free and managing everything through Calibre and Audiobookshelf locally.
+#+end_reasoning
+
+**/ The short version
+
+Moving to DRM-free is more realistic for audiobooks than it used to be, and nearly frictionless for ebooks — the gap is publisher exclusives, not availability.
+
+// Ebooks, DRM-free by default
+
+- [[https://standardebooks.org][Standard Ebooks]] — beautifully typeset public-domain EPUBs; the gold standard for classics.
+- [[https://www.gutenberg.org][Project Gutenberg]] — the raw upstream of the above.
+- [[https://www.baen.com/catalog/category/view/s/ebooks/id/2012][Baen]], [[https://us.macmillan.com/torforgeblog][Tor]], [[https://nostarch.com][No Starch]], [[https://pragprog.com][Pragmatic]], [[https://www.manning.com][Manning]], [[https://leanpub.com][Leanpub]] — publishers who ship unlocked EPUB/PDF/MOBI bundles.
+- [[https://www.humblebundle.com/books][Humble Bundle]], [[https://www.smashwords.com][Smashwords]], [[https://weightlessbooks.com][Weightless Books]], author Gumroad/Ko-fi pages.
+- Kobo sells /some/ DRM-free titles, but it isn't labelled clearly; Google Play Books is DRM'd Adobe ACSM.
+
+// Audiobooks, DRM-free
+
+- [[https://libro.fm][Libro.fm]] — the real Audible alternative: credit membership at similar price, plain MP3/M4B downloads, revenue split with an indie bookshop you pick. Catalog is broad but misses Audible Originals and Amazon-exclusive productions.
+- [[https://www.downpour.com][Downpour]] (Blackstone) — DRM-free purchases and rentals.
+- [[https://authorsdirect.com][Authors Direct]] — buy straight from narrators/authors.
+- [[https://www.graphicaudio.net][GraphicAudio]], [[https://librivox.org][LibriVox]] for public domain.
+
+// What you give up, and what you gain
+
+- Lose: Audible exclusives, Whispersync-by-default, the credit-hoarding sales, and the app's cross-device position sync.
+- Gain: files that survive account closure, work in [[https://www.audiobookshelf.org][Audiobookshelf]]/Plex, feed Storyteller directly, and never need a Libation step.
+
+// Pragmatic plan
+
+1. Liberate the existing Audible library once with Libation — it's your only chance to future-proof it.
+2. Buy /new/ audio from Libro.fm, new text from publisher-direct where the title exists there.
+3. Fall back to Audible only for exclusives, and treat those as rentals.
+4. Standardise on Calibre (ebooks) + Audiobookshelf (audio) as the home, with Storyteller producing the synced editions.
+
+* Tell me more about libro.fm
+
+#+begin_reasoning
+I'm recalling the details about Libro.fm—it was founded in 2013 in Seattle by Mark Pearson and Nick Johnson, and their business model charges $16.
+
+99 monthly for one credit, with options for à la carte purchases and an audiobook club membership. They partner with over 2,000 independent bookstores, offer DRM-free downloads (primarily MP3 files, though I'm uncertain about M4B support), have iOS and Android apps, and maintain a catalog of around 450,000+ titles. They also run programs like advance listener copies for booksellers and have recently expanded with initiatives like an audiobook club, though I'm not entirely certain about all their recent launches.
+
+Per-book pricing ranges from $10-25 when buying à la carte, making the membership more economical. They offer gift memberships and gift cards, sync progress across devices through their app, and allow unlimited re-downloads of purchased content. The main trade-offs are that they don't carry Audible-exclusive titles, some publishers restrict their catalog, discovery features are weaker than competitors, and older titles occasionally have lower bitrate audio. The key advantage is keeping DRM-free downloads permanently.
+
+I need to settle on a consistent heading structure for the writeup—previous responses used inconsistent markup, so I'll standardize on proper markdown formatting to keep things clean.
+#+end_reasoning
+
+**/ The basics
+
+- Seattle-based, launched 2014 by Mark Pearson and Nick Johnson; explicitly built as the indie-bookstore answer to Audible. [[https://libro.fm][libro.fm]]
+- Every purchase is credited to a bookshop you choose (~2,000 partner stores); the store gets a real cut. You can switch stores anytime.
+- Catalog is licensed from the same publishers Audible uses — several hundred thousand titles, including most Big Five frontlist.
+
+*/ Buying models
+
+- /Membership/: ~$16.99/mo for one credit good for any title regardless of list price. Credits don't expire while the membership is active, and you can pause months at a time.
+- /À la carte/: no membership needed; titles run roughly $10–30, with frequent sales and curated discount pages.
+- Gift memberships and gift cards; annual credit bundles at a discount.
+- Books are yours permanently — cancelling doesn't strip your library.
+
+*/ The files
+
+- DRM-free downloads, unlimited re-downloads, no account check.
+- MP3 is the universal option (delivered as a zip of chapter files); M4B is available for many titles, which is what you want for Audiobookshelf and Storyteller.
+- Their own iOS/Android app streams and syncs position, has speed control and sleep timer, and is fine but less polished than Audible's.
+
+*/ Where it falls short
+
+- No Audible Originals, no Amazon-exclusive productions, and some indie/self-published audio is Audible-locked (ACX exclusivity).
+- Discovery and recommendations are thin compared to Audible's algorithm; browse by curated lists instead.
+- Older titles can be low-bitrate; chapter tagging quality varies by publisher.
+- One credit per month only — no Audible-style 2-for-1 credit hoarding at scale.
+
+*/ Fit with your setup
+
+- Buy → download M4B → drop into Audiobookshelf. No Libation step, no DRM anxiety.
+- Pair the M4B with a DRM-free EPUB and Storyteller aligns it directly, which is the whole point of leaving the walled garden.
+** Can I get both text and audio of the same titles?
+Or maybe with the improving state of text to speech I only neet text anymore?
+
+#+begin_reasoning
+I'm thinking through how to structure the answer about getting both text and audio versions of the same title and whether TTS makes audio purchases unnecessary. The instructions mention starting the internal structure at "**" level headings, though I'm noticing some inconsistency in the formatting patterns from previous responses. I'll stick with using "**" for the main section headings to organize the answer clearly.
+
+For the content itself, I'm mapping out where readers can actually find both DRM-free ebook and audiobook versions together or separately from compatible sources. Standard Ebooks pairs well with LibriVox for public domain works, and publishers like Tor and Baen offer DRM-free ebooks that can be matched with audiobooks from vendors like Libro.fm. The practical approach is buying from two different vendors but ensuring you get matching unabridged editions so they align properly.
+
+On the TTS front, I'm noting that modern text-to-speech engines like Kokoro and F5-TTS have reached decent quality for nonfiction, though they still struggle with dialogue prosody and character voices. The real advantage of using TTS is that it generates audio directly from text, so you get perfect alignment by default—no force-alignment needed, which means Storyteller becomes unnecessary if you go that route.
+
+For local pipelines, there are solid open-source options: ebook2audiobook and audiblez both use Kokoro to convert ebooks directly to chaptered M4B files. The cost comparison is straightforward—free electricity versus $15-25 per narration. My takeaway is that TTS works well for nonfiction, backlist titles, technical content, and obscure books, while human narration still wins for fiction, memoirs read by the author, and anything requiring performance. I should keep this under 350 words and include the relevant GitHub links and tool names for reference.
+#+end_reasoning
+
+*** Yes, but usually as two purchases
+
+- Almost nobody bundles text+audio. The pattern is: DRM-free EPUB from the publisher, DRM-free M4B from [[https://libro.fm][Libro.fm]] or [[https://www.downpour.com][Downpour]].
+- Best overlap in practice:
+  - [[https://us.macmillan.com/torforgeblog][Tor/Forge]] EPUBs (DRM-free) + Macmillan Audio on Libro.fm — large SFF overlap.
+  - [[https://www.baen.com][Baen]] ebooks + Recorded Books/Blackstone audio on Downpour.
+  - Public domain: [[https://standardebooks.org][Standard Ebooks]] + [[https://librivox.org][LibriVox]] — free on both sides, zero friction.
+  - [[https://authorsdirect.com][Authors Direct]] and author Gumroad pages sometimes sell both.
+- Match the /edition/ carefully for alignment: unabridged, same translation, same revision. Abridgements and "author's preferred text" reissues will wreck a force-align.
+
+** The TTS option is genuinely viable now
+
+- Local, free, chaptered output today: [[https://github.com/santinic/audiblez][audiblez]] (Kokoro-based, EPUB→M4B), [[https://github.com/DrewThomasson/ebook2audiobook][ebook2audiobook]], [[https://github.com/rhasspy/piper][Piper]] for speed, [[https://github.com/SWivid/F5-TTS][F5-TTS]]/[[https://huggingface.co/hexgrad/Kokoro-82M][Kokoro]] for quality.
+- Commercial: Kindle "Virtual Voice", Google Play auto-narrated, Apple Books digital narration — cheap or free, DRM'd though.
+- /The hidden win/: TTS audio is aligned by construction. You generated it from the text, so you get sync timings for free — no Storyteller step, no transcription error.
+
+** Where TTS still loses
+
+- Prosody on dialogue and irony; no character differentiation; flat emotional range.
+- Mispronounced proper nouns, acronyms, foreign phrases — worse in fantasy and technical books.
+- Tables, footnotes, code blocks, equations need manual pruning or you get gibberish read aloud.
+- Author-read memoir, full-cast productions, and comedy are irreplaceable.
+
+** Suggested split
+
+- /TTS/: nonfiction, technical, obscure backlist with no audio edition, anything you'd skim anyway.
+- /Buy human narration/: fiction you care about, author-read work, performances.
+- Either way you end up with DRM-free M4B + EPUB in Audiobookshelf/Calibre, which is the durable position.
+

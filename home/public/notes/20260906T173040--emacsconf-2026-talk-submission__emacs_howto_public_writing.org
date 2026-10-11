@@ -1,0 +1,90 @@
+#+title:      Emacsconf 2026 Talk Submission
+#+date:       [2026-09-06 Sun 17:30]
+#+filetags:   :emacs:howto:public:writing:
+#+identifier: 20260906T173040
+#+last_saved: 2026-10-05 10:03
+
+Talk title: The Emacs Planning Habits of a Questionably Effective Person
+Talk Subtitle: My 40-year journey of planning with Emacs, Org Mode, paper journals, etc.
+
+Talk description (<= 500 words):
+
+This is the story of my 40+ year journey using planning tools, many of them inside Emacs since the advent of Org Mode. This is not a "now I know how to plan things perfectly" talk. I will demo Emacs planning workflows and tools I use, that I have used, and that I'm experimenting with now. You are probably a better planner than I am. You probably get more things done than I do. Sometimes getting things done is the point. Sometimes shiny objects are the point. Sometimes avoiding shiny objects is the point. I'll touch on all that.
+
+Here are some of the "Try this at home, kids" things I will touch on:
+
+- Org and Denote capture templates
+- My custom =org-todo-keywords=
+- The Org Agenda: Per-project files vs. a single =diary.org= 
+- Habits, schedules, and weekly "DONE" and "Worked On" summaries
+- Migrating to Denote
+- "Strange new worlds" with AI/gptel creeping into my workflows
+
+Sometimes life happens outside Emacs. I admit it. I will touch on how my daily paper journaling and other inputs interact with my Emacs workflows.
+
+Format: 20 minutes
+
+Outline: 
+
+
+* Outline
+** Demos - Try this at home
+*** Work through example tasks
+**** Org capture templates
+**** My custom =org-todo-keywords=
+**** The Org Agenda: Per-project files vs. a single =diary.org= 
+**** Habits, schedules, and weekly "DONE" and "Worked On" summaries
+**** Migrating to Denote
+**** "Strange new worlds" with AI/gptel creeping into my workflows
+** Questions to ask yourself (and my answers)
+*** What's the goal?
+*** Which tools am I using?
+**** In Emacs
+**** Outside Emacs
+**** Human Realities
+*** Who am I planning for?
+*** When am I planning?
+**** Early morning - Journaling
+**** "Later" - Org mode
+*** Where am I planning?
+**** Away from computer
+**** At the computer
+** Feedback and questions?
+* Instructions
+Introduction for you and your talk (<= 100 words): George Jones has been noodling around Emacsen since the TECO days (pre GNU) and had a bit to do with MicroEmacs finding its way onto the Amiga and USENET. Since the advent of Org mode much of his planning happens there. In this talk George will run through demos of current workflows with capture templates, custom TODO keywords, Org Agenda, habits, schedules and the use of newcomers including denote and gptel.
+
+Speaker name (and optional pronunciation) and preferred pronouns: George Jones
+
+Speaker availability: before 5pm America/Toronto both Sat and Sun, preference Sat. 
+
+Preferred Q&A approach: live web conference
+
+Public contact information (IRC nick, e-mail, website, and/or social media): gmj@pobox.com
+
+Private emergency contact information: 540-272-7468
+
+Please include this speaker release in order to indicate your agreement with it.
+
+  By submitting this proposal, I agree that my presentation at
+  EmacsConf 2025 is subject to the following terms and conditions:
+
+  The EmacsConf organizers may capture audio and video (a "Recording")
+  of my presentation and any associated materials, which may include
+  slides, notes, transcripts, and prerecording(s) of my presentation
+  that I provide to the EmacsConf organizers.
+
+  I authorize the EmacsConf organizers to distribute, reproduce,
+  publicly display, and prepare derivative works of the Recording and
+  any derivative works of the Recording (the "Licensed Materials")
+  under the terms of the Creative Commons Attribution-ShareAlike 4.0
+  International (CC BY-SA 4.0) license.
+
+  I grant to the EmacsConf organizers permission to use my name,
+  likeness, and biographic information in association with their use
+  of the Licensed Materials under the above license.
+
+  I represent that I have the authority to grant the above license to
+  the EmacsConf organizers.  If my presentation incorporates any
+  material owned by third parties, I represent that the material is
+  sublicensable to the EmacsConf organizers or that my use of them is
+  fair use.

@@ -1,0 +1,48 @@
+#+title:      The end of the world has a very long history.
+#+date:       [2026-08-27 Thu 12:25]
+#+filetags:   :history:microblog:public:writing:
+#+identifier: 20260827T122546
+
+I recently watched the "Oppenheimer" movie about the development of the Atomic Bomb.
+In it they address the possibility that exploding a bomb will ignite the entire atmosphere
+of the earth ... the best they could come up with was "a nonzero probability".  Reassuring.
+
+I'm not sure who the movie had doing these calculations, but a former co-worker of mine early in his career was a junior colleague of  Richard Hamming (he of [[https://en.wikipedia.org/wiki/Hamming_code][Hamming code]] fame). Hamming was at Los Alomos during the Manhattan project. I was told (long before the movie) that he was the one that had run those numbers (not fact checking the story I was told).
+
+I tell you that to tell you this.   Bulfinch's Mythology, in the 19th century, summarizing  Ovid's version of ancient Greek myths has this
+
+#+begin_quote
+Jupiter ... burned with anger ... announcing his intention to destroy the whole of [the world's] inhabitants ... he took a thunderbolt and was about to launch it at the world, and destroy it by burning; but recollected the danger that such a conflagration might set heaven itself on fire and changed his plan .... [and sent a flood instead]
+#+end_quote
+
+I think somebody on the Manhattan project had been reading Ovid.
+
+* AI                                                               :noexport:
+Give this a quick once over.
+
+
+#+begin_reasoning
+I'm reviewing this Org-mode blog post for typos and formatting issues. I notice "Jupeter" should be "Jupiter," and "Bullfinch's" needs to be "Bulfinch's" (after Thomas Bulfinch). There's also a spacing problem in the Wikipedia link syntax that could break the reference in Org-mode.
+
+On the factual side, the atmospheric ignition calculation was actually done by Bethe, Konopinski, Marvin, and Teller (documented in the LA-602 report), not Hamming directly—though Hamming did work at Los Alamos as a computer/programmer in 1945, so the connection is plausible. The "over 2000 years old" claim about the myth needs clarification since Ovid's Metamorphoses dates to around 8 AD, making it roughly 1800 years old by the 19th century, and the myth itself is even older. I'd suggest noting that Ovid is the source and that he was Roman, which explains the "Jupiter" reference. The sentence structure around "Bullfinch's mythology, in the 19th century summarizing ancient Greek myths, by then over 2000 years old has this" is awkward—it needs a comma before "has this" or a rewrite. The "nonzero probability" phrasing aligns with the historical record about Oppenheimer's assessment, so that's fine.
+#+end_reasoning
+
+Nice bit — the parallel lands. A few fixes:
+
+*Typos / mechanics*
+- =Bullfinch's= → *Bulfinch's* (Thomas Bulfinch), and it's a book title: =/Bulfinch's Mythology/=.
+- =Jupeter= → *Jupiter*.
+- Your link has a stray space: =[[ https://...]= → =[[https://en.wikipedia.org/wiki/Hamming_code][Hamming code]]=.
+- Awkward sentence: "…summarizing ancient Greek myths, by then over 2000 years old has this" — add a comma before "has this," or rewrite:
+  > /Bulfinch's Mythology/, a 19th-century retelling of myths that were already ancient, has this:
+
+*Facts worth hedging*
+- The atmospheric-ignition calculation is usually credited to Konopinski, Marvin, and Teller (report LA-602), with Bethe doing the debunking; Compton is the source of the "three in a million" style figure. Hamming /was/ at Los Alamos as a computer, so "ran the numbers" is plausible but I'd keep your "not fact checking here" caveat — maybe sharpen it to "as the story was told to me."
+- Bulfinch is retelling Ovid's /Metamorphoses/ here, which is why it's Jupiter and not Zeus. You could note that: the Roman name is a tell, and it means the version you're quoting is ~1800 years old, not 2000+ — though the underlying flood myth is far older. Might be simpler to say "already ancient by then."
+
+*Style*
+The kicker is good. Consider making the closing sharper: "Somebody on the Manhattan Project had evidently read his Ovid." Also the two-beat setup "I tell you that to tell you this" works — keep it.
+
+
+
+

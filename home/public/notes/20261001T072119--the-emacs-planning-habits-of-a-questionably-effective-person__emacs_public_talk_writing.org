@@ -1,0 +1,283 @@
+#+title: The Emacs Planning Habits of a Questionably Effective Person
+#+subtitle: My 40-year journey of planning with Emacs, Org Mode, paper journals, etc.
+#+date:       [2026-10-01 Thu 07:21]
+#+filetags:   :emacs:public:talk:writing:
+#+identifier: 20261001T072119
+
+* Context, Motivation
+** Hello, my name is... (Hej, jag heter...)
+:LOGBOOK:
+- Note taken on [2026-10-05 Mon 10:13] \\
+    + Name, Rank, Serial number ...
+      - George Jones
+    + First, thanks to ... [[https://curious.port111.com/2025/11/01/emacs-carnival-december-the-people.html][The people of Emacs]],  [[https://codeberg.org/eludom/home.public.emacs-dot-d/src/branch/master/.emacs.d/ge.org#headline-4][Standing on the sholders of giants]]
+    + Retired, programming, cybersecurity.  I backpack a lot now.
+      - CompuServe, AOL, Amazon, Palo Alto, osu-cis, CMU/CERT, MITRE
+    + Emacs user since 1979
+      + TECO 1979-ish, Multics 1981, DEC/VMS EDT 81-85
+      + FINE, MicroEmacs 85-87
+        - CompuServe, Wilhite, GIF
+      + GNU 1987 to present
+      + Org Mode, "my life in plain text" since 2010 or so
+:END:
+*** [[denote:20261005T104246][A picture of me hiking somewhere in northern Sweden]]
+**** [[denote:20261005T104512][A HURD of large quadrupeds]]
+***** [[denote:20261005T104907][A 2000 pound quadruped on top of a mountian]]
+****** [[denote:20261005T105237][A cute quadruped about to run away]]
+******* [[denote:20261005T105723][Our favorite large quadruped]]
+:LOGBOOK:
+- Note taken on [2026-10-06 Tue 14:15] \\
+  "Are we not men?  We are G-N-U-Vo..."
+:END:
+#+CAPTION: Aurelio A. Heckert, [[https://creativecommons.org/licenses/by-sa/2.0][CC BY-SA 2.0]], via Wikimedia Commons
+
+** Motivation - My attempt to "GNU thyself"
+:LOGBOOK:
+- Note taken on [2026-10-05 Mon 19:59] \\
+  - Off the Grid :: Not using emacs when I'm off the grid.
+  - Retired :: It happens. I'm not sitting at a keyboard all day.
+  - Paper :: I'm moving back to paper for a lot of my thinking
+    + [[denote:20261007T043338][The original outline of this talk]]
+  - "Keep the phone off" :: Controlling [[https://curious.port111.com/2026/10/08/content-is-infinite-i-am.html][what gets my attention]]
+  - Analyze :: When, Where, Why and How Am I using/not using emacs?
+  - Planning :: My use of Emacs for planning is one window into those questions
+  - Helpful? :: I hope this is helpful to others
+:END:
+* Emacs stuff (try this at home)
+** Files - Files I use when planning in Emacs
+*** My basic emacs setup
+These are some things you will see in my emacs setup:
+
+- In public git repos:
+  -  ~/.emacs.d/ge.org :: My main emacs config
+  -  ~/elisp-public/*.{el,org} :: Some of my lisp config files
+  - ~/stow/public.* :: Git repos, linked into ~/
+    -  e.g. ~/stow/home.public.elisp-public/elisp-public
+    - e.g. ~/stow/home.public.emacs-dot-d/.emacs.d
+
+- Private, not in public git repos:
+  - ~/Org/ :: agenda files, project files, schedules, diary, etc.
+  - ~/notes/ :: My main denote directory
+
+*** About the planning files
+- These are my planning related files.
+- There is some accretion, redundancy and cruft here.
+- "There's more than one way to do it"  ---Larry Wall
+- Git repo where you can get them listed below
+- Roughly in the order that I started using them
+- All come together in org-agenda 
+*** Project files
+- ~/Org/agenda-files.org :: Files that make up my Org agenda
+  #+begin_example
+  ~/Org/agenda-files/travel.org
+  ~/docs/paper-docs-log.org
+  ~/Org/agenda-files/house.org
+  ~/Org/agenda-files/life.org
+  ~/Org/agenda-files/blogging.org
+  ~/Org/agenda-files/planning.org
+  ~/Org/agenda-files/family.org
+  ~/Org/agenda-files/hiking.org
+  ~/Org/agenda-files/hacking.org
+  ~/Org/agenda-files/backpacking.org
+  ~/Org/agenda-files/patc.org
+  ~/Org/agenda-files/retirement.org
+  ~/Org/agenda-files/security.org
+  #+end_example
+
+  - [[file:~/stow/home.public.dotfiles/Org/project-template.org::+title: PROJECT][the project template]]
+    + how I try to organize my day
+      - Cogita (think), fac (do), dic (speak)
+    
+*** diary.org - All TODO captures now land here
+- [[file:~/stow/home.private.org/Org/diary.org::+CATEGORY: diary][~/Org/diary.org]] :: Default location for TODO captures
+- [[file:~/stow/home.private.org/Org/diary.org::*2026-10-11 Sunday][A day in the life - 2026-10-11 Sunday]]
+*** 2026.org - daily time plans
+- Because time in a day is finite and my TODO lists are infinite
+- Things that have time slots tend to get done
+- [[file:~/stow/home.private.org/Org/2026.org::*2026][~/Org/2026.org]] :: Daily time plan, from capture template.
+- Capture template for new day 
+- This is a WIP
+- Example Day - [[file:~/stow/home.private.org/Org/2026.org::*2026-10-04 Sunday][Another Day in the life - 026-10-04 Sunday]]
+
+*** My custom =org-todo-keywords=
+:LOGBOOK:
+- State "INFO"       from              [2026-10-06 Tue 15:09]
+:END:
+  #+begin_example elisp
+  (setq org-todo-keywords
+  	  '((sequence "TODO(t)" "IN-PROGRESS(i!)" "QUESTION(q@/!)" "WAITING(w@/!)"  "|" "DONE(d!)" "INFO(f!)" "REFILED(r!)" "DELEGATED(g@)" "CANCELED(c@)" "BACKLOG(b!)" "OBE(o@)")))
+  #+end_example
+
+** Demos - Try this at home
+*** Work through example tasks
+**** [4/8] Capture templates
+***** TODO Demo - capturing a new denote item
+***** TODO Demo - Add it as a TODO  task to =diary.org=
+- Give it a time
+- [[file:~/stow/home.private.org/Org/diary.org][diary.org]]
+- View in agenda
+***** INFO What my denote filenames look like
+In case you're new to denote.
+   #+begin_example
+   0261004T184427--recording-spectacle-screencasts-with-audio__chat_howto_tech_writing.org
+   20260911T000000--wordpress-export-to-html__blog_chat_history_writing.org
+   20260908T140318--freud-meets-me-at-mcdonalds__blog_chat_published_writing.org
+   #+end_example
+***** INFO Tagging
+- A whole subject in itself
+- See Karl Voit: https://karl-voit.at/2022/01/29/How-to-Use-Tags/
+- A few of my tags
+  + blog :: blog post, draft, etc
+  + chat :: AI interaction
+  + planning :: various planning tasks
+  + travel :: travel related
+  ...
+
+***** TODO Demo - Capturing a new denote item, add some AI
+***** TODO Demo - Capturing a daily time plan to =2026.org=
+- Still a WIP/experiment
+- Key insight:
+  + Things slotted into specific time blocks tend to get done.
+  + The TODO list is infinite
+***** INFO Lesser used capture templates
+- [hugo|microblog] blog posts
+- Paper doc log
+**** [0/2] Getting a lot of utility out of a fraction of denote
+- I'm using just a fraction of Denote
+- Migrating old things in as I touch them
+***** TODO Demo - Denote dired - my main search
+:LOGBOOK:
+- Note taken on [2026-10-06 Tue 16:09] \\
+  Demo seraching for, e.g. "talk", and "blog"
+:END:
+***** TODO Demo - Denote Insert Link
+**** [2/2] "Strange new worlds" with AI/gptel creeping into my workflows
+TODO Demos of this above, 
+***** INFO Examples of my AI-chats in denote
+:LOGBOOK:
+- State "INFO"       from "INFO"       [2026-10-10 Sat 14:12]
+- State "INFO"       from              [2026-10-06 Tue 16:18]
+:END:
+   #+begin_example
+   0261004T184427--recording-spectacle-screencasts-with-audio__chat_howto_tech_writing.org
+   20260927T144806--denote-dired-questions__chat_planning_tech.org
+   20260911T000000--wordpress-export-to-html__blog_chat_history_writing.org
+   20260908T140318--freud-meets-me-at-mcdonalds__blog_chat_published_writing.org
+   20260908T124024--asking-claude-about-water-and-foundation-issues__chat_house_private_research.org
+   20260907T000000--planning-five-day-ride-north-of-polaris__bike_chat_planning_travel.org
+   20260907T000000--ohio-erie-trail-planning__bike_chat_planning_travel.org
+   20260902T082956--psychoanalyze-pinehead__chat_emacs_howto.org
+   #+end_example
+***** INFO GPTel config bits
+- set key to invoke anywhere in org buffer
+      #+begin_example elisp
+      (progn
+         (global-set-key "\C-xg" 'gptel-send)))
+      #+end_example
+- How much of buffer is sent with query
+    #+begin_example elisp
+    (setq gptel-org-branching-context nil)
+    #+end_example
+- Using OpenRouter to select different models
+
+**** [0/3] The Org Agenda - bringing it all together
+***** TODO Demo - org-agenda
+:LOGBOOK:
+- Note taken on [2026-10-06 Tue 15:43] \\
+  diary.org
+:END:
+***** TODO Demo - Habits
+[[file:~/stow/home.private.org/Org/agenda-files/life.org::*life][life.org]]
+* My Applications. Conclusions? 
+** Planning with and without Emacs
+*** What's the goal?
+
+- Fast and efficient planning?
+- Yak-shaving and playing with shiny objects?
+- Actually getting things done?
+- Avoiding distractions/maintaining focus?
+
+*** Which tools am I using?
+**** In Emacs
+
+- See above ::  Org Mode, Agenda, Denote, Templates...
+
+**** Outside Emacs
+
+- "top of the head" :: no tools at all.
+- Paper Journal ::  Tabla Rasa.  My own thoughts. 
+- email :: Occasional notes to self in email.
+- NO Phone/apps :: designed to interrupt and distract.
+- NO web tools :: I want local tools, control, offline.
+  
+**** Human Realities
+
+- Life happens :: Interrupts. People.  Life. World Events.
+- Work :: Your boss, your deadlines, etc.
+- Discipline :: No tool matters if you (I) lack discipline
+- Memory :: Huge number of commands, files. Age.  Muscle memory.
+- RSI :: Emacs pinkly.   Ergonomic keyboards.  Xah Fly Keys.
+- Writers Cramp ::  You can get injuries from pen and paper ! 
+
+*** Who am I planning for?
+
+- Myself, Family, Friends :: I'm Retired.
+
+*** When am I planning?
+
+Follow the focus.
+
+- Early morning :: Main planning.  Paper. Clearest thought.
+- Late/mid morning :: Org mode.  Review.  Prioritize.  Edit.
+- Later/As needed :: org-capture. new TODOS, caputre move on.
+- Late in day :: Meeting, errands, paperwork.  Low thought.
+  
+*** Where am I planning?
+**** Away from computer
+
+- In northern Sweden above the arctic circle, disconnected
+  + 5 weeks, no emacs.
+- Wherever I journal
+- Where I happen to be when something comes up.
+   
+**** At the computer
+
+- Emacs.
+  
+*** How am I planning
+
+- See this talk
+  
+** Extra credit - history and nostalgia
+Emacs nostalgia isn't what it use to be.
+
+- [[https://curious.port111.com/2026/01/22/the-unnumbered-habits-of-a.html][The core of this talk as a blog post, January 2026]] ::  https://curious.port111.com/2026/01/22/the-unnumbered-habits-of-a.html
+    The evolution in the past 10 months or so has been:
+  
+  - More deliberate "offline" time, paper journaling
+  - AI integrated pervasively into my online work
+  - More use of denote
+
+- [[http://curious.galthub.com/blog/2026-09-29/][M-x psychoanalyze-pinhead]]
+- It's the people ::  [[https://curious.port111.com/2025/11/01/emacs-carnival-december-the-people.html][The people of Emacs]],  [[https://codeberg.org/eludom/home.public.emacs-dot-d/src/branch/master/.emacs.d/ge.org#headline-4][Standing on the sholders of giants]]
+- [[http://curious.galthub.com/blog/2025-12-10/][Back to the egg - Emacs in the 70s]] :: http://curious.galthub.com/blog/2025-12-10/
+- [[eww:http://curious.galthub.com/blog/steve/][Wilhite, GIF, CompuServe and MicroEmacs]] :: http://curious.galthub.com/blog/steve/
+
+** Feedback and questions?
+*** Contact info
+- email :: gmj@pobox.com
+- blogs/social media
+  + curious.port111.com :: central collection point. 
+  + curious.galthub.com :: older hugo blog, may revive.
+  + outdoorfoo.wordpress.com :: Outdoor/hiking  pix, stories.
+  + mastadon :: https://fosstodon.org/@eludom
+*** Where to get my cofigs - https://codeberg.org/eludom/
+- my main config [[https://codeberg.org/eludom/home.public.emacs-dot-d/src/branch/master/.emacs.d/ge.org][ge.org]]
+- [[https://codeberg.org/eludom/home.public.elisp-public/src/branch/master/elisp-public][elisp-public]]
+- [[https://codeberg.org/eludom/home.public.dotfiles/src/branch/master/Org/project-template.org][project-template.org]]
+- [[https://codeberg.org/eludom/home.public.elisp-public/src/branch/master/elisp-public/stefanv-planning-funcs.org][daily time planing capture template]]
+*** Questions  ?
+
+
+
+  

@@ -2,9 +2,50 @@
 #+date:       [2026-02-15 Sun 05:44]
 #+filetags:   :public:tech:
 #+identifier: 20260215T054448
-#+last_saved: 2026-03-12 12:39
+#+last_saved: 2026-10-05 08:28
 
 
+* Open pictures in org mode
+In org mode when I have the cursor sitting on a link to a picture, org-return splits the screen and opens the picture in the lower part of the screen.  I then have to delete-other-windows to make it fullscreen.  How do I make it default to opening in full screen
+
+#+begin_reasoning
+**Configuring Image Opening**
+
+I'm currently exploring Org mode's capabilities to achieve full-screen image viewing on `RET` press for image links. My focus is on ensuring the image occupies the entire frame, bypassing the default window split behavior.
+
+**Refining Image Viewing**
+
+I'm investigating how Org mode handles link opening, specifically the `org-link-frame-setup` variable. My goal is to alter the default behavior so that pressing `RET` on an image link opens it in the current window, rather than splitting it.
+
+**Testing Full Screen Options**
+
+I'm now focusing on the specific "full screen" aspect, distinguishing between opening in the current window and truly closing other windows. I'm evaluating if a custom function or advice is needed to achieve the latter, beyond simply overriding `org-link-frame-setup` with `find-file`.
+
+
+#+end_reasoning
+
+To stop Org mode from splitting the window and instead open file links (including images) in the *current window*, set =file= in =org-link-frame-setup= to =find-file=:
+
+#+begin_src elisp
+(with-eval-after-load 'org
+  (setf (alist-get 'file org-link-frame-setup) 'find-file))
+#+end_src
+
+#+RESULTS:
+: find-file
+
+---
+
+If you want it to *maximize* the image and automatically close all other existing split windows, use a custom function instead:
+
+#+begin_src elisp
+(defun my/org-open-file-fullscreen (file &optional link)
+  (find-file file)
+  (delete-other-windows))
+
+(with-eval-after-load 'org
+  (setf (alist-get 'file org-link-frame-setup) #'my/org-open-file-fullscreen))
+#+end_src
 * Automatically adding checkboxes in orgmode
 PROMPT:
 
@@ -777,3 +818,192 @@ Other options:
 - =nil= — respect individual file settings only
 
 The =#+STARTUP:= keyword in individual files will override this default.
+* What is follow mode in emacs org mode agenda
+
+#+begin_reasoning
+**Exploring Org Agenda's Follow Mode**
+
+I'm currently investigating the intricacies of `org-agenda-follow-mode` within Emacs Org agenda. My focus is on understanding its functionality and how it integrates with my existing workflow to streamline agenda management.
+
+
+#+end_reasoning
+
+**Follow Mode* (=org-agenda-follow-mode=) automatically displays the original Org file entry in another window as you move point (cursor) up and down through the agenda list. 
+
+*** Key Features:
+- *How to toggle:* Press =F= (or =Shift-F=) inside the Agenda buffer.
+- *Status indicator:* You'll see =Follow= appear in the agenda header line.
+- *Purpose:* Allows you to quickly inspect the context/details of agenda items without manually pressing =TAB= or =RET= on every item.
+
+*** Useful Config (Optional):
+If you prefer follow mode to open entries in an indirect buffer (so it doesn't mess up your original buffer's folding/point):
+
+#+begin_src elisp
+(setq org-agenda-follow-indirect t)
+#+end_src
+
+*** Update key in org agenda?
+In org agenda mode, how do you update the agenda (e.g. reflect it in the agenda if a TODO has been completed in one of the agenda files ).  I seem to recall there being a single key?
+
+#+begin_reasoning
+**Refreshing Org Agenda Now**
+
+I'm focusing on the precise keybinding to trigger an Org Agenda refresh. It seems like a fundamental operation for keeping my task view current after modifying source files.
+
+
+#+end_reasoning
+
+Press *=r=* (or *=g=*) in the agenda buffer.
+
+This runs =org-agenda-redo=, which re-reads all your agenda files and updates the display.
+* What is the thing in denote filenames that allows you to sort them
+
+#+begin_reasoning
+**Exploring Denote File Names**
+
+I'm currently investigating the specific element within Denote filenames that facilitates chronological sorting. My focus is on identifying this mechanism to understand its implementation and implications for file organization within the system.
+
+
+#+end_reasoning
+
+The thing that allows sorting in Denote filenames is the *Identifier* (or timestamp).
+
+It is a 15-character string at the start of the filename formatted as:
+
+*=YYYYMMDDTHHMMSS=*  
+/(Year-Month-Day =T= Hour-Minute-Second)/
+
+*** Example:
+=20260215T054448--my-note-title__tag1_tag2.org=
+
+*** Why it works for sorting:
+Because it uses big-endian date order (Year $\rightarrow$ Month $\rightarrow$ Day $\rightarrow$ Time), standard alphabetical/lexicographical sorting automatically sorts files chronologically.
+
+**** 
+what goes between the "--" and how is it used
+
+#+begin_reasoning
+**Exploring Denote Filename Structure**
+
+I'm currently examining the components that follow the `--` delimiter in Denote filenames. My focus is on understanding their purpose and how they contribute to the organizational logic within the system.
+
+
+#+end_reasoning
+
+Between the =--= (double hyphen) and the =__= (double underscore) goes the *Slug* (the readable title of the note).
+
+*** Structure:
+=TIMESTAMP= *=--=* *=SLUG=* *=__=* =TAGS= =.= =EXTENSION=
+
+*** Example:
+=20260215T054448=*=--=*=orgmode-questions=*=__=*=public_tech.org=
+- *Slug:* =orgmode-questions=
+
+---
+
+*** How it is used:
+
+1. *Human Readability:* Allows you to read the topic of the file directly in =dired=, terminal, or file managers without opening the file.
+2. *Title Extraction:* Denote parses the filename to display the title in search interfaces, backlinks, and agenda buffers without needing to parse the file content.
+3. *Fast Searching:* You can search titles using command-line tools (=grep=, =find=) or Emacs completion engines (=consult=, =helm=, =ivy=) purely through file paths.
+4. *URL/FS Friendly:* Denote converts spaces to hyphens and strips special characters to make titles safe for all file systems and URLs.
+
+**** Tell me about denote signatures.  I think I want to order a few files, likely in dired
+
+#+begin_reasoning
+**Exploring Denote Signatures**
+
+I'm currently deep in understanding how Denote's signature system functions and how to leverage it for file ordering, especially within the dired environment. My focus is on practical implementation and demonstrating its utility.
+
+**Investigating Signature Mechanics**
+
+I'm now focusing on the exact placement and implications of Denote's signature component. Specifically, I'm examining how the `==SIGNATURE` string directly influences dired's sorting behavior, particularly when multiple files share similar timestamps or when signatures are intended for manual sequencing.
+
+
+#+end_reasoning
+
+In Denote, a *Signature* is an optional string added to a filename used for *sequential ordering*, *hierarchical structuring*, or creating Luhmann-style /Folgezettel/ (e.g., =1=, =1a=, =1a1=, =1b=).
+
+---
+
+*** Filename Format
+
+Signatures are prefixed by a *double equals sign (====)* and placed right after the timestamp identifier:
+
+#+begin_src text
+TIMESTAMP==SIGNATURE--SLUG__TAGS.ext
+#+end_src
+
+*Examples:*
+- =20260215T080000==1--intro__notes.org=
+- =20260215T080001==1a--intro-detail__notes.org=
+- =20260215T080002==1b--intro-alternative__notes.org=
+- =20260215T080003==2--conclusion__notes.org=
+
+---
+
+*** How to use them for ordering in Dired
+
+Because Dired sorts filenames alphabetically, putting the signature right after the timestamp allows you to force a specific order:
+
+**** 1. Simple Numerical / Sequential Ordering
+If you want files to display in a fixed order in Dired regardless of when they were created:
+- ===01--chapter-one.org=
+- ===02--chapter-two.org=
+- ===03--chapter-three.org=
+
+/(Tip: Use leading zeros like =01=, =02= so =10= doesn't sort before =2=)./
+
+**** 2. Hierarchical / Outline Structure (Zettelkasten style)
+- ===1= (Main topic)
+  - ===1a= (Sub-topic)
+    - ===1a1= (Detail under sub-topic)
+  - ===1b= (Another sub-topic)
+- ===2= (Next main topic)
+
+---
+
+*** Key Commands in Emacs
+
+- *=M-x denote-signature=*: Create a new note and prompt for a signature.
+- *=M-x denote-rename-file-signature=*: Add, modify, or remove a signature on an existing file (updates links automatically).
+- *=M-x denote-sort-dired=*: Opens a Dired buffer showing Denote files sorted specifically by signature (or title/keywords).
+
+***** Won't the dates dictate the sorting?
+
+#+begin_reasoning
+**Analyzing Date's Influence**
+
+I'm currently processing how the timestamp prefix in Denote filenames might influence sorting. My recent focus is on understanding the implications for organizing entries, ensuring chronological integrity is maintained and exploring potential conflicts or advantages with other sorting criteria.
+
+**Clarifying Sort Order**
+
+My analysis revealed a nuance: standard alphabetical sorting prioritizes the leading timestamp, not the signature, unless `denote-sort-dired` is employed. I am now focusing on how the signature becomes relevant for ordering, especially when timestamps are identical or when using Denote's specialized sorting function.
+
+
+#+end_reasoning
+
+**Yes, absolutely.* You caught a key detail: in default Dired (or standard file managers), sorting is alphabetical from left to right, so the *timestamp always wins*. 
+
+If you create Note A on Monday (=20260210...==2=) and Note B on Tuesday (=20260211...==1=), default Dired will put Note A first because =20260210= comes before =20260211=, ignoring your signatures ===2= and ===1=.
+
+---
+
+*** How to solve this if you want signature-based sorting:
+
+**** Option 1: Use =denote-sort-dired= (Recommended inside Emacs)
+Denote provides a dedicated command for this:
+- Run *=M-x denote-sort-dired=*
+- Select *=signature=* as the sort key.
+
+This command parses the filenames, strips out the timestamps, and displays
+ the files in Dired sorted strictly by their ===signature=.
+
+**** Option 2: Combine Timestamps with Signatures
+If you are creating a sequence of related notes around the same time, their timestamps will naturally be in chronological order, so the date and signature order will match:
+- =20260215T100000==1--intro.org=
+- =20260215T100500==1a--intro-detail.org=
+- =20260215T101000==2--conclusion.org=
+
+**** Option 3: Manual Timestamp Adjustment (If necessary)
+When renaming an existing file with =M-x denote-rename-file=, Denote allows you to edit the identifier/timestamp if you strictly want default Dired to order them chronologically to match your sequence.
