@@ -1,0 +1,57 @@
+#+title:      Submitting to MELPA
+#+date:       [2026-10-15 Thu 17:35]
+#+filetags:   :chat:emacs:howto:public:
+#+identifier: 20261015T173508
+
+https://share.google/aimode/5qbCiqhIhyx6HQlhY
+
+To submit talk-tools.el to MELPA, you cannot submit the file directly as a deep link inside a monorepo. MELPA's build automation prefers to track a clean, dedicated upstream repository (or a very structured monorepo setup).
+Before you open a recipe pull request on MELPA, you need to prepare your repository and clean up a few small package header formatting issues.
+
+Step 1: Fix the Emacs Package Headers
+
+Your script has a solid foundation, but MELPA requires strict adherence to the Emacs Lisp Packaging conventions. Open talk-tools.el and fix these specific lines:
+1. Fix URL: header: It currently points directly to a single file blob deep inside a branch (.../blob/master/...). Change it to point to the main landing page of your project repository (e.g., https://github.com if you split it out, or the base repository).
+2. Fix Font custom type: In your defcustom definition for talk-tools-warning-font, you have a leading space in the string value (" DejaVu Sans Mono-32"). Remove the leading space so it reads "DejaVu Sans Mono-32".
+3. Fix background-color string: Inside the talk-tools--show-warning function, you have " grey" with a leading space. Clean it up to "grey".
+
+Step 2: Separate or Restructure the Repository
+
+MELPA needs to know exactly where to fetch the .el file. You have two options:
+• Option A (Recommended): Move talk-tools.el out of home.public.elisp-public and into its own dedicated GitHub repository (e.g., ://github.com). Place talk-tools.el in the root directory of that new repository.
+• Option B: Keep it in the current repository, but you will have to explicitly write a target file layout mapping in the MELPA recipe so the build server knows to look inside the elisp-public/ subdirectory.
+
+Step 3: Test Locally via melpa Tools
+
+Before submitting, make sure MELPA can successfully compile and package your code.
+1. Clone the MELPA repository locally:bash
+git clone https://github.com
+cd melpa
+Use code with caution.
+2. Create a temporary recipe file inside the recipes/ folder named talk-tools containing your configuration (see Step 4).
+3. Run the test builder to ensure it passes byte-compilation without errors:bash
+make recipes/talk-tools
+Use code with caution.
+
+Step 4: Write the MELPA Recipe
+
+If you isolated the package into its own repository (Option A), your recipe format will be a simple flat file named talk-tools containing exactly this:
+elisp
+(talk-tools :repo "eludom/talk-tools" :fetcher github)
+Use code with caution.
+If you decided to leave it deep inside your monorepo (Option B), you must explicitly tell MELPA where to look using the :files directive:
+elisp
+(talk-tools :repo "eludom/home.public.elisp-public" 
+            :fetcher github 
+            :files ("elisp-public/talk-tools.el"))
+Use code with caution.
+
+Step 5: Submit the Pull Request
+
+1. Fork the official melpa/melpa repository on GitHub.
+2. Create a new branch on your fork (e.g., add-talk-tools).
+3. Commit your new recipe file into the recipes/ directory.
+4. Push the branch to your fork and open a Pull Request against the upstream MELPA master branch.
+Once the PR is open, MELPA's automated bots will verify the recipe format. A human maintainer will then review your code logic and headers. Once approved and merged, talk-tools will automatically build and become available for everyone to install via M-x package-install within a few hours!
+Would you like help setting up a dedicated GitHub repository structure for the package, or would you like to review the exact MELPA recipe format for your current repository layout?
+

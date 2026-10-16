@@ -1,0 +1,16 @@
+#+title:      Nothing is authoritative in cybersecurity
+#+date:       [2026-10-11 Sun 17:25]
+#+filetags:   :blogging:public:
+#+identifier: 20261011T172541
+
+I recently read Mike Piper's new book Household Cybersecruity. It's excellent.   I read it on one sitting.  I almost never do that because I have mild dyslexia and am a slow reader.  I'm making my own checklist from it and am going to implement a number of his suggestions.
+
+That said, I have an issue with one word he used in an appendix.   He referred to the Center For Internet Security (CIS) as "Authoritative".  It turns out, I know how that sausage is made.   Some years ago when the CIS was new as an offshoot of SANS Institute, Alan Paller, head of SANS, called me up and asked if they could use my "Router Audit Tool" (RAT) as one of the  CIS benchmark tools.  I agreed, and supported it as a quasi-open-source tool for the next few years.   In addition, I chaired one  of the benchmark working groups (for Cisco router security) that put out  an "Authoritative" guide.   I also held the CISSP industry certification for a while and spent 25 years or so working in security roles for companies such as BankOne (Chase), UUNET (Verizon), CMU/CERT, AOL, Amazon and Palo Alto Networks if that means anything.
+
+My somewhat cynical quibble is that "Authoritative" is meaningless in terms of whether you get hacked or not.
+"Authoritative" sources may be useful for CISOs and boards of directors when convincing shareholders and senior executives they should not be fired following a security incident: "But we were following all the best practices, we were even implementing everything the 'Authoritative' sources recommended...".  Not coincidentally, some subset of Pipers fellow CPAs have as clients said boards of directors, so the conflation in his book is understandable.
+
+The law of gravity is authoritative: "step off a cliff and you will fall". No cybersecurity practice is authoritative in the same way: "Do this and you will not get hacked". Not getting hacked is more likely if you follow good practices, which is much of what Piper's excellent book is about, but "Authoritative"? Not so much.
+
+For a link to the book, see the comments.
+ https://obliviousinvestor.com/new-book-household-cybersecurity-a-cpas-guide-to-protecting-your-accounts-and-personal-information

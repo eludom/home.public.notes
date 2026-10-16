@@ -1,0 +1,434 @@
+#+title:      AV production for EmacsConf talk
+#+date:       [2026-10-14 Wed 10:03]
+#+filetags:   :chat:planning:public:talk:tech:
+#+identifier: 20261014T100310
+
+This is a chat session with google/gemini-3.6-flash.
+ 
+* Question
+
+I'm putting together my emacsconf 2026 talk.
+I think I'm going to record it in segments.
+
+I'm using Spectacle to record the video screencast.
+It produces .webm files
+
+Several tests have shown that I get the best audo
+just recording on my phone.  It produces m4a files.
+
+I think I'm going to record in segments and join them up
+once I'm happy with each segement.
+
+The first question is how to add the recorded audo
+to the video and insure that it is at the start.
+That, in theory will produce a single segment with
+both Audio and Video.
+
+I will repeat for 2 or 3 other segments.
+I will then need to join the combined AV segments into
+a single video to upload for the conference organizers.
+
+The instructions to authors is here:
+https://emacsconf.org/2026/prepare/
+
+How can I accomplish this?
+** answer
+
+#+begin_reasoning
+**Focusing on Clarity**
+
+My current thoughts are centered on refining the structure and flow of the EmacsConf talk's Org-mode outline. I'm prioritizing a logical progression of ideas and ensuring that each section effectively builds upon the last, aiming for maximum impact for an expert audience.
+
+
+#+end_reasoning
+
+You can accomplish both tasks using *=ffmpeg=*, which is the most reliable tool for this.
+
+---
+
+*** Step 1: Combine Audio (=.m4a=) and Video (=.webm=) for a Segment
+
+To replace any existing audio in the =.webm= file with your phone's =.m4a= audio (aligned to start at =0:00=):
+
+#+begin_src bash
+ffmpeg -i segment1_video.webm -i segment1_audio.m4a \
+       -map 0:v:0 -map 1:a:0 \
+       -c:v copy -c:a opus \
+       -shortest segment1_combined.webm
+#+end_src
+
+- *=-map 0:v:0 -map 1:a:0=*: Takes video from the first input and audio from the second.
+- *=-c:v copy=*: Keeps the video original (fast, no loss of quality).
+- *=-c:a opus=*: Encodes the audio to Opus (standard for =.webm=).
+- *=-shortest=*: Ends the output when the shorter file (audio or video) finishes.
+
+---
+
+**** errors with opus
+
+I'm getting this from ffmpg, how do I fix it?
+
+[opus @ 0x558429106bc0] The encoder 'opus' is experimental but experimental codecs are not enabled, add '-strict -2' if you want to use it.
+[opus @ 0x558429106bc0] Alternatively use the non experimental encoder 'libopus'.
+[af#0:1 @ 0x558429168200] Error sending frames to consumers: Experimental feature
+
+
+
+#+begin_reasoning
+**Processing Opus Error**
+
+I'm encountering an issue where the Opus encoder is flagged as experimental. I need to explore how to address this, possibly by enabling experimental codecs or finding an alternative.
+
+**Fixing Encoder Flag**
+
+I've identified the solution: the Opus encoder is marked experimental. I'll update the command to use `libopus`, the non-experimental alternative, to resolve this.
+
+
+#+end_reasoning
+
+You can fix this by using *=libopus=* instead of =opus= (recommended), or by adding *=-strict -2=* to allow the experimental built-in encoder.
+
+*** Preferred Solution (=libopus=)
+
+Replace =-c:a opus= with =-c:a libopus=:
+
+#+begin_src bash
+ffmpeg -i segment1_video.webm -i segment1_audio.m4a \
+       -map 0:v:0 -map 1:a:0 \
+       -c:v copy -c:a libopus \
+       -shortest segment1_combined.webm
+#+end_src
+
+*** Alternative Solution (=-strict -2`)
+
+If your `ffmpeg` build lacks `libopus`, add `-strict -2`:
+
+#+begin_src bash
+ffmpeg -i segment1_video.webm -i segment1_audio.m4a \
+       -map 0:v:0 -map 1:a:0 \
+       -c:v copy -c:a opus -strict -2 \
+       -shortest segment1_combined.webm
+#+end_src
+*** Step 2: Join (Concatenate) the AV Segments
+
+Once you have =segment1_combined.webm=, =segment2_combined.webm=, etc.:
+
+1. Create a text file named =mylist.txt= containing your segments in order:
+
+   #+begin_src text
+   file 'segment1_combined.webm'
+   file 'segment2_combined.webm'
+   file 'segment3_combined.webm'
+   #+end_src
+
+2. Run the concat command:
+
+   #+begin_src bash
+   ffmpeg -f concat -safe 0 -i mylist.txt -c copy final_emacsconf_talk.webm
+   #+end_src
+
+---
+
+*** Optional Emacs Integration
+
+If you want to run this directly inside Emacs, you can put the commands in an Org Babel bash block (=C-c C-c= to execute):
+
+#+begin_src org
+#+begin_src sh
+# Segment 1
+ffmpeg -y -i seg1.webm -i seg1.m4a -map 0:v:0 -map 1:a:0 -c:v copy -c:a opus -shortest seg1_av.webm
+
+# Segment 2
+ffmpeg -y -i seg2.webm -i seg2.m4a -map 0:v:0 -map 1:a:0 -c:v copy -c:a opus -shortest seg2_av.webm
+
+# Concatenate
+printf "file 'seg1_av.webm'\nfile 'seg2_av.webm'\n" > list.txt
+ffmpeg -y -f concat -safe 0 -i list.txt -c copy final_talk.webm
+#+end_src
+#+end_src
+
+* Follow-up question
+
+How would I handle a situation where the video starts a second or two before the audio
+
+** answer
+
+#+begin_reasoning
+**Adjusting Track Synchronization**
+
+I'm currently exploring `ffmpeg` options to address the video starting before the audio. My focus is on implementing the correct delay or offset to align both streams precisely.
+
+
+#+end_reasoning
+
+You have two choices depending on how you want to handle the mismatch:
+
+*/ Choice 1: Delay the audio (add silence at the start)
+
+If you want to keep the video intact and insert a silence before the audio begins, use the *=-itsoffset=* flag /before/ the audio input:
+
+#+begin_src bash
+# Delay audio by 1.5 seconds relative to the video
+ffmpeg -i segment1_video.webm \
+       -itsoffset 1.5 -i segment1_audio.m4a \
+       -map 0:v:0 -map 1:a:0 \
+       -c:v copy -c:a opus \
+       -shortest segment1_combined.webm
+#+end_src
+
+---
+
+*/ Choice 2: Trim the extra video from the start
+
+If you want the output video to start right when your audio begins (cutting off the first 1.5 seconds of dead video), use *=-ss=*:
+
+#+begin_src bash
+# Trim the first 1.5 seconds from the video
+ffmpeg -ss 00:00:01.500 -i segment1_video.webm \
+       -i segment1_audio.m4a \
+       -map 0:v:0 -map 1:a:0 \
+       -c:v copy -c:a opus \
+       -shortest segment1_combined.webm
+#+end_src
+
+* Splicing video in at the end
+I need to replace a few seconds of video at the end of a .webm file without changing the audio.
+How can I do it
+
+#+begin_reasoning
+**Exploring Video Replacement**
+
+I'm currently investigating methods to surgically replace the video stream in the latter moments of this .webm file. The primary challenge is preserving the existing audio track while seamlessly swapping in new video content for a specific duration.
+
+**Developing FFmpeg Commands**
+
+My current focus is on devising the precise `ffmpeg` command structure to achieve this video track replacement. I'm exploring two main avenues: a sequential splitting and concatenating approach for the video streams, and a more integrated complex filter graph utilizing the `concat` filter to manage the seamless transition while keeping the audio stream uninterrupted.
+
+**Implementing Video Splice**
+
+I'm now focusing on a specific `ffmpeg` command to splice in replacement video at a designated timestamp while preserving the original audio. The chosen approach utilizes a complex filter graph, specifically the `trim` and `concat` filters, to meticulously manage the video segments and ensure an unbroken audio stream.
+
+**Refining Video Insertion**
+
+I'm now concentrating on the intricacies of re-encoding the VP9/VP8 video stream during the splice. This is crucial for keyframe alignment to prevent sync issues, while still ensuring the audio track is copied directly using `-c:a copy` for integrity.
+
+
+#+end_reasoning
+
+You can replace the video at the end while keeping the audio untouched using =ffmpeg='s filter complex. 
+
+This cuts the original video at a specific timestamp, appends your new video snippet, and leaves the original audio stream completely unchanged.
+
+*** Single-Command Solution
+
+Assuming your original file is =main.webm= and you want to replace the video starting at *=00:02:30=* with =new_end.webm=:
+
+#+begin_src bash
+ffmpeg -i main.webm -i new_end.webm \
+       -filter_complex "[0:v]trim=end=00:02:30,setpts=PTS-STARTPTS[v_start]; \
+                        [1:v]setpts=PTS-STARTPTS[v_end]; \
+                        [v_start][v_end]concat=n=2:v=1:a=0[v_out]" \
+       -map "[v_out]" -map 0:a:0 \
+       -c:v libvpx-vp9 -c:a copy output.webm
+#+end_src
+
+*** How it works:
+- *=trim=end=00:02:30`**: Cuts the video stream of `main.webm` right at 2m 30s.
+- **`concat=n=2:v=1:a=0`**: Glues the main video segment (`v_start`) and the new video end (`v_end`) together into `v_out`.
+- **`-map 0:a:0`**: Takes the original, unmodified audio stream from `main.webm`.
+- **`-c:a copy`**: Copies the audio without re-encoding (no quality loss or delay).
+- **`-c:v libvpx-vp9`**: Re-encodes the video stream to ensure a seamless frame transition at the edit point.
+
+*Note: Make sure `new_end.webm` matches the resolution/aspect ratio of `main.webm` so the transition doesn't distort.*
+
+I want to replace 30 seconds starting at 19:00 in the original.
+Does it matter if the new_end.webm is exactly 30 seconds?
+
+#+begin_reasoning
+**Inserting New Video Segment**
+
+I'm currently focused on integrating the `new_video.webm` into `original.webm` at the precise `19:00` to `19:30` mark. My thinking is geared towards ensuring a seamless transition and preserving the audio from the original segment as intended.
+
+**Refining Replacement Logic**
+
+My current thoughts are clarifying the precise duration requirements for the new video segment. It's becoming clear that to maintain audio-video sync for the remainder of the original file, the inserted video *must* be exactly 30 seconds long. Otherwise, desynchronization will occur downstream.
+
+
+#+end_reasoning
+
+**Yes, it matters.* If =new_video.webm= is not /exactly/ 30 seconds, the video after the 19:30 mark will fall out of sync with your audio.
+
+Because you are keeping the original audio intact, the replacement video duration must match the cut audio duration (30 seconds) down to the millisecond.
+
+*** Correct =ffmpeg= command for replacing a middle section:
+
+To slice out =19:00= to =19:30= from the main video and insert =replacement.webm=:
+
+#+begin_src bash
+ffmpeg -i main.webm -i replacement.webm \
+       -filter_complex "[0:v]trim=end=00:19:00,setpts=PTS-STARTPTS[v_start]; \
+                        [1:v]trim=end=30,setpts=PTS-STARTPTS[v_middle]; \
+                        [0:v]trim=start=00:19:30,setpts=PTS-STARTPTS[v_end]; \
+                        [v_start][v_middle][v_end]concat=n=3:v=1:a=0[v_out]" \
+       -map "[v_out]" -map 0:a:0 \
+       -c:v libvpx-vp9 -c:a copy output.webm
+#+end_src
+
+*** Helpful trick:
+Notice the =[1:v]trim=end=30= line above. If your =replacement.webm= is *longer* than 30 seconds, =ffmpeg= will automatically trim it to the first 30 seconds for you so the sync stays perfect.
+
+I actually only need to replace 20 seconds at the end.   I'm going to record a 10 second lead in just to make sure all the warning messages etc have gone away.  So I'm going to want to splice from 0:10-0:20 out of the new trailer onto 19:00-19:20 on the main.webm
+
+#+begin_reasoning
+**Refining Edit Points**
+
+I'm currently zeroing in on the precise timestamp for that video replacement. My focus is on ensuring the segment at the very end, specifically between 19:00 and 19:20, is correctly identified and marked for alteration.
+
+**Adjusting Splice Durations**
+
+I'm re-evaluating the duration of the replacement clip. There's a discrepancy between the 20 seconds to be replaced and the specified 10-second segment from the new trailer. I'm considering the full 20 seconds from the trailer starting at 0:10 to resolve this.
+
+**Clarifying Transition Points**
+
+I'm now considering edge cases where the main video might end exactly at the splice point. My updated thoughts involve presenting the most likely scenario while also offering guidance for situations where additional footage exists beyond the planned replacement.
+
+
+#+end_reasoning
+
+To replace 20 seconds (=19:00= to =19:20=), you will need a 20-second chunk from your trailer—which means trimming from *=0:10= to =0:30=* (to skip your 10-second lead-in).
+
+Here are the commands depending on whether =19:20= is the absolute end of =main.webm= or if there is video after it.
+
+---
+
+*** Option A: =19:20= is the end of =main.webm=
+
+If the video ends at 19:20, you only need 2 segments:
+
+#+begin_src bash
+ffmpeg -i main.webm -i new_trailer.webm \
+       -filter_complex "[0:v]trim=end=00:19:00,setpts=PTS-STARTPTS[v_start]; \
+                        [1:v]trim=start=10:end=30,setpts=PTS-STARTPTS[v_end]; \
+                        [v_start][v_end]concat=n=2:v=1:a=0[v_out]" \
+       -map "[v_out]" -map 0:a:0 \
+       -c:v libvpx-vp9 -c:a copy output.webm
+#+end_src
+
+
+---
+
+**** Open A command
+
+#+begin_example bash
+
+ ffmpeg -i final_emacsconf_talk.webm -i clip2.webm -filter_complex \
+       -filter_complex "[0:v]trim=end=00:19:00,setpts=PTS-STARTPTS[v_start]; \
+                        [1:v]trim=start=21:end=42,setpts=PTS-STARTPTS[v_end]; \
+                        [v_start][v_end]concat=n=2:v=1:a=0[v_out]" \
+       -map "[v_out]" -map 0:a:0 \
+       -c:v libvpx-vp9 -c:a copy spliced.webm
+
+
+#+end_example
+ 
+is giving
+[AVFilterGraph @ 0x556925b50540] No such filter: '-filter_complex'
+
+
+#+begin_reasoning
+**Investigating FFmpeg Error**
+
+I'm currently examining the FFmpeg command to pinpoint why it's failing with the "No such filter: '-filter_complex'" error. It seems like the filter complex syntax itself might be the issue, or perhaps its placement within the command.
+
+
+#+end_reasoning
+
+The error is caused by *=-filter_complex= appearing twice* in your command. 
+
+Here is the corrected command:
+
+#+begin_src bash
+ffmpeg -i final_emacsconf_talk.webm -i clip2.webm \
+       -filter_complex "[0:v]trim=end=00:19:00,setpts=PTS-STARTPTS[v_start]; \
+                        [1:v]trim=start=21:end=42,setpts=PTS-STARTPTS[v_end]; \
+                        [v_start][v_end]concat=n=2:v=1:a=0[v_out]" \
+       -map "[v_out]" -map 0:a:0 \
+       -c:v libvpx-vp9 -c:a copy spliced.webm
+#+end_src
+
+now
+ No option name near '19:00'
+[AVFilterGraph @ 0x55fc46fc1580] Error parsing a filter description around: ,setpts=PTS-STARTPTS[v_start];                         [1:v]trim=start=21:end=42,setpts=PTS-STARTPTS[v_end];                         [v_start][v_end]concat=n=2:v=1:a=0[v_out]
+[AVFilterGraph @ 0x55fc46fc1580] Error parsing filterchain '[0:v]trim=end=00:19:00,setpts=PTS-STARTPTS[v_start];                         [1:v]trim=start=21:end=42,setpts=PTS-STARTPTS[v_end];                         [v_start][v_end]concat=n=2:v=1:a=0[v_out]' around: ,setpts=PTS-STARTPTS[v_start];                         [1:v]trim=start=21:end=42,setpts=PTS-STARTPTS[v_end];                         [v_start][v_end]concat=n=2:v=1:a=0[v_out]
+Error : Invalid argument
+
+
+#+begin_reasoning
+**Investigating Filter Errors**
+
+I'm currently dissecting an FFmpeg filter parsing error related to `setpts` and a timestamp. My focus is on understanding how this specific syntax, particularly `19:00`, is interacting with the `trim` filter's expected parameters. I'm reviewing the filter documentation to pinpoint the exact cause of this unexpected syntax recognition.
+
+
+#+end_reasoning
+
+The colons (=:=) in =00:19:00= are confusing =ffmpeg= because colons are used to separate filter options.
+
+Convert the time to total seconds (*19 minutes = 1140 seconds*):
+
+#+begin_src bash
+ffmpeg -i final_emacsconf_talk.webm -i clip2.webm \
+       -filter_complex "[0:v]trim=end=1140,setpts=PTS-STARTPTS[v_start]; \
+                        [1:v]trim=start=21:end=42,setpts=PTS-STARTPTS[v_end]; \
+                        [v_start][v_end]concat=n=2:v=1:a=0[v_out]" \
+       -map "[v_out]" -map 0:a:0 \
+       -c:v libvpx-vp9 -c:a copy spliced.webm
+#+end_src
+
+This seems to be running realtime, i.e. it's going to take the length of final_emacsconf_talk.webm to convert?
+
+#+begin_reasoning
+**Analyzing VP9 Encoding Speed**
+
+I'm currently investigating why the `ffmpeg` command, specifically with `libvpx-vp9`, is performing at near real-time speeds. The focus is on identifying the bottlenecks in the VP9 encoding process that contribute to this observed slowness.
+
+**Optimizing VP9 Encoding**
+
+I'm examining the unexpected real-time performance of VP9 encoding in FFmpeg. The key now is identifying specific `libvpx-vp9` flags, like `-cpu-used` or `-deadline realtime`, and multi-threading options such as `-threads 0`, that can significantly accelerate the process without sacrificing too much quality.
+
+
+#+end_reasoning
+
+Yes. It is slow because *=libvpx-vp9=* is re-encoding the video track, and VP9 encoding is very CPU-intensive by default.
+
+To speed it up significantly without noticeably sacrificing quality for a screencast, add *=-deadline realtime=*, *=-cpu-used 8=*, and multi-threading (*=-row-mt 1=*):
+
+#+begin_src bash
+ffmpeg -i final_emacsconf_talk.webm -i clip2.webm \
+       -filter_complex "[0:v]trim=end=1140,setpts=PTS-STARTPTS[v_start]; \
+                        [1:v]trim=start=21:end=42,setpts=PTS-STARTPTS[v_end]; \
+                        [v_start][v_end]concat=n=2:v=1:a=0[v_out]" \
+       -map "[v_out]" -map 0:a:0 \
+       -c:v libvpx-vp9 -deadline realtime -cpu-used 8 -row-mt 1 \
+       -c:a copy spliced.webm
+#+end_src
+
+- *=-deadline realtime`**: Optimizes the encoder for speed.
+- **`-cpu-used 8`**: Sets maximum encoding speed (0 = slowest/highest quality, 8 = fastest).
+- **`-row-mt 1`**: Enables row-based multi-threading to use all CPU cores.
+*** Option B: There is video after =19:20`
+
+If `main.webm` continues past `19:20`, you need 3 segments to stitch the tail back on:
+
+#+begin_src bash
+ffmpeg -i main.webm -i new_trailer.webm \
+       -filter_complex "[0:v]trim=end=00:19:00,setpts=PTS-STARTPTS[v_start]; \
+                        [1:v]trim=start=10:end=30,setpts=PTS-STARTPTS[v_middle]; \
+                        [0:v]trim=start=00:19:20,setpts=PTS-STARTPTS[v_end]; \
+                        [v_start][v_middle][v_end]concat=n=3:v=1:a=0[v_out]" \
+       -map "[v_out]" -map 0:a:0 \
+       -c:v libvpx-vp9 -c:a copy output.webm
+#+end_src
+
+*** Key parts:
+- **`trim=start=10:end=30`**: Cuts out the exact 20-second clip from `new_trailer.webm` (ignoring the first 10 seconds of lead-in).
+- **`-c:a copy`**: Leaves your phone audio track completely untouched.
