@@ -1,0 +1,976 @@
+#+title:      NixOS - Survey of packages I install and commands I run
+#+date:       [2026-02-07 Sat 07:38]
+#+filetags:   :howto:public:tech:
+#+identifier: 20260207T073800
+#+last_saved: 2026-02-09 16:33
+
+This is the raw list of packages I install and commands I run.
+I'm actually working out package selection for new installs at
+[[denote:20260207T073801][NixOS Package Selection]]
+
+* Intro - What this is
+This is where I'm figuring out/listing packages that I will install on different system types.
+
+This was motivated by the decision to move to NixOS which encourages (requires) you to think about
+what's installed so it can be expressed in a reproducible system config.
+
+Beyond packages, I will probably add properties to list the various set of my files that will be installed on different system types.  For some time now I have been using stow(1) to install, e.g., packages containing my various dotfiles, emacs configs, personal scripts, etc.  This set up will probably push me further into that model.
+
+
+* Notes about using sets in org-ql
+- I'm going to install different classes of systems with different sets of packages.
+- The lists packages are
+- Each system type (finance, general, etc) gets a different intersecting set of packages.
+- This shows how to use org mode nodes with tags and org-ql to do the set logic.
+- The PROPERTIES are unused here, but they could be things like package name under various installers
+or config files needed.
+
+* The Packages and File Sets (stow repose) 
+** emacs                                                             :base:
+:PROPERTIES:
+:package: emacs
+:apt: emacs
+:brew: emacs
+:END:
+
+** git                                                               :base:
+:PROPERTIES:
+:package: git
+:apt: git
+:brew: git
+:END:
+
+** firefox                                                          :general:
+:PROPERTIES:
+:package: firefox
+:apt: firefox-esr
+:flatpak: org.mozilla.firefox
+:END:
+
+** libreoffice                                              :finance:general:
+:PROPERTIES:
+:package: libreoffice
+:apt: libreoffice
+:END:
+
+** homebank                                                         :finance:
+:PROPERTIES:
+:package: homebank
+:apt: homebank
+:END:
+
+** keepass                                                  :finance:general:
+:PROPERTIES:
+:package: keepass
+:apt: keepassxc
+:note-finance: use for secrets
+:note-general: use for private passwords
+:END:
+#+end_src
+
+* The System Types ...
+** TODO Fill this out with queries adapted from below
+** Install org-ql
+#+begin_src elisp
+(use-package org-ql
+  :ensure t)
+#+end_src
+
+#+RESULTS:
+
+** Basic Queries
+
+*** Just base packages
+#+begin_src elisp
+  ;; All base packages
+  (org-ql-select "./packages.org"
+    '(tags "base")
+    :action '(org-get-heading t t t t))
+#+end_src
+
+#+RESULTS:
+| emacs | git |
+
+**** Finance system
+Finance systems get base packages, general packages and finance specific packages
+#+begin_src elisp
+  ;; Packages needed for BOTH finance and general (intersection)
+  (org-ql-select "./packages.org"
+    '(or (tags "finance") (tags "general") (tags "base"))
+    :action '(org-get-heading t t t t))
+#+end_src
+
+#+RESULTS:
+| emacs | git | firefox | libreoffice | homebank | keepass |
+  
+
+Output as commas instead
+
+#+begin_src elisp
+(string-join
+ (org-ql-select "./packages.org"
+   '(or (tags "base") (tags "finance"))
+   :action '(org-get-heading t t t t))
+ ", ")
+#+end_src
+
+#+RESULTS:
+: emacs, git, libreoffice, homebank, keepass
+
+* What have I installed on my current arch system
+** This is cruft ...
+
+This is one of the main reasons I'm moving to NixOS.  I will not accrete cruft.
+    #+begin_example
+    5  sudo pacman -Suv sshd
+    6  sudo pacman -Suv iptables
+    7  sudo pacman -Suv sshd
+   23  sudo pacman -Suv brave
+   24  sudo pacman -Suv brave-browser
+   26  sudo pacman -Suv stow
+  285  sudo pacman -S base-devel
+  298  sudo pacman -Suv keepassxc
+  303  sudo pacman -Suv  openssh
+  320  sudo pacman -Suv  pipx
+  373  sudo pacman -Suv  ed
+  421  sudo pacman -Suv  ed
+  475  pacman
+  479  sudo pacman -Suv  forgejo
+  483  sudo pacman -Suv  git-lfs
+  542  sudo pacman -Suv  dns-utils
+  543  sudo pacman -Suv  bind-utils
+  544  sudo pacman -Suv  bind-util
+  545  sudo pacman -Suv  bind
+  637  sudo pacman -Suv  offlineimap
+  797  sudo pacman -Suv  lsof
+  813  sudo pacman -Suv  eog
+  815  sudo pacman -Suv  gthumb
+  842  pacman -Ss pihole
+  843  pacman -Ss hole
+  844  pacman -Ss hole | grep pi
+  856  sudo pacman -S yay
+  880  sudo pacman -S xz-utils
+  881  pacman -Ss xz-utils
+  882  sudo pacman -S xz-utils
+  883  sudo pacman -S xz
+  891  pacman -Ss etcher
+ 1017  sudo pacman -Suv  ifconfig
+ 1018  sudo pacman -Ss  ifconfig
+ 1045  sudo pacman -Suv  nmap
+ 1058  sudo pacman -Suv  pipx
+ 1059  sudo pacman -Ss  pipx
+ 1060  sudo pacman -Suv  python-pipx
+ 1091  sudo pacman -Suv ispell
+ 1114  sudo pacman -Suv locate
+ 1156  sudo pacman -Ss  zip
+ 1158  sudo pacman -Suv zip
+ 1160  sudo pacman -Suv unzip
+ 1353  sudo pacman -Suv xclip
+ 1904  sudo pacman -S gphoto2 gvfs
+ 2047  sudo pacman -S go
+ 2565  hg pacman | grep u
+ 2569  sudo pacman -Suv shellcheck
+ 2685  pacman -S python-ics
+ 2686  sudo pacman -S python-ics
+ 2705  sudo pacman -S python_ics
+ 2708  sudo pacman -S python python-pip
+ 2710  pacman -S python-ics
+ 2711  sudo pacman -S python-ics
+ 2712  ?? pacman search for python ics module
+ 2713  ?? pacman search for anything with ics in the name
+ 2714  ?? pacman search for anything with ics in the name |& grep python
+ 2715  sudo pacman -S extra/python-ics
+ 2716  ?? pacman search for anything with ics in the name |& grep python
+ 2718  pacman -Ss ics
+ 2719  pacman -Ss ics > foo
+ 2819  sudo pacman -Syu
+ 2820  sudo pacman -S curl git
+ 2821  sudo pacman -S curl git dnsmasq lighttpd
+ 2837  pacman -S docker
+ 2838  pacman -s docker
+ 2839  pacman -Ss docker
+ 3179  sudo pacman -S lighttpd && sudo systemctl start lighttpd && sudo systemctl enable lighttpd && sudo sed -i 's/[^]*server.port = 80/server.port = 8080/' /etc/lighttpd/lighttpd.conf && sudo systemctl restart lighttpd
+ 3232  pacman -S obs
+ 3233  pacman -s obs
+ 3234  sudo pacman -S obs
+ 3235  sudo pacman -Ss obs
+ 3236  sudo pacman -Ss obs | grep -i obs
+ 3237  sudo pacman -Ss obs | grep -i studio
+ 3238  sudo pacman -Suv extra/obs-studio
+ 3264  pacman
+ 3336  sudo pacman -Suv mpv
+ 3625  sudo pacman -Ss envy
+ 3632  sudo pacman -Ss hplip
+ 3633  sudo pacman -Ss extra/hplip
+ 3634  sudo pacman -S extra/hplip
+ 3734  sudo pacman -Ss chromium
+ 3735  sudo pacman -S chromium
+ 3742  pacman
+ 3826  sudo pacman -S exiftool
+ 3827  sudo pacman -Ss exiftool
+ 3828  sudo pacman -S extra/perl-image-exiftool
+ 3908  pacman
+ 4097  sudo pacman -Ss password
+ 4098  sudo pacman -S password
+ 4099  sudo pacman -Ss password |& more
+ 4100  sudo pacman -S pass
+ 4160  sudo pacman -Ss pandoc
+ 4161  sudo pacman -Ss extra/pandoc
+ 4163  sudo pacman -S extra/pandoc
+ 4568  sudo pacman -S scan
+ 4569  sudo pacman -Ss scan
+ 4570  sudo pacman -Ss scan | grep -i simp
+ 4571  sudo pacman -S extra/simple-scan
+ 5041  sudo pacman -Ss gedkeeper
+ 5042  sudo pacman -S gedkeeper
+ 5043  sudo pacman -Ss ged
+ 5044  sudo pacman -Ss ged | grep -i keep
+ 5047  sudo pacman -Syu yay
+ 5718  pacman
+ 6331  sudo pacman -Ss vnc
+ 6332  sudo pacman -S extra/tigervnc
+ 6702  sudo pacman -Ss gimp
+ 7046  pacman
+ 7407  pacman -S flake8
+ 7408  sudo pacman -S flake8
+ 7412  sudo pacman -Ss metadata
+ 7416  sudo pacman -S python-flake8
+ 7417  sudo pacman -S flake8
+ 7419  pacman install pylint
+ 7420  pacman pylint
+ 7421  hg pacman
+ 7422  pacman -S pylint
+ 7423  sudo pacman -S pylint
+ 7424  sudo pacman -S python-pylint
+ 7428  pacman -S flake8
+ 7429  sudo pacman -S flake8
+ 7431  sudo pacman -Ss metadata
+ 7432  sudo pacman -Ss metadata | grep extra
+ 7433  sudo pacman -Ss metadata | grep extra | grep meta
+ 7434  sudo pacman -S extra/python-importlib-metadata
+ 7437  sudo pacman -Ss pylint
+ 7438  sudo pacman -S extra/python-pylint
+ 7444  sudo pacman -Ss pylint
+ 7445  sudo pacman -S extra/python-pylint-plugin-utils
+ 7450  sudo pacman -S python-pylint
+ 7455  sudo pacman -S python-pylint
+ 7457  pacman -Qs pylint
+ 7464  sudo pacman -S python-pylint
+ 7466  sudo pacman -S flake8
+ 7468  sudo pacman -S extra/python-pylint
+ 7481  sudo pacman -S extra/python-pylint
+ 7484  sudo pacman -S flake8
+ 8612  sudo pacman -Ss android-file-transfer
+ 8613  sudo pacman -Ss extra/android-file-transfer
+ 8614  sudo pacman -S extra/android-file-transfer
+ 9040  sudo pacman -S brave
+ 9041  sudo pacman -Ss brave
+ 9043  sudo pacman -s extra/brave-browser
+ 9044  sudo pacman -S extra/brave-browser
+ 9062  sudo pacman -Ss LibreWolf
+ 9063  sudo pacman -S LibreWolf
+ 9064  sudo pacman -S librewolf
+ 9420  sudo pacman -Ss enscript
+ 9421  sudo pacman -Ss extra/enscript
+ 9422  sudo pacman -s extra/enscript
+ 9423  sudo pacman -S extra/enscript
+ 9444  sudo pacman -Ss html2ps
+ 9445  sudo pacman -S html2ps
+ 9446  sudo pacman -Ss html2ps
+ 9524  sudo pacman -Ss rclone
+ 9525  sudo pacman -S rclone
+ 9892  pacman
+10079  sudo pacman -Ss cpdf
+10080  sudo pacman -S cpdf
+10081  sudo pacman -Ss cpdf
+10082  sudo pacman -s cpdf
+10083  sudo pacman -S cpdf
+10550  sudo pacman -S xdotool
+11299  pacman -S openpyxl
+11300  sudo pacman -S openpyxl
+11301  ?? update pacman
+11493  sudo pacman -S timidity ffmpeg
+11730  sudo pacman -S ipfs
+11731  ?? search for package pacman to install in arch linux
+11732  pacman -Ss ipfs
+11733  pacman -S extra/kubo
+11734  sudo pacman -S extra/kubo
+12203  sudo pacman -S edk2-ovmf swtpm
+12238  sudo pacman -S edk2-ovmf swtpm virtio-win
+12249  pacman -R quickemu
+12250  sudo pacman -R quickemu
+12257  sudo pacman -R quickemu
+12259  pacman -Qo /usr/bin/quickem
+12260  pacman -Qo /usr/bin/quickemu
+12264  pacman -Qo /usr/bin/quickemu
+12274  pacman -Qs quickemu
+12324  pacman -Ss ocrmypdf
+12339  pacman -Ss ocrmypdf
+12343  sudo pacman -S ocrmypdf
+12362  sudo pacman -S tesseract-data-eng
+12545  pacman -Ss hugo
+12546  pacman -Ss extra/hugo
+12547  pacman -S extra/hugo
+12548  sudo pacman -S extra/hugo
+12936  sudo pacman -Rns quickemu quickemu-bin quickemu-git quickget
+12961  sudo pacman -Rns quickemu quickemu-git
+12966  sudo pacman -Rns quickemu 2>/dev/null || true
+12971  sudo pacman -S qemu
+12973  sudo pacman -S --needed python-build python-installer python-wheel
+14124  pacman
+14836  pacman
+14962  sudo pacman -Ss envy
+14966  ?? after  sudo pacman -S hplip the printer dialog to add printer still says "searing for drivers"
+14967  sudo pacman -S cups cups-filters system-config-printer ghostscript
+14970  sudo pacman -S hplip python-pyqt5 python-reportlab sane
+14971  sudo pacman -S cups-pdf avahi nss-mdns
+14975  sudo pacman -S cupsext
+14976  sudo pacman -S cups-ext
+15035  pacman
+15164  sudo pacman -Syu firefox
+15444  sudo pacman -Ss envy
+15448  ?? after  sudo pacman -S hplip the printer dialog to add printer still says "searing for drivers"
+15449  sudo pacman -S cups cups-filters system-config-printer ghostscript
+15452  sudo pacman -S hplip python-pyqt5 python-reportlab sane
+15453  sudo pacman -S cups-pdf avahi nss-mdns
+15457  sudo pacman -S cupsext
+15458  sudo pacman -S cups-ext
+15509  pacman
+15695  pacman
+16527  sudo pacman -S ripgrep
+16554  sudo pacman -Syu
+16645  pacman -Q plocate
+17455  sudo pacman -S smbclient cifs-utils
+17654  hg pacman
+17655  man pacman
+18835  pacman -s keepass
+18836  pacman -S keepass
+18837  ?? list installed pacman packages
+18838  ?? list installed pacman packages | 2clip 
+18839  pacman -Q
+18840  pacman -Q > ~/private/config/pacman-packages-installed-on-forum.org
+19168  pacman -s keepass
+19169  pacman -S keepass
+19170  hg pacman
+19171  pacman -Ss envy
+19172  pacman -Ss openai
+19173  pacman -S extra/python-openai
+19174  sudo pacman -S extra/python-openai
+19314  sudo pacman -S network-manager-applet
+19315  sudo pacman -S proton-vpn-gtk-app
+19316  sudo pacman -S yay
+19317  hg pacman
+19318  ?? pacman update everything
+19322  sudo pacman -Syu libalpm
+19323  sudo pacman -Syu
+19326  sudo pacman -S linux-lts linux-lts-headers
+19327  pacman -Q | grep linux
+19331  sudo pacman -Rdd linux617 linux617-headers
+19332  sudo pacman -Rdd linux617
+19333  sudo pacman -Syu
+19604  pacman -s keepass
+19605  pacman -S keepass
+19606  hg pacman
+19607  pacman -Ss envy
+19608  pacman -Ss openai
+19609  pacman -S extra/python-openai
+19610  sudo pacman -S extra/python-openai
+19750  sudo pacman -S network-manager-applet
+19751  sudo pacman -S proton-vpn-gtk-app
+19752  sudo pacman -S yay
+19753  hg pacman
+19754  ?? pacman update everything
+19758  sudo pacman -Syu libalpm
+19759  sudo pacman -Syu
+19762  sudo pacman -S linux-lts linux-lts-headers
+19763  pacman -Q | grep linux
+19767  sudo pacman -Rdd linux617 linux617-headers
+19768  sudo pacman -Rdd linux617
+19769  sudo pacman -Syu
+20009  sudo pacman -S afew
+...
+22698  which `history | awk '{print $2}' |count | awk '{print $2}'` |& no which: | no ls pwd mv sudo find rm more mkdir locate grep df file cat cp host echo ln ssh date man pacman mount which unzip diff rsync crontat killall du ed yay chmod crontab bin/be denotelinks bin/ip dig touch quickemu lqp cksum ps curl convert wget ping tail top bash tar vnc dd lpr make pylint orgwatch pip head kernel qumu cal gpg wc watch zip rg od kill docker  | head -30
+22925  hg pacman | head
+22926  hg pacman | more
+22928  hg pacman | more
+22929  hg pacman | xclip
+22930  hg pacman > /tmp/foo
+    #+end_example
+** Organize the cruft
+    #+begin_example
+    5  sudo pacman -Suv sshd
+    6  sudo pacman -Suv iptables
+    7  sudo pacman -Suv sshd
+   23  sudo pacman -Suv brave
+   24  sudo pacman -Suv brave-browser
+   26  sudo pacman -Suv stow
+  285  sudo pacman -S base-devel
+  298  sudo pacman -Suv keepassxc
+  303  sudo pacman -Suv  openssh
+  320  sudo pacman -Suv  pipx
+  373  sudo pacman -Suv  ed
+  421  sudo pacman -Suv  ed
+  475  pacman
+  479  sudo pacman -Suv  forgejo
+  483  sudo pacman -Suv  git-lfs
+  542  sudo pacman -Suv  dns-utils
+  543  sudo pacman -Suv  bind-utils
+  544  sudo pacman -Suv  bind-util
+  545  sudo pacman -Suv  bind
+  637  sudo pacman -Suv  offlineimap
+  797  sudo pacman -Suv  lsof
+  813  sudo pacman -Suv  eog
+  815  sudo pacman -Suv  gthumb
+  842  pacman -Ss pihole
+  843  pacman -Ss hole
+  844  pacman -Ss hole | grep pi
+  856  sudo pacman -S yay
+  880  sudo pacman -S xz-utils
+  881  pacman -Ss xz-utils
+  882  sudo pacman -S xz-utils
+  883  sudo pacman -S xz
+  891  pacman -Ss etcher
+ 1017  sudo pacman -Suv  ifconfig
+ 1018  sudo pacman -Ss  ifconfig
+ 1045  sudo pacman -Suv  nmap
+ 1058  sudo pacman -Suv  pipx
+ 1059  sudo pacman -Ss  pipx
+ 1060  sudo pacman -Suv  python-pipx
+ 1091  sudo pacman -Suv ispell
+ 1114  sudo pacman -Suv locate
+ 1156  sudo pacman -Ss  zip
+ 1158  sudo pacman -Suv zip
+ 1160  sudo pacman -Suv unzip
+ 1353  sudo pacman -Suv xclip
+ 1904  sudo pacman -S gphoto2 gvfs
+ 2047  sudo pacman -S go
+ 2565  hg pacman | grep u
+ 2569  sudo pacman -Suv shellcheck
+ 2685  pacman -S python-ics
+ 2686  sudo pacman -S python-ics
+ 2705  sudo pacman -S python_ics
+ 2708  sudo pacman -S python python-pip
+ 2710  pacman -S python-ics
+ 2711  sudo pacman -S python-ics
+ 2712  ?? pacman search for python ics module
+ 2713  ?? pacman search for anything with ics in the name
+ 2714  ?? pacman search for anything with ics in the name |& grep python
+ 2715  sudo pacman -S extra/python-ics
+ 2716  ?? pacman search for anything with ics in the name |& grep python
+ 2718  pacman -Ss ics
+ 2719  pacman -Ss ics > foo
+ 2819  sudo pacman -Syu
+ 2820  sudo pacman -S curl git
+ 2821  sudo pacman -S curl git dnsmasq lighttpd
+ 2837  pacman -S docker
+ 2838  pacman -s docker
+ 2839  pacman -Ss docker
+ 3179  sudo pacman -S lighttpd && sudo systemctl start lighttpd && sudo systemctl enable lighttpd && sudo sed -i 's/[^]*server.port = 80/server.port = 8080/' /etc/lighttpd/lighttpd.conf && sudo systemctl restart lighttpd
+ 3232  pacman -S obs
+ 3233  pacman -s obs
+ 3234  sudo pacman -S obs
+ 3235  sudo pacman -Ss obs
+ 3236  sudo pacman -Ss obs | grep -i obs
+ 3237  sudo pacman -Ss obs | grep -i studio
+ 3238  sudo pacman -Suv extra/obs-studio
+ 3264  pacman
+ 3336  sudo pacman -Suv mpv
+ 3625  sudo pacman -Ss envy
+ 3632  sudo pacman -Ss hplip
+ 3633  sudo pacman -Ss extra/hplip
+ 3634  sudo pacman -S extra/hplip
+ 3734  sudo pacman -Ss chromium
+ 3735  sudo pacman -S chromium
+ 3742  pacman
+ 3826  sudo pacman -S exiftool
+ 3827  sudo pacman -Ss exiftool
+ 3828  sudo pacman -S extra/perl-image-exiftool
+ 3908  pacman
+ 4097  sudo pacman -Ss password
+ 4098  sudo pacman -S password
+ 4099  sudo pacman -Ss password |& more
+ 4100  sudo pacman -S pass
+ 4160  sudo pacman -Ss pandoc
+ 4161  sudo pacman -Ss extra/pandoc
+ 4163  sudo pacman -S extra/pandoc
+ 4568  sudo pacman -S scan
+ 4569  sudo pacman -Ss scan
+ 4570  sudo pacman -Ss scan | grep -i simp
+ 4571  sudo pacman -S extra/simple-scan
+ 5041  sudo pacman -Ss gedkeeper
+ 5042  sudo pacman -S gedkeeper
+ 5043  sudo pacman -Ss ged
+ 5044  sudo pacman -Ss ged | grep -i keep
+ 5047  sudo pacman -Syu yay
+ 5718  pacman
+ 6331  sudo pacman -Ss vnc
+ 6332  sudo pacman -S extra/tigervnc
+ 6702  sudo pacman -Ss gimp
+ 7046  pacman
+ 7407  pacman -S flake8
+ 7408  sudo pacman -S flake8
+ 7412  sudo pacman -Ss metadata
+ 7416  sudo pacman -S python-flake8
+ 7417  sudo pacman -S flake8
+ 7419  pacman install pylint
+ 7420  pacman pylint
+ 7421  hg pacman
+ 7422  pacman -S pylint
+ 7423  sudo pacman -S pylint
+ 7424  sudo pacman -S python-pylint
+ 7428  pacman -S flake8
+ 7429  sudo pacman -S flake8
+ 7431  sudo pacman -Ss metadata
+ 7432  sudo pacman -Ss metadata | grep extra
+ 7433  sudo pacman -Ss metadata | grep extra | grep meta
+ 7434  sudo pacman -S extra/python-importlib-metadata
+ 7437  sudo pacman -Ss pylint
+ 7438  sudo pacman -S extra/python-pylint
+ 7444  sudo pacman -Ss pylint
+ 7445  sudo pacman -S extra/python-pylint-plugin-utils
+ 7450  sudo pacman -S python-pylint
+ 7455  sudo pacman -S python-pylint
+ 7457  pacman -Qs pylint
+ 7464  sudo pacman -S python-pylint
+ 7466  sudo pacman -S flake8
+ 7468  sudo pacman -S extra/python-pylint
+ 7481  sudo pacman -S extra/python-pylint
+ 7484  sudo pacman -S flake8
+ 8612  sudo pacman -Ss android-file-transfer
+ 8613  sudo pacman -Ss extra/android-file-transfer
+ 8614  sudo pacman -S extra/android-file-transfer
+ 9040  sudo pacman -S brave
+ 9041  sudo pacman -Ss brave
+ 9043  sudo pacman -s extra/brave-browser
+ 9044  sudo pacman -S extra/brave-browser
+ 9062  sudo pacman -Ss LibreWolf
+ 9063  sudo pacman -S LibreWolf
+ 9064  sudo pacman -S librewolf
+ 9420  sudo pacman -Ss enscript
+ 9421  sudo pacman -Ss extra/enscript
+ 9422  sudo pacman -s extra/enscript
+ 9423  sudo pacman -S extra/enscript
+ 9444  sudo pacman -Ss html2ps
+ 9445  sudo pacman -S html2ps
+ 9446  sudo pacman -Ss html2ps
+ 9524  sudo pacman -Ss rclone
+ 9525  sudo pacman -S rclone
+ 9892  pacman
+10079  sudo pacman -Ss cpdf
+10080  sudo pacman -S cpdf
+10081  sudo pacman -Ss cpdf
+10082  sudo pacman -s cpdf
+10083  sudo pacman -S cpdf
+10550  sudo pacman -S xdotool
+11299  pacman -S openpyxl
+11300  sudo pacman -S openpyxl
+11301  ?? update pacman
+11493  sudo pacman -S timidity ffmpeg
+11730  sudo pacman -S ipfs
+11731  ?? search for package pacman to install in arch linux
+11732  pacman -Ss ipfs
+11733  pacman -S extra/kubo
+11734  sudo pacman -S extra/kubo
+12203  sudo pacman -S edk2-ovmf swtpm
+12238  sudo pacman -S edk2-ovmf swtpm virtio-win
+12249  pacman -R quickemu
+12250  sudo pacman -R quickemu
+12257  sudo pacman -R quickemu
+12259  pacman -Qo /usr/bin/quickem
+12260  pacman -Qo /usr/bin/quickemu
+12264  pacman -Qo /usr/bin/quickemu
+12274  pacman -Qs quickemu
+12324  pacman -Ss ocrmypdf
+12339  pacman -Ss ocrmypdf
+12343  sudo pacman -S ocrmypdf
+12362  sudo pacman -S tesseract-data-eng
+12545  pacman -Ss hugo
+12546  pacman -Ss extra/hugo
+12547  pacman -S extra/hugo
+12548  sudo pacman -S extra/hugo
+12936  sudo pacman -Rns quickemu quickemu-bin quickemu-git quickget
+12961  sudo pacman -Rns quickemu quickemu-git
+12966  sudo pacman -Rns quickemu 2>/dev/null || true
+12971  sudo pacman -S qemu
+12973  sudo pacman -S --needed python-build python-installer python-wheel
+14124  pacman
+14836  pacman
+14962  sudo pacman -Ss envy
+14966  ?? after  sudo pacman -S hplip the printer dialog to add printer still says "searing for drivers"
+14967  sudo pacman -S cups cups-filters system-config-printer ghostscript
+14970  sudo pacman -S hplip python-pyqt5 python-reportlab sane
+14971  sudo pacman -S cups-pdf avahi nss-mdns
+14975  sudo pacman -S cupsext
+14976  sudo pacman -S cups-ext
+15035  pacman
+15164  sudo pacman -Syu firefox
+15444  sudo pacman -Ss envy
+15448  ?? after  sudo pacman -S hplip the printer dialog to add printer still says "searing for drivers"
+15449  sudo pacman -S cups cups-filters system-config-printer ghostscript
+15452  sudo pacman -S hplip python-pyqt5 python-reportlab sane
+15453  sudo pacman -S cups-pdf avahi nss-mdns
+15457  sudo pacman -S cupsext
+15458  sudo pacman -S cups-ext
+15509  pacman
+15695  pacman
+16527  sudo pacman -S ripgrep
+16554  sudo pacman -Syu
+16645  pacman -Q plocate
+17455  sudo pacman -S smbclient cifs-utils
+17654  hg pacman
+17655  man pacman
+18835  pacman -s keepass
+18836  pacman -S keepass
+18837  ?? list installed pacman packages
+18838  ?? list installed pacman packages | 2clip 
+18840  pacman -Q > ~/private/config/pacman-packages-installed-on-forum.org
+19168  pacman -s keepass
+19169  pacman -S keepass
+19171  pacman -Ss envy
+19172  pacman -Ss openai
+19173  pacman -S extra/python-openai
+19174  sudo pacman -S extra/python-openai
+19314  sudo pacman -S network-manager-applet
+19315  sudo pacman -S proton-vpn-gtk-app
+19316  sudo pacman -S yay
+19322  sudo pacman -Syu libalpm
+19323  sudo pacman -Syu
+19326  sudo pacman -S linux-lts linux-lts-headers
+19327  pacman -Q | grep linux
+19331  sudo pacman -Rdd linux617 linux617-headers
+19332  sudo pacman -Rdd linux617
+19333  sudo pacman -Syu
+19604  pacman -s keepass
+19605  pacman -S keepass
+19607  pacman -Ss envy
+19608  pacman -Ss openai
+19609  pacman -S extra/python-openai
+19610  sudo pacman -S extra/python-openai
+19750  sudo pacman -S network-manager-applet
+19751  sudo pacman -S proton-vpn-gtk-app
+19752  sudo pacman -S yay
+19754  ?? pacman update everything
+19758  sudo pacman -Syu libalpm
+19762  sudo pacman -S linux-lts linux-lts-headers
+19763  pacman -Q | grep linux
+19767  sudo pacman -Rdd linux617 linux617-headers
+19768  sudo pacman -Rdd linux617
+    #+end_example
+* What commands do I run?
+** The raw commands 
+#+begin_example
+history | awk '{print $2 }' | count  | head -200 | more > /tmp/bar
+   3213 ls
+   2728 cd
+   2159 llth
+   1161 pwd
+    848 mv
+    727 sudo
+    703 git
+    565 find
+    543 open
+    423 see
+    404 ??
+    328 rm
+    311 more
+    285 nfo
+    273 llt
+    272 emacs
+    260 mkdir
+    244 locate
+    230 popd
+    226 grep
+    226 df
+    197 lltm
+    195 glm
+    183 file
+    178 grv
+    159 cat
+    155 cp
+    153 host
+    148 gcm
+    134 notmuch
+    124 echo
+    119 hg
+    118 gl
+    116 glf
+    115 be
+    110 ln
+    108 ssh
+    104 gm
+    101 gs
+     98 date
+     95 which
+     89 python
+     88 p8
+     86 man
+     81 stow
+     78 gam
+     76 #
+     73 gd
+     69 brave
+     65 p2
+     64 dirl
+     63 pacman
+     62 history
+     59 mount
+     55 unzip
+     54 ag
+     53 psg
+     52 exit
+     51 diff
+     51 denotelinks.py
+     51 bg
+     49 crontab
+     48 ip
+     47 eog
+     46 resolv
+     45 tea
+     43 calc
+     42 rsync
+     41 killall
+     41 
+     40 claude
+     37 chmod
+     36 yay
+     35 ed
+     35 du
+     34 source
+     34 dig
+     32 \rm
+     32 hugo
+     31 touch
+     31 quickemu
+     29 lpq
+     29 eg
+     29 cksum
+     26 publish-notes.sh
+     26 ps
+     25 rmdir
+     25 ping
+     24 wget
+     23 SAL_USE_VCLPLUGIN=gen
+     23 magick
+     23 convert
+     21 curl
+     21 ~/bin/denotelinks.py
+     20 nf
+     19 what
+     19 tail
+     19 ppf
+     19 gthumb
+     19 firefox
+     19 export
+     19 bash
+     18 top
+     18 emacsclient
+     18 cpdf
+     17 some
+     17 rg
+     16 tar
+     16 openai
+     16 ipfs
+     16 dd
+     15 ht
+     15 hgt
+     15 for
+     14 where
+     14 storacha
+     14 ssh-add
+     14 PROMPT_COMMAND=;PS1="org_babel_sh_prompt>
+     14 pip
+     14 orgwatch.sh
+     14 gcs
+     13 pylint
+     13 myip
+     13 make
+     13 lpr
+     13 listening
+     13 keepassxc
+     13 homebank
+     12 vncviewer
+     12 simple-scan
+     12 set
+     12 nmap
+     12 hash
+     12 ./gpt.py
+     11 scp
+     11 ./pull-all-feeds.py
+     11 ./publish-do.sh
+     11 pipx
+     11 ll
+     11 latest
+     11 gpg
+     11 cal
+     11 afew
+     10 zcat
+     10 qemu-system-x86_64
+     10 orglinks.sh
+     10 mhwd-kernel
+     10 head
+     10 fg
+      9 zip
+      9 protonvpn-app
+      9 pass
+      9 \ls
+      8 wc
+      8 watch
+      8 umount
+      8 systemctl
+      8 l
+      8 gc
+      8 docker
+      8 ./denotelinks.sh
+      7 src/emacs
+      7 sl
+      7 quickget
+      7 pw
+      7 pushd
+      7 od
+      7 nfl
+      7 kill
+      7 GIT_SSH_COMMAND='ssh
+      7 get_mail.sh
+      7 flake8
+      7 ./configure
+      6 who
+      6 shellcheck
+      6 path
+      6 passwd
+      6 ORIGINAL_HOME=$(getent
+      6 nfm
+      6 lss
+      6 ./emacs-31.0.50.7
+      5 y
+      5 xz
+      5 ~/venvs/ocrmypdf/bin/ocrmypdf
+      5 type
+      5 ./tag-spam.sh
+      5 ./tag-mail
+      5 reset
+      5 rclone
+      5 pw='pr1v1tus'
+      5 ppc
+      5 pdf_add_header.sh
+      5 ooen
+      5 mdir
+      5 lt
+      5 lilypond
+      5 libreoffice
+      5 ispell
+      5 id
+      5 gls
+#+end_example
+** What packages own the commands I run?
+=history | awk '{print $2 }' | count  | while read count cmd; do echo -n "| $count | $cmd | " && pacman -Qo "$cmd"; echo " |"; done |& no which: | head -200 > owned-by.org=
+
+*** Things with arch packages
+| Installed? | Runs | cmd      | path                          | arch package                      |
+|------------+------+----------+-------------------------------+-----------------------------------|
+| yes        |  703 | git      | /usr/bin/git is owned by      | git 2.52.0-2                      |
+| yes        |  244 | locate   | /usr/bin/locate is owned by   | plocate 1.1.23-1                  |
+| yes        |  153 | host     | /usr/bin/host is owned by     | bind 9.20.17-1                    |
+| yes        |  134 | notmuch  | /usr/bin/notmuch is owned by  | notmuch-runtime 0.39-2            |
+| yes        |   69 | brave    | /usr/bin/brave is owned by    | brave-bin 1:1.84.132-1            |
+| yes        |   47 | eog      | /usr/bin/eog is owned by      | eog 47.0-3                        |
+| yes        |   40 | claude   | /usr/bin/claude is owned by   | claude-code 2.1.7-1               |
+| yes        |   35 | ed       | /usr/bin/ed is owned by       | ed 1.22.4-1                       |
+| yes        |   34 | dig      | /usr/bin/dig is owned by      | bind 9.20.17-1                    |
+| yes        |   32 | hugo     | /usr/bin/hugo is owned by     | hugo 0.154.2-1                    |
+| yes        |   31 | quickemu | /usr/bin/quickemu is owned by | quickemu-git 4.9.7.r58.g78b938f-1 |
+| yes        |   24 | wget     | /usr/bin/wget is owned by     | wget 1.25.0-3                     |
+| yes        |   23 | convert  | /usr/bin/convert is owned by  | imagemagick 7.1.2.12-1            |
+| yes        |   19 | firefox  | /usr/bin/firefox is owned by  | firefox 146.0.1-1                 |
+| yes        |   19 | gthumb   | /usr/bin/gthumb is owned by   | gthumb 3.12.8.2-2                 |
+| maybe      |  108 | ssh      | /usr/bin/ssh is owned by      | openssh 10.2p1-2                  |
+| maybe      |  101 | gs       | /usr/bin/gs is owned by       | ghostscript 10.06.0-1             |
+|            | 3213 | ls       | /usr/bin/ls is owned by       | coreutils 9.9-1                   |
+|            | 1163 | pwd      | /usr/bin/pwd is owned by      | coreutils 9.9-1                   |
+|            |  848 | mv       | /usr/bin/mv is owned by       | coreutils 9.9-1                   |
+|            |  727 | sudo     | /usr/bin/sudo is owned by     | sudo 1.9.17.p2-1                  |
+|            |  565 | find     | /usr/bin/find is owned by     | findutils 4.10.0-3                |
+|            |  328 | rm       | /usr/bin/rm is owned by       | coreutils 9.9-1                   |
+|            |  311 | more     | /usr/bin/more is owned by     | util-linux 2.41.3-1               |
+|            |  260 | mkdir    | /usr/bin/mkdir is owned by    | coreutils 9.9-1                   |
+|            |  226 | df       | /usr/bin/df is owned by       | coreutils 9.9-1                   |
+|            |  226 | grep     | /usr/bin/grep is owned by     | grep 3.12-2                       |
+|            |  183 | file     | /usr/bin/file is owned by     | file 5.46-5                       |
+|            |  159 | cat      | /usr/bin/cat is owned by      | coreutils 9.9-1                   |
+|            |  155 | cp       | /usr/bin/cp is owned by       | coreutils 9.9-1                   |
+|            |  126 | echo     | /usr/bin/echo is owned by     | coreutils 9.9-1                   |
+|            |  110 | ln       | /usr/bin/ln is owned by       | coreutils 9.9-1                   |
+|            |   98 | date     | /usr/bin/date is owned by     | coreutils 9.9-1                   |
+|            |   95 | which    | /usr/bin/which is owned by    | which 2.23-1                      |
+|            |   86 | man      | /usr/bin/man is owned by      | man-db 2.13.1-1                   |
+|            |   63 | pacman   | /usr/bin/pacman is owned by   | pacman 7.1.0.r7.gb9f7d4a-3        |
+|            |   59 | mount    | /usr/bin/mount is owned by    | util-linux 2.41.3-1               |
+|            |   55 | unzip    | /usr/bin/unzip is owned by    | unzip 6.0-23                      |
+|            |   51 | diff     | /usr/bin/diff is owned by     | diffutils 3.12-2                  |
+|            |   49 | crontab  | /usr/bin/crontab is owned by  | cronie 1.7.2-2                    |
+|            |   48 | ip       | /usr/bin/ip is owned by       | iproute2 6.18.0-1                 |
+|            |   42 | rsync    | /usr/bin/rsync is owned by    | rsync 3.4.1-2                     |
+|            |   41 | killall  | /usr/bin/killall is owned by  | psmisc 23.7-1                     |
+|            |   37 | chmod    | /usr/bin/chmod is owned by    | coreutils 9.9-1                   |
+|            |   36 | yay      | /usr/bin/yay is owned by      | yay 12.5.7-1                      |
+|            |   35 | du       | /usr/bin/du is owned by       | coreutils 9.9-1                   |
+|            |   32 | rm       | /usr/bin/rm is owned by       | coreutils 9.9-1                   |
+|            |   31 | touch    | /usr/bin/touch is owned by    | coreutils 9.9-1                   |
+|            |   29 | cksum    | /usr/bin/cksum is owned by    | coreutils 9.9-1                   |
+|            |   29 | lpq      | /usr/bin/lpq is owned by      | cups 2:2.4.16-1                   |
+|            |   26 | ps       | /usr/bin/ps is owned by       | procps-ng 4.0.5-3                 |
+|            |   25 | rmdir    | /usr/bin/rmdir is owned by    | coreutils 9.9-1                   |
+|            |   25 | ping     | /usr/bin/ping is owned by     | iputils 20250605-1                |
+|            |   23 | magick   | /usr/bin/magick is owned by   | imagemagick 7.1.2.12-1            |
+|            |   21 | curl     | /usr/bin/curl is owned by     | curl 8.18.0-2                     |
+|            |   19 | tail     | /usr/bin/tail is owned by     | coreutils 9.9-1                   |
+
+*** Things that are not arch packages
+- likely builtins, aliases, scripts I've written
+
+| Installed? | 2729 | cd                    | error: No package owns cd                                                      |
+|------------+------+-----------------------+--------------------------------------------------------------------------------|
+| yes        |  272 | emacs                 | error: No package owns /usr/local/bin/emacs                                    |
+| yes        |   89 | python                | error: No package owns /home/gmj/.local/share/pipx/venvs/clipea-cli/bin/python |
+| yes        |   81 | stow                  | error: No package owns stow                                                    |
+| yes        |   46 | resolv                | error: No package owns resolv                                                  |
+| yes        |   45 | tea                   | error: No package owns /home/gmj/go/bin/tea                                    |
+| yes        |   23 | SAL_USE_VCLPLUGIN=gen | OFFICE                                                                         |
+|            | 2159 | llth                  | error: No package owns llth                                                    |
+|            |  543 | open                  | error: No package owns open                                                    |
+|            |  423 | see                   | error: No package owns see                                                     |
+|            |  406 | ??                    | error: No package owns ??                                                      |
+|            |  285 | nfo                   | error: No package owns nfo                                                     |
+|            |  273 | llt                   | error: No package owns llt                                                     |
+|            |  230 | popd                  | error: No package owns popd                                                    |
+|            |  197 | lltm                  | error: No package owns lltm                                                    |
+|            |  195 | glm                   | error: No package owns glm                                                     |
+|            |  178 | grv                   | error: No package owns grv                                                     |
+|            |  148 | gcm                   | error: No package owns gcm                                                     |
+|            |  119 | hg                    | error: No package owns hg                                                      |
+|            |  118 | gl                    | error: No package owns gl                                                      |
+|            |  116 | glf                   | error: No package owns glf                                                     |
+|            |  115 | be                    | error: No package owns /home/gmj/bin/be                                        |
+|            |  104 | gm                    | error: No package owns gm                                                      |
+|            |   88 | p8                    | error: No package owns p8                                                      |
+|            |   84 | history               | error: No package owns history                                                 |
+|            |   78 | gam                   | error: No package owns gam                                                     |
+|            |   76 | #                     | error: No package owns #                                                       |
+|            |   73 | gd                    | error: No package owns gd                                                      |
+|            |   65 | p2                    | error: No package owns p2                                                      |
+|            |   64 | dirl                  | error: No package owns dirl                                                    |
+|            |   54 | ag                    | error: No package owns ag                                                      |
+|            |   53 | psg                   | error: No package owns psg                                                     |
+|            |   52 | exit                  | error: No package owns exit                                                    |
+|            |   51 | bg                    | error: No package owns bg                                                      |
+|            |   51 | denotelinks.py        | error: No package owns /home/gmj/bin/denotelinks.py                            |
+|            |   43 | calc                  | error: No package owns calc                                                    |
+|            |   41 |                       | error: empty string passed to file owner query                                 |
+|            |   34 | source                | error: No package owns source                                                  |
+|            |   29 | eg                    | error: No package owns eg                                                      |
+|            |   26 | publish-notes.sh      | error: No package owns /home/gmj/bin/publish-notes.sh                          |
+|            |   21 | ~/bin/denotelinks.py  | error: No package owns ~/bin/denotelinks.py                                    |
+|            |   20 | nf                    | error: No package owns nf                                                      |
+|            |   19 | ppf                   | error: No package owns ppf                                                     |
+|            |   19 | what                  | error: No package owns what                                                    |
+
+
