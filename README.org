@@ -1,4 +1,8 @@
-These are notes I've tagged in my denote repository and tagged "public".
-Some are notes-to-self.  Some are AI chats (contain "chat").
-A lot of this is just thinking out loud in in public for my own
-benefit and anyone else who wants to tune in.
+These are my "public" denote notes.  Many of them  are just thinking out loud and notes-to-my-future-self and anybody else who cares to tune in.
+
+Increasingly, many contain AI chats, often tagged "_chat" or with content like:
+
+* PROMPT Any suggestions for this README?
+  Response from: deepseek/deepseek-v4.1-flash-1017
+
+  [SOMETHING]
