@@ -1,0 +1,37 @@
+I evaluated this in an emacs bufffer, but don't see the results:
+
+(list (window-width) (window-total-width) (frame-width) fill-column)
+
+Where are they
+
+Response from: deepseek/deepseek-v4.1-flash-1017
+
+By default =C-x C-e= (=eval-last-sexp=) prints the result in the *echo area* (the minibuffer line at the bottom), not in the buffer. A few things can make you miss it:
+
+1. *It's in the echo area, not the buffer.* Look at the very bottom of the frame right after you press =C-x C-e=. It should show something like =(80 80 120 70)=.
+
+2. *It got overwritten.* Any subsequent message (a timer, a mode-line update, =C-x C-e= again) instantly replaces it. Check the log with:
+
+
+Response from: deepseek/deepseek-v4.1-flash-1017
+
+=C-x C-e= doesn't put anything in the buffer — it prints the value in the *echo area* (bottom line of the frame), and that message is easily overwritten by the next keystroke. So check there immediately, or use the /Messages/ buffer (=C-h e=) to see recent echo-area output.
+
+Ways to actually see it:
+
+- *=C-u C-x C-e=* — runs =eval-print-last-sexp=, which /inserts/ the value into the buffer after the expression. This is probably what you want.
+- *=C-x C-e= then =C-y=* — the value is also pushed onto the kill ring, so you can paste it.
+- *=C-h e=* — view =*Messages*= to recover what the echo area showed.
+- *=M-:=* — =eval-expression=, also echoes (and put in kill ring).
+- *=M-x ielm=* — a REPL where results stay visible.
+
+If nothing appears at all with =C-x C-e=, the usual cause is that point is not right after a complete sexp (e.g. inside/after a line with unbalanced parens), and Emacs signals an error you didn't notice.   - =C-h e= (=view-echo-area-messages=), or
+   - switch to =*Messages*=.
+
+3. *Use the echoing shortcut if you want it in the buffer:*
+   - =C-u C-x C-e= → inserts the value into the buffer at point.
+   - =M-x pp-eval-last-sexp= → pretty-prints into a =*PP Eval*= buffer (better for nested lists).
+
+4. *If the echo area shows =...=*, the value was truncated; use =C-u C-x C-e= or =M-: (setq x (list ...))= and inspect =x= with =C-h v=.
+
+Since you can't find it, the most likely explanation is #2 (overwritten). Run it again and look immediately at the bottom line, or check =C-h e=.

@@ -1,0 +1,130 @@
+#+title:      The Work Trip Is the Journey: Cadillac Crew at Blackburn
+#+author:     George Jones, Brian B.
+#+date:       [2026-11-15 Sun]
+#+filetags:   :patc:public:writing:
+#+options:    toc:nil num:nil
+
+* Notes to self                                                    :noexport:
+- *Submission rules* (patc.net/submissions): 500-1500 words, 8th-10th grade
+  vocabulary, 1-2+ photos with date and credit, send to pa@patc.net with
+  subject "PA Submission" by the 15th. *The page says content written by AI is
+  not accepted.* Treat this as a scaffold and rewrite in your own voice.
+  (The Roller Coaster article carried a ChatGPT disclosure; ask the editors.)
+- Open facts to check before sending (also marked inline as FIXME comments):
+  1. Sandy's surname: "Marra" (your blog) vs "Mara" (your notes) vs "Sandi"
+     (announcement). Hall of Fame induction: only mention if public and she
+     agrees.
+  2. Sign: your email says sign to the spring (Chris B); Brian's draft says
+     sign at the Ridge to River Trail junction. Which?
+  3. Head count: "about 30" (blog) vs "40" (email to Sugarfoot).
+  4. Steve's last name; Bill G.; Kirsten; Molly. Photo credits and dates.
+  5. Did the pumpkin carving happen? Which day did Chris and Ryan hike back?
+  6. "Oldest member": by age or by tenure? Check with Chris.
+  7. Chris's "17 year plan": confirm he's happy to see it in print.
+  8. Brian B's draft is on the CC site. I paraphrased it. Tell him you drew
+     on it, or make him a co-author ("et al.").
+- Optional: an obvious place for a Cadillac Crew limerick (prior article did).
+
+* Draft Article
+
+The Cadillac Crew's October trip had a little of everything: a perfect fall weekend, a stream crossing full of ankle-turning boulders, a stack of pancakes for breakfast, and a dinner that deserved its own place in the AT hall of fame. About 30 volunteers spent October 24-25 on the north end of the Roller Coaster, the roughly 13-mile string of ups and downs on the Appalachian Trail in northern Virginia. We worked out of the Blackburn Trail Center in Round Hill.
+
+** Home Base
+
+Blackburn has bunks, a wraparound screened porch, hot showers and a full kitchen. That made it a good base of operations for the nearby projects. Everyone contributes to the breakfast, happy-hour and dinners.
+
+I (Geroge) wipped up a box of Bisquick pancakes for breakfast, which was enough to get us going.
+
+** The Work
+
+We caravaned to the work-site and had the usual safety briefing
+where everyone shared a tip on how to "be safe out there".
+
+The stretch we worked on sits just south of Blackburn, and it had some of the usual problems: water running downhill on the trail causing erosion, step spots that would be made more pleasant with steps, and ankle-turning boulders you had to rock-hop at a stream crossing.
+We split into five projects:
+
+*The stream crossing* was the heavy lift. Northbound hikers used to have to pick their way across a field of uneven boulders to get over the stream. Steve Phillips led the project, with rigging, rock baskets,  sledge hammer work, and an operation making crush (small broken rock that packs into a firm surface). Steve hauls the crews several hundred pounds of tools in what he calls "the largest truck my wife would let me buy." A big crew did the bulk of it on Saturday, and a smaller one finished on Sunday. The result is a level, stable path. Next time you walk it, admire the boulders you no longer have to rock-hop.
+
+Somewhere in there we argued about which rocks are worth breaking and when to give up on a stubborn one. That turned into a group singalong of Kenny Rogers' "The Gambler," followed by the sobering realization of how that song ends.
+
+
+*The stairs* were led by crew co-leaders Dan and Ellen Feer. They set several new stone steps into an eroded hillside. Ellen served as official step tester, and the steps passed.
+
+#+CAPTION: New stone steps on the Roller Coaster.
+#+ATTR_HTML: :width 400px
+[[file:NewSteps.jpeg]]
+
+
+*The drainage work* ran up the hillside above the crossing, under
+the eye of Bill Greenan, George Jones and Kirsten Elowsky were
+part of the crew working on drainage. We cut two full grade dips
+and several smaller drains. A rolling grade dip is a shallow
+scoop in the trail that sends water off the tread. If you hardly
+notice one when you hike over it, it was done right. 
+
+#+CAPTION: Digging in the dirt.
+#+ATTR_HTML: :width 400px
+[[file:DiggingInTheDirt.jpg]]
+
+
+*New Sign* We also put up a new sign pointing hikers to the spring, and the Ridge to River trail, thanks to Chris Brunton.
+
+#+CAPTION: The new sign.
+#+ATTR_HTML: :width 400px
+[[file:NewSign.jpeg]]
+
+
+*Fix-ups at Blackburn* Back at the trail center, a second group tackled Blackburn's to-do list. The main project was the installation of two new escape windows in the upper bunk rooms, with steps out to the roof. If you ever need to leave a Blackburn bunk room in a hurry, you'll now have a way out. They also repaired trim, painted and restocked the woodshed.
+
+** The Long Way Home
+
+At the end of the workday, two crew members chose to walk the four miles back to Blackburn rather than ride.
+
+Chris Brunton, AKA "Trail Boss", was the senior member of the crew this month. He originally laid out the Roller Coaster trail and led its construction, and he's still out there maintaining it. Chris is also an avid hiker, having finished his section hike of the whole AT over 17 years. His hike back to Blackburn at the end of this trip was in preparation for a trip he and Sandi were planning to hike in Patagonia. Keep on Hiking !
+
+Ryan Ashmont was the newest member of the crew this month. He thru-hiked the AT in 2008, and recently moved back to the area. He found found that trail work is a good way to reconnect with the trail and the people who care for it.  The trail calls you back.
+
+** Dinner
+
+Saturday began with a 5:00 happy hour, and dinner at 6:30 was a gourmet
+Malaysian chicken curry with all the sides, cooked by Sandi Marra and helpers
+for the whole crew.  It was a hall-of-fame quality dinner.
+Sandi retired last year as president and CEO of the Appalachian Trail Conservancy (ATC) and was inducted into the AT Hall of fame November 8.  She loves cooking for the crew, and we love eating what she cooks up ! 
+
+#+CAPTION: Sunset from the Blackburn porch.
+#+ATTR_HTML: :width 400px
+[[file:Sunset.png]]
+
+
+
+** The Crew, October 2026 edition:
+
+
+- Dan and Ellen Feer, crew co-leaders
+- Robert Fina,
+- Steve Phillips,
+- Bill Greenan,
+- Sandi Marra
+- Chris Brunton
+- Ryan Ashmont
+- Kirsten Elowsky,
+- Molly [FIXME]
+- John Kittridge and Barbara Cook, trail center leaders
+- Brian B. [FIXME]
+- George Jones
+
+- [FIXME: rest of the roster]
+
+** Join Us, Bring What You have?
+
+Hikers have a saying: "the journey is the destination.",
+With the Cadillac Crew "The work trip is the journey"
+
+Join us on the journey. Bring what you have, be it a gourmet meal or a box of pancakes; 30 year experience or just a desire to meet new people; an expert with a chain-saw or just wanting to learn to break some rocks and dig in the dirt. You supply the time, we provide the tools and training.
+
+Our monthly trip
+information and registration is at
+[[https://sites.google.com/view/cadillactrailcrew/trips/register][the Cadillac Crew website]], or write to ccrewpatc@gmail.com.
+
+
+

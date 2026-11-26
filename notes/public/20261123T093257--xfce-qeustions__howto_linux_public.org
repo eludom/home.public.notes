@@ -1,0 +1,108 @@
+#+title:      xfce qeustions
+#+date:       [2026-11-23 Mon 09:32]
+#+filetags:   :howto:linux:public:
+#+identifier: 20261123T093257
+
+* xfce keyboard shortcuts
+** PROMPT Switching between open apps
+:LOGBOOK:
+- State "PROMPT"     from              [2026-11-23 Mon 09:33] \\
+  What is the key binding in xfce to switch between open programs, e.g. emacs, terminal manager, bowser?
+:END:
+
+Response from: deepseek/deepseek-v4.1-flash-1017
+
+Here's an answer you can paste as a sibling of the =PROMPT= node (state =ANSWER=):
+
+#+begin_src org
+*** ANSWER Switching between open apps
+:LOGBOOK:
+- State "ANSWER"     from "PROMPT"       [2026-11-23 Mon 09:35] \\
+  Default xfwm4 bindings + where to change them.
+:END:
+
+- ~Alt+Tab~ — cycle through *all* open windows (xfwm4 "Switch window").
+- ~Alt+Shift+Tab~ — same in reverse.
+- Hold ~Alt~ after the first ~Alt+Tab~ and tap ~Tab~ to walk through the list; release ~Alt~ to focus the highlighted window.
+- ~Alt+F4~ close window, ~Alt+F9~ minimize, ~Alt+F10~ maximize/restore.
+
+By app instead of by window:
+- Settings → Window Manager → *Keyboard* tab → find "Switch application" and bind it (e.g. ~Super+Tab~). ~Alt+Tab~ stays bound to "Switch window" by default.
+
+Notes:
+- Inside ~xfce4-terminal~, ~Ctrl+Tab~ / ~Ctrl+Page-Up~ / ~Ctrl+Page-Down~ cycle terminal tabs.
+- If ~Alt+Tab~ does nothing, another app (or a stale shortcut) grabbed it — check the same *Keyboard* tab and Settings → Keyboard → Application Shortcuts.
+#+end_src
+**** PROMPT not working on Knesis advantage
+the ALT-TAB thing works on the laptop keyboard, but not on a Knesis Advantage 2 keyboard.   How do I make it get the same results?
+
+Response from: deepseek/deepseek-v4.1-flash-1017
+
+#+begin_src org
+*** ANSWER Kinesis Advantage 2: Alt+Tab not switching
+:LOGBOOK:
+- State "ANSWER"     from "PROMPT"       [2026-11-23 Mon 09:40] \\
+  Diagnose with xev; bind to the keycode the keyboard actually sends.
+:END:
+
+The Kinesis doesn't "lack" ~Alt+Tab~ — it sends a different *keycode* for
+"Alt", so the XFCE binding (which is bound to ~Alt_L+Tab~) never matches.
+Find the real keycode, then either fix the keyboard or bind the shortcut to it.
+
+*** Diagnose (do this first)
+Run =xev= in a terminal and press, one at a time:
+- each thumb modifier on both hands (the "Alt" keys) — note whether it emits
+  ~Alt_L~, ~Alt_R~, ~ISO_Level3_Shift~/AltGr, or ~Super_L~ (the Cmd key)
+- ~Tab~ — should emit ~Tab~
+Then hold your Alt and tap Tab; =xev= shows exactly which modifier arrived.
+
+Typical gotchas on the Advantage 2:
+- The thumb keys are Ctrl / Alt / Cmd. It is easy to hit Cmd (~Super_L~)
+  thinking it is Alt — Super+Tab does nothing in xfwm4.
+- The *right* thumb Alt often reports ~Alt_R~ (AltGr / ~ISO_Level3_Shift~),
+  while xfwm4's "Switch window" is bound to ~Alt_L+Tab~. Right-Alt+Tab then
+
+    silently fails while the laptop's left-Alt+Tab works.
+- A non-default keyboard profile may be active (Advantage 2 stores several;
+  ~Progrm~+F1…F9 switches profile). A remapped Alt is invisible to XFCE.
+
+*** Fix options (pick one)
+- Use the *left* thumb Alt + Tab — usually a real ~Alt_L~ and just works.
+- Rebind the shortcut to
+   what the keyboard emits:
+  Settings → Window Manager → *Keyboard* → "Switch window" → set to the
+  actual combo (or add a second binding for ~Alt_R+Tab~).
+- Make both Alt keys behave as ~Alt_L~ (persist with ~/.Xmodmap + autostart):
+  #+begin_src sh
+    xmodmap -e 'keycode <code> = Alt_L'
+  #+end_src
+- On the keyboard: reset that profile to the default layout (see the
+  Advantage 2 manual for the reset hotkey), or use on-board Remap
+  (~Progrm~) to assign ~Alt_L~ to a convenient thumb key.
+*** Rule out a grabbed shortcut
+Settings → Keyboard → *Application Shortcuts* (and the xfwm4 Keyboard tab):
+check nothing else owns ~Alt+Tab~. But since the laptop works on the same
+XFCE, the difference is almost certainly the keycode the keyboard sends —
+=xev= will confirm it in seconds.
+#+end_src
+*** DONE I set right-alt-tab to cycle windows
+settings -> window manager -> cycle-windows
+ - on Knesis, I hit "right-shift tab" to cycle windows.
+   The UI reports shift-left-tab, but right-shift tab is cycling windows the way I want to on the Knesis so I'll leave it at that.
+** PROMPT On XFCE what is the keyboard shortcut to maximize a window
+:LOGBOOK:
+- State "PROMPT"     from "PROMPT"     [2026-11-23 Mon 10:26] \\
+  On XFCE what is the keyboard shortcut to maximize a window
+
+  Response from: deepseek/deepseek-v4.1-flash-1017
+
+  On XFCE (xfwm4) the default shortcut to maximize a window is *Alt+F10* (it toggles maximize/restore). You can also double-click the title bar.
+
+  To check or change it: *Settings → Window Manager → Keyboard* (look for “Maximize window”).
+:END:
+*** DONE I set the following bindings
+ - Right shift as the "move windows" prefix
+ - Right shift TAB as next app/window
+ - Right shift left as "move window to left monitor"
+ - Right shift right as "move window to right monitor"
+ - Right shift Page up as maximize window (repeat to undo)

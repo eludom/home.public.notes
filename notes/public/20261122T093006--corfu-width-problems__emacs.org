@@ -1,0 +1,324 @@
+#+title:      corfu width problems
+#+date:       [2026-11-22 Sun 09:30]
+#+filetags:   :emacs:
+#+identifier: 20261122T093006
+
+In my emacs config I have
+
+      (setq corfu-min-width 60)
+
+ it was previously 20.   The with of the buffers I was editing seem to randomly reset to that width sometimes.   How do I fix?
+
+Response from: deepseek/deepseek-v4.1-flash-1017
+
+=corfu-min-width= doesn't touch buffer or window widths at all — it only sets the /minimum/ width of the Corfu completion popup. The popup width is:
+
+#+begin_src 
+clamp(width-of-longest-candidate, corfu-min-width, corfu-max-width)
+#+end_src
+
+The default =corfu-max-width= is 60. So with =(setq corfu-min-width 60)= you effectively pinned the popup to 60 columns: whenever candidates are shorter than that, the popup is stretched to =corfu-min-width=, which is what looks like it "randomly resetting" to 60.
+
+Fixes, depending on what you actually want:
+
+- *Popup sized to content, with a sane floor/ceiling:*
+  #+begin_src elisp
+  (setq corfu-min-width 20
+        corfu-max-width 80)
+  #+end_src
+
+- *Fixed popup width (if that's really what you want):*
+  #+begin_src elisp
+  (setq corfu-min-width 60
+        corfu-max-width 60)
+  #+end_src
+
+- If you use =corfu-popupinfo=, it has its own width knobs (=corfu-popupinfo-max-width=, etc.) — those are separate.
+
+If what is actually changing is the width of /editing windows/buffers/ in the frame (not the completion popup), that is unrelated to Corfu — look at =display-buffer-alist=, =window-combination-resize=, or whatever package is splitting/resizing windows. Corfu renders in a child frame or overlay and never resizes your buffers.
+
+I had it set to 20, I changed it to 60.  When the random resize happened, it went to 60, not the previous 20.  There is some interaction.z
+
+Response from: deepseek/deepseek-v4.1-flash-1017
+
+Corfu itself has no code path that resizes editing windows—it only computes a width and shows a child frame (GUI) or overlay (TTY). So if your /buffer/window/ width really becomes exactly =corfu-min-width=, something else is reading that variable, or what you're seeing is the popup, not the window.
+
+First, pin down what actually changes. Put point in the affected buffer and run:
+
+#+begin_src elisp
+(list (window-width) (window-total-width) (frame-width) fill-column)
+#+end_src
+
+SEEING: (19 85 84 70)  DEBUG FROM HERE:
+
+- If =window-width` is unchanged but the display looks different, you're seeing the Corfu popup (60 cols wide = `corfu-min-width`), not a resize.
+- If `window-width` did change, catch the culprit:
+
+#+begin_src elisp
+(advice-add 'set-window-width :before
+            (lambda (_w width &rest _)
+              (message "set-window-width -> %S\n%s"
+                       width (with-output-to-string (backtrace)))))
+(advice-add 'split-window :before
+            (lambda (_w &rest args)
+              (message "split-window %S\n%s"
+                       args (with-output-to-string (backtrace)))))
+(add-hook 'window-size-change-functions
+          (lambda (f) (message "frame %S size changed: %S" f (frame-size f))))
+#+end_src
+
+Reproduce the "random" resize; the backtrace names the real package.
+
+Usual suspects that produce exactly this symptom, in order:
+
+- *Layout restore packages*: `winner-mode`, `desktop`, `persp-mode`, `tab-bar`/`tabspaces` restoring a saved window configuration. If a config was saved while a 60‑col popup was up, it comes back as 60.
+- *`display-buffer-alist`* with `(width . 60)` (or `(window-width . 60)`). Grep: `grep -n "width . 60" ~/.emacs.d`.
+- `fit-window-to-buffer` with a max pulled from a config variable.
+- `comint`/`vterm`/`eshell` propagating `window-adjust-process-window-size-function`.
+- A stray `(setq fill-column corfu-min-width)` or a `visual-fill-column`/`olivetti` setup.
+
+To confirm correlation vs. coincidence: set `corfu-min-width` back to 20 and reproduce. If the width now goes to 20, something in your config *is* keyed off that variable—grep your init for `corfu-min-width` and check for any `add-hook` that copies it into `fill-column`, `window-width`, or a `display-buffer` width.
+
+Separately, the sane setting for Corfu is a small floor and a larger ceiling:
+
+#+begin_src elisp
+(setq corfu-min-width 20
+      corfu-max-width 80)
+#+end_src
+
+That sizes the popup to its content while still capping it.
+
+I'm seeing: SEEING: (19 85 84 70)  DEBUG FROM HERE:
+
+How do I debug?
+
+Response from: deepseek/deepseek-v4.1-flash-1017
+
+Your =SEEING:= line is the key clue — that's *not* a window resize at all:
+
+#+begin_src 
+window-width        19   ; text area, columns
+window-total-width  85   ; whole window incl. fringe/scrollbar
+frame-width         84
+fill-column         70
+#+end_src
+
+A 19-column text area inside an 85-column window means *~66 columns are being eaten by the left margin / fringe / line-number area*, not by Corfu and not by a window resize. And 66 is suspiciously close to =60 + fringes=: something in your config looks like it's feeding =corfu-min-width= (or a similar number) into a margin, fringe, or =display-line-numbers-width=.
+
+Debug in this order:
+
+*** 1. Confirm where the 66 columns went
+
+With point in the affected buffer:
+
+#+begin_src elisp
+(list (selected-window) (window-buffer)
+      (window-pixel-width) (frame-char-width)
+      (window-total-width) (window-body-width) (window-width)
+      (window-margins)          ; ← looks here, columns
+      (window-fringes)          ; ← and here, pixels
+      (window-scroll-bars)
+      display-line-numbers-width)
+#+end_src
+
+One of =(window-margins)= / =(window-fringes)= / =display-line-numbers-width= will be huge. My bet is =(60 . nil)= or =(nil . 60)= from =window-margins=, or =display-line-numbers-width = 60=.
+
+*** 2. Catch who sets it
+
+Watch the variables directly:
+
+#+begin_src elisp
+(dolist (v '(left-margin-width right-margin-width display-line-numbers-width))
+  (add-variable-watcher
+   v (lambda (sym new _op _where)
+       (message "WATCH %S -> %S\n%s" sym new
+                (with-output-to-string (backtrace))))))
+#+end_src
+
+And advice the setters (margins have no variable in Emacs 29+ — they're per-window):
+
+#+begin_src elisp
+(advice-add 'set-window-margins :before
+  (lambda (_w left right &rest _)
+    (message "set-window-margins L=%S R=%S\n%s"
+             left right (with-output-to-string (backtrace)))))
+
+(advice-add 'set-window-fringes :before
+  (lambda (_w left right &rest _)
+    (message "set-window-fringes L=%S R=%S\n%s"
+             left right (with-output-to-string (backtrace)))))
+#+end_src
+
+Reproduce the "random reset"; the backtrace names the package/line.
+
+*** 3. Meanwhile, grep for the smoking gun
+
+#+begin_src sh
+grep -rn "corfu-min-width" ~/.config/emacs ~/.emacs.d 2>/dev/null
+grep -rn "left-margin-width\|right-margin-width\|display-line-numbers-width" \
+     ~/.config/emacs ~/.emacs.d 2>/dev/null
+#+end_src
+
+If you find something like =(setq left-margin-width corfu-min-width)= or a =visual-fill-column=/=olivetti=/=fill-column-indicator= setup copying it, that's your bug — Corfu's variable is being abused as a layout knob.
+
+*** 4. Sanity check on the "resize"
+
+=window-total-width = 85= and =frame-width = 84= are healthy: the window is /not/ being resized. Restore =corfu-min-width= to 20 and re-evaluate the same =list=. If =(window-margins)= / line-number width drops from 60 to 20, you've proven the coupling. If it stays at 60, it's an unrelated stale margin you can reset with:
+
+#+begin_src elisp
+(set-window-margins nil 0 0)
+(setq display-line-numbers-width nil)
+#+end_src
+
+If you post the output of the big =list= above, the culprit field 
+will be immediately obvious.
+
+
+ME: The list shows:
+
+(#<window 29 on [D] offlineimap options> #<buffer [D] offlineimap options> 1360 16 85 19 19 (nil . 65) (8 8 t nil) (nil 0 t nil 0 t nil) nil)
+
+Response from: deepseek/deepseek-v4.1-flash-1017
+
+That output nails it. Look at the seventh field:
+
+#+begin_src 
+(window-margins)  =>  (nil . 65)
+#+end_src
+
+Left margin nil, *right margin 65 columns*. That's 65 of your 85 total columns gone — the 19‑column "text width" is just what's left over. The window was never resized; the text was shoved into a 20‑column strip by a right margin. Corfu is completely innocent here.
+
+And the arithmetic is the smoking gun:
+
+#+begin_src 
+85 (window-total-width) - 65 (right margin) = 20  ≈ corfu-min-width (when it was 20)
+#+end_src
+
+So something in your config is doing the equivalent of
+
+#+begin_src elisp
+(set-window-margins nil 0 (- (window-total-width) corfu-min-width))
+#+end_src
+
+i.e. it treats =corfu-min-width= as "desired text width" and pads the rest with a right margin. When you set it to 60, the text strip becomes ~60 wide; when it was 20, ~20 wide. That exactly matches "it went to 60, not the previous 20."
+
+*/ Immediate fix
+
+#+begin_src elisp
+(set-window-margins nil 0 0)
+#+end_src
+
+in the affected buffer (or add it to a hook), and your text widens back out.
+* Find function that is narrowing window margins
+*/ Find the caller
+
+The frame/window hooks won't fire — nothing is being resized. The only thing to catch is =set-window-margins=. Install just this and reproduce:
+
+#+begin_src elisp
+(advice-add 'set-window-margins :before
+  (lambda (_w left right &rest _)
+    (message "set-window-margins L=%S R=%S\n%s"
+             left right (with-output-to-string (backtrace)))))
+#+end_src
+
+The backtrace will name the function and file. Then grep for it:
+
+#+begin_src sh
+grep -rn "set-window-margins\|window-margins" ~/.config/emacs ~/.emacs.d
+grep -rn "corfu-min-width" ~/.config/emacs ~/.emacs.d
+#+end_src
+
+You're looking for a snippet that computes a right margin from a width — very likely a "narrow text"/focus-mode helper (or a copied =visual-fill-column=/=writeroom=/-style function) that reuses =corfu-min-width= as its width knob by mistake.
+
+*/ Two other things to rule out
+
+- /Window-state restore./ =window-state-get= records margins, so =winner-mode=, =desktop=, =persp-mode=, or tab/window-configuration switches can replay a saved "right margin 65" state — which would explain the "random" timing. Test: after it happens, try =winner-undo= and see if the margin snaps back.
+- /A layout hook/ that runs lazily. Check the values of =window-configuration-change-hook=, =window-size-change-functions=, and =post-command-hook= for anything that recomputes margins.
+
+Once the backtrace points at the function, either delete it, or — if you actually want that narrowing behavior — give it its own variable instead of borrowing =corfu-min-width=. A sane Corfu setting is a small floor and larger ceiling:
+
+#+begin_src elisp
+(setq corfu-min-width 20
+      corfu-max-width 80)
+#+end_src
+
+…but that won't affect margins until you remove whatever is reading it.
+
+
+* PROMPT trigger when width changes a lot ?
+
+When I add this:
+
+(advice-add 'set-window-margins :before
+  (lambda (_w left right &rest _)
+    (message "set-window-margins L=%S R=%S\n%s"
+             left right (with-output-to-string (backtrace)))))
+
+I get a lot of output, things slow down and something, like C-c C-c to add tags to an org entry don't work.   Can it be set to trigger only if there is a suspicious change in margins?
+
+Response from: deepseek/deepseek-v4.1-flash-1017
+
+Your advice fires on /every/ margin change, and =set-window-margins= is called constantly (redisplay, window setup, every command that touches layout). Each fire does two expensive things:
+
+- =with-output-to-string (backtrace)= — walks the whole stack, on every call.
+- =message= — floods the echo area. That's also what breaks =C-c C-c= for org tags: the tag prompt uses the minibuffer, and your =message= clobbers it mid-=completing-read=.
+
+Two fixes: only run when the value looks /suspicious/, and log to a buffer instead of the echo area.
+
+#+begin_src elisp
+(defvar my/margin-watch-log "*margin-watch*")
+(defvar my/margin-watch--last (cons nil nil))
+
+(defun my/margin-watch--suspicious-p (left right)
+  "Non-nil if LEFT or RIGHT is big enough to look like a bug.
+Adjust the 10 to taste."
+  (or (and (numberp left)  (> left  10))
+      (and (numberp right) (> right 10))))
+
+(defun my/margin-watch-advice (window left right &rest _)
+  ;; In `set-window-margins', nil means "leave this margin alone",
+  ;; so `numberp' above correctly ignores those.
+  (when (my/margin-watch--suspicious-p left right)
+    ;; Only log once per distinct (left . right) pair, not every redisplay.
+    (unless (equal (cons left right) my/margin-watch--last)
+      (setq my/margin-watch--last (cons left right))
+      (let* ((w   (or window (selected-window)))
+             (bt  (with-output-to-string (backtrace)))
+             (buf (get-buffer-create my/margin-watch-log)))
+        (with-current-buffer buf
+          (goto-char (point-max))
+          (insert (format-time-string "\n[%F %T] ")
+                  (format "L=%S R=%S in %S\n" left right
+                          (buffer-name (window-buffer w)))
+                  bt "\n"))))))
+
+(advice-add 'set-window-margins :before #'my/margin-watch-advice)
+#+end_src
+
+Then:
+
+#+begin_src elisp
+;; Reproduce the "random" resize...
+;; Inspect what got caught:
+(pop-to-buffer my/margin-watch-log)
+
+;; Once you have the backtrace, remove it:
+(advice-remove 'set-window-margins #'my/margin-watch-advice)
+#+end_src
+
+Notes:
+
+- You'll get exactly one entry per distinct margin pair, so the log stays small even if the offender runs on every redisplay. If you want /every/ occurrence, drop the =my/margin-watch--last= guard.
+- =(window left ...)=: =left=/=right= are =nil= when the call means "don't change this margin" — that's why the check uses =numberp= rather than =>= directly.
+- If =10= is too aggressive (you use =visual-fill-column=/=writeroom= legitimately), raise it, or trigger on the /delta/ from the current margins instead:
+
+#+begin_src elisp
+(defun my/margin-watch--suspicious-p (window left right)
+  (let* ((cur  (window-margins (or window (selected-window))))
+         (old-l (car cur))
+         (old-r (cdr cur)))
+    (or (and (numberp left)  (numberp old-l) (> (abs (- left  old-l)) 10))
+        (and (numberp right) (numberp old-r) (> (abs (- right old-r)) 10)))))
+#+end_src
+
+Either version costs nothing on the 99% of calls where margins are unchanged or small, and never touches the echo area — so =C-c C-c= and friends keep working.

@@ -1,0 +1,56 @@
+#+TITLE: Kinesis Advantage2: Keycap Removal, Cleaning & Single-Switch Repair
+#+DATE: 2026-11-25
+#+STARTUP: showall
+
+* Tools & Supplies Checklist
+** Essential (For Keycap Removal, Cleaning & Switch Flushing)
+- [ ] Wire keycap puller (included with Advantage2, or two bent paperclips as an improvised "J"-hook alternative)
+- [ ] Camera or smartphone (to take a reference photo of sculpted keycap rows before removal)
+- [ ] Mild dish soap and warm water (for washing keycaps)
+- [ ] Bowl or small container (for soaking keycaps)
+- [ ] Towel or drying mat (for air-drying keycaps completely)
+- [ ] Compressed air duster (for blowing dust and hair out of the keywells)
+- [ ] Cotton swabs (for wiping keywell surfaces)
+- [ ] 90%+ isopropyl alcohol (or plastic-safe electronic contact cleaner such as DeoxIT D5)
+- [ ] Dropper, pipette, or straw (to apply 2--3 drops of alcohol directly alongside the switch stem)
+
+** Optional / Advanced (Only If Switch Flushing Does Not Restore Connection)
+- [ ] Phillips screwdriver (to remove the six screws on the bottom plate)
+- [ ] Soldering iron and solder (to reflow cracked joints on the flexible keywell PCB)
+- [ ] Desoldering pump or solder wick (if removing a failed switch)
+- [ ] Replacement Cherry MX switch (typically Cherry MX Brown for standard Advantage2, or Cherry MX Red for Quiet models)
+
+* Step-by-Step Repair & Cleaning Checklist
+** 1. Preparation & Keycap Removal
+- [ ] Unplug the Kinesis Advantage2 from your computer so you do not send accidental keystrokes.
+- [ ] Snap a quick reference photo of the keywells and thumb clusters so sculpted rows go back in the exact right spots.
+- [ ] Place a wire or included keycap puller over the cap and slide the prongs under two opposite sides until they catch securely.
+- [ ] Pull straight up with a gentle wiggle if needed, keeping the pull vertical so you do not bend the stem or pull the switch out of the well.
+- [ ] Lift larger/longer keys evenly rather than prying one corner hard, watching for stabilizers or extra resistance.
+
+** 2. Clean the Keycaps and Keywells
+- [ ] Soak removed keycaps in warm water with mild dish soap.
+- [ ] Scrub keycaps gently, rinse thoroughly, and set them aside to air-dry completely before reinstalling.
+- [ ] Blow out loose dust and hair from the keywells using compressed air.
+- [ ] Wipe down the plastic well around the switches with a cotton swab lightly dampened with isopropyl alcohol.
+
+** 3. Flush the Single Dead Switch
+- [ ] Confirm the keyboard is unplugged and the affected keycap is removed.
+- [ ] Press the switch stem down and apply 2--3 drops of 90%+ isopropyl alcohol (or plastic-safe contact cleaner) right alongside the stem so liquid runs inside the housing. (Avoid 70% rubbing alcohol due to excess water and residue.)
+- [ ] Press and release the switch rapidly 30--50 times to scrub dust or oxidation off the internal metal leaf.
+- [ ] Let the switch air-dry for at least 1--2 hours before plugging the keyboard back in to test.
+
+** 4. Reinstall Keycaps & Test
+- [ ] Verify all keycaps and the flushed switch are 100% dry.
+- [ ] Align each keycap stem with its switch (checking your reference photo) and press straight down until seated.
+- [ ] Plug the keyboard back in and test the affected key.
+
+** 5. Fallback Hardware Steps (If Flushing Fails)
+- [ ] Unplug the keyboard, flip it over, and remove the six Phillips screws on the bottom plate.
+- [ ] Inspect the two solder pins on the back of that specific switch on the flexible keywell PCB for a cracked or dull joint, and reflow them with a soldering iron if needed.
+- [ ] If the solder joints look solid, desolder and replace the failed switch with a matching Cherry MX switch (or contact Kinesis support for out-of-warranty repair/replacement keywell assemblies).
+
+* Reference Notes
+** Why Single-Key vs. Multi-Key Matters
+- *Single dead or intermittent key:* Usually caused by dirt/oxidation inside the switch leaf (fixed by flushing) or a cracked solder joint/failed switch on the keywell PCB.
+- *Row, column, or whole cluster failing at once:* Usually caused by a loose internal flat ribbon cable linking the keywell PCB to the main logic board.

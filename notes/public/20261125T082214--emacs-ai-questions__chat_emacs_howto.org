@@ -1,0 +1,72 @@
+#+title:      Emacs AI questions
+#+date:       [2026-11-25 Wed 08:22]
+#+filetags:   :chat:emacs:howto:
+#+identifier: 20261125T082214
+
+* PROMPT Branching Context selection at query submission time
+
+I currently have:
+
+    (setq gptel-org-branching-context nil)
+    ;; Or: only the current outline branch, including ancestors' bodies
+    ;; (setq gptel-org-branching-context t)
+    
+    (progn
+         (global-set-key "\C-xg" 'gptel-send)))	
+
+in my emacs config.
+
+I want to be able to select gptel-org-branching-context at the time I submit the query, but I don't want to be prompted.   Prefix arguments? Diffent bindings?  Wrapper funcitons?  
+
+Response from: deepseek/deepseek-v4.1-flash-1017
+
+Three clean options; all use =let=-binding, which works because =gptel-org-branching-context= is buffer-local and gptel reads it synchronously while building the request inside =gptel-send=.
+
+*1. Prefix-argument wrapper (one binding).* Plain =C-x g= = no context; =C-u C-x g= = with context:
+
+#+begin_src elisp
+(defun my/gptel-send (&optional arg)
+  "Send to gptel.  With prefix ARG, include org branching context."
+  (interactive "P")
+  (let ((gptel-org-branching-context (and arg t)))
+    (gptel-send)))
+
+(global-set-key "\C-xg" #'my/gptel-send)
+#+end_src
+
+Note: this deliberately swallows gptel's own prefix-arg semantics (e.g. =C-u= streaming toggles). If you rely on those, use option 2.
+
+*2. Two bindings (recommended for zero ambiguity).*
+
+#+begin_src elisp
+(defun my/gptel-send-no-context ()
+  (interactive)
+  (let ((gptel-org-branching-context nil))
+    (gptel-send)))
+
+(defun my/gptel-send-with-context ()
+  (interactive)
+  (let ((gptel-org-branching-context t))
+    (gptel-send)))
+
+(global-set-key "\C-xg" #'my/gptel-send-no-context)
+(global-set-key "\C-xG" #'my/gptel-send-with-context)
+#+end_src
+
+#+RESULTS:
+: my/gptel-send-with-context
+
+*3. Honour the config default, let a modifier override it.* Leaves =gptel-send= untouched for normal use and only changes behaviour on demand:
+
+#+begin_src elisp
+(defun my/gptel-send-toggle-context ()
+  "Send, flipping gptel-org-branching-context for this call only."
+  (interactive)
+  (let ((gptel-org-branching-context (not gptel-org-branching-context)))
+    (gptel-send)))
+
+(global-set-key "\C-xg" #'gptel-send)          ; uses your config default
+(global-set-key "\C-xG" #'my/gptel-send-toggle-context)
+#+end_src
+
+Since you already set =gptel-org-branching-context= in your config, option 3 is the least surprising: =C-x g= behaves as configured, =C-x G= sends with the opposite choice. Option 2 is best if you want each key to always mean the same thing regardless of config.
