@@ -1,0 +1,65 @@
+#+title:      openrouter questions
+#+date:       [2026-11-10 Tue 08:25]
+#+filetags:   :chat:emacs:howto:
+#+identifier: 20261110T082541
+
+[[file:~/stow/home.public.emacs-dot-d/.emacs.d/ge.org::*AI]]
+
+* PROMPT Which provider does openrouter select when I send a query from GPTEL
+
+Response from: deepseek/deepseek-v4.1-flash-1017
+
+Short answer: *you don't pick it — OpenRouter does*, using its server-side load balancer. By default it routes each request to the cheapest provider that has capacity, using throughput as a tie-breaker, with automatic fallbacks if the preferred provider errors or rate-limits.
+
+So "which provider did it use" is not decided by gptel at all; it's decided per-request by OpenRouter.
+
+** Seeing which provider was actually used
+
+The response JSON contains a top-level =provider= field. gptel doesn't surface it in the buffer, but you can get it from the log:
+
+#+begin_src elisp
+(setq gptel-log-level 'debug)   ; or 'info for less noise
+#+end_src
+
+Then =M-x gptel-log-open= (or just =C-x b *gptel-log*=) and look for the raw response — the =provider= key is right there.
+
+For a one-off inspection via callback:
+
+#+begin_src elisp
+(gptel-request "ping"
+  :callback (lambda (resp info)
+              (message "status: %S" (plist-get info :status))))
+#+end_src
+
+The parsed provider field isn't in =info=; the log is the reliable place.
+
+** Controlling it
+
+OpenRouter accepts a =provider= object in the request body. In gptel you pass it via the backend's =:request-params=:
+
+#+begin_src elisp
+(gptel-make-openai "OpenRouter"
+  :host "openrouter.ai"
+  :endpoint "/api/v1/chat/completions"
+  :stream t
+  :key (auth-source-pick-first-password :host "openrouter.ai")
+  :models '(anthropic/claude-3.5-sonnet openai/gpt-4o)
+  :request-params
+  '((provider . ((sort . "throughput")     ; "price" | "throughput" | "latency"
+                 (allow_fallbacks . t)))))
+#+end_src
+
+Useful knobs inside =provider=:
+
+| key                  | meaning                                                                    |
+|----------------------+----------------------------------------------------------------------------|
+| =order=              | ordered list of provider slugs to try first, e.g. =("Anthropic" "OpenAI")= |
+| =sort=               | ="price"=, ="throughput"=, ="latency"=                                     |
+| =only= / =ignore=    | whitelist / blacklist of provider slugs                                    |
+| =allow_fallbacks=    | =nil= to fail rather than re-route                                         |
+| =require_parameters= | only providers that support every param you sent                           |
+| =data_collection=    | ="allow"= / ="deny"= for providers that may train on your data             |
+
+Because =:request-params= is per-backend, the clean way to get /per-conversation/ control is to define two or three OpenRouter backends (e.g. "OpenRouter-Fast", "OpenRouter-Cheap") and switch with =M-x gptel-menu=.
+
+Provider slugs for =order=/=only=/=ignore= are the display names from OpenRouter's provider list (=Anthropic=, =OpenAI=, =Google AI Studio=, =DeepInfra=, =Together=, …), not the model-name prefixes.

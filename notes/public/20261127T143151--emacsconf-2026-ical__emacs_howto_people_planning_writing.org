@@ -1,0 +1,1983 @@
+#+title:      Emacsconf 2026 ical
+#+date:       [2026-11-27 Fri 14:31]
+#+filetags:   :emacs:howto:people:planning:writing:
+#+identifier: 20261127T143151
+
+This is the emacsconf 2026 calendar entry as of 2026-11-27https://media.emacsconf.org/2026/emacsconf.ics converted with ical2orgpy
+
+* Saturday opening remarks - Sacha Chua - https://live.emacsconf.org/2026/watch/gen/
+  <2026-12-12 Sat 09:00>--<2026-12-12 Sat 09:10>
+2026/talks/sat-open
+Speakers: Sacha Chua
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/gen.webm
+vlc https://live0.emacsconf.org/gen.webm
+ffplay https://live0.emacsconf.org/gen.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: Etherpad
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# Saturday opening remarks
+Sacha Chua
+
+
+* The Emacs Planning Habits of a Questionably Effective Person: My 40-year journey of planning with Emacs, Org Mode, paper journals, etc. - George Jones - https://live.emacsconf.org/2026/watch/gen/
+  <2026-12-12 Sat 09:10>--<2026-12-12 Sat 09:30>
+2026/talks/planning
+Speakers: George Jones
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/gen.webm
+vlc https://live0.emacsconf.org/gen.webm
+ffplay https://live0.emacsconf.org/gen.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: https://media.emacsconf.org/2026/current/bbb-planning.html
+
+There is a pre-recorded video for this talk, so it should be available from ${url} shortly after the talk starts.
+
+Description:
+# The Emacs Planning Habits of a Questionably Effective Person: My 40-year journey of planning with Emacs, Org Mode, paper journals, etc.
+George Jones - <mailto:gmj@pobox.com>
+
+
+
+This is the story of my 40+ year journey using planning tools, many of them inside Emacs since the advent of Org Mode. This is not a "now I know how to plan things perfectly" talk. I will demo Emacs planning workflows and tools I use, that I have used, and that I'm experimenting with now. You are probably a better planner than I am. You probably get more things done than I do. Sometimes getting things done is the point. Sometimes shiny objects are the point. Sometimes avoiding shiny objects is the point. I'll touch on all that.
+
+Here are some of the "Try this at home, kids" things I will touch on:
+
+-   Org and Denote capture templates
+-   My custom `org-todo-keywords`
+-   The Org Agenda: Per-project files vs. a single `diary.org`
+-   Habits, schedules, and weekly "DONE" and "Worked On" summaries
+-   Migrating to Denote
+-   "Strange new worlds" with AI/gptel creeping into my workflows
+
+Sometimes life happens outside Emacs. I admit it. I will touch on how my daily paper journaling and other inputs interact with my Emacs workflows.
+
+About the speaker:
+
+George Jones has been noodling around Emacsen since the TECO days (pre GNU) and had a bit to do with MicroEmacs finding its way onto the Amiga and USENET. Since the advent of Org mode much of his planning happens there. In this talk George will run through demos of current workflows with capture templates, custom TODO keywords, Org Agenda, habits, schedules and the use of newcomers including denote and gptel.
+
+
+* Emacslisten: Controlling Emacs by voice - Erik Präntare - https://live.emacsconf.org/2026/watch/gen/
+  <2026-12-12 Sat 09:50>--<2026-12-12 Sat 10:10>
+2026/talks/listen
+Speakers: Erik Präntare
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/gen.webm
+vlc https://live0.emacsconf.org/gen.webm
+ffplay https://live0.emacsconf.org/gen.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: https://media.emacsconf.org/2026/current/bbb-listen.html
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# Emacslisten: Controlling Emacs by voice
+Erik Präntare - Pronunciation: Erik Prenn-tah-reh, <https://emacslisten.org> and <https://pranta.re>, <mailto:erik@prantare.xyz>
+
+
+
+After getting a repetitive strain injury that made keyboards painful,
+I started using voice to do my computing.  I switched to Emacs, as I
+needed an environment I could shape to my needs.
+
+Existing integrations for voice recognition in Emacs were clunky, so I
+started implementing my own.  This eventually culminated in
+Emacslisten, an environment for driving Emacs by voice.
+
+This talk will present Emacslisten.  The focus is on phony, the core
+package that makes it possible to define voice command languages
+directly in Elisp, allowing full use of the Emacs ecosystem when
+building your language.
+
+## Get in touch
+
+Emacslisten has a matrix room:
+<https://matrix.to/#/#emacslisten:matrix.org>
+
+## About the speaker
+
+My name is Erik Präntare.  I am currently pursuing a PhD in static
+program analysis.  Emacs is my operating system.
+
+
+* Multi-dimensional information processing with Emacs and Emacspeak: a blind man's perspective - Arkadiusz - https://live.emacsconf.org/2026/watch/gen/
+  <2026-12-12 Sat 10:30>--<2026-12-12 Sat 11:00>
+2026/talks/emacspeak
+Speakers: Arkadiusz
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/gen.webm
+vlc https://live0.emacsconf.org/gen.webm
+ffplay https://live0.emacsconf.org/gen.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: #emacsconf
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# Multi-dimensional information processing with Emacs and Emacspeak: a blind man's perspective
+Arkadiusz (Nuno) - <https://swietnicki.dev>
+
+
+
+Emacs is a tool that is extremely suitable to be operated by a fully
+blind person. In this talk I would like to demonstrate one of its
+strongest features, which is audio font locking. Using this mechanism
+the user can get information in two dimensions, that is: "Information
+snippet" as well as its metadata, carried by the font. In this talk, I
+would like to briefly compare how blind people retrieve information
+versus how the sighted do it, then briefly compare Emacs to other
+traditional tools. At the end I am going to showcase a couple of
+practical points: messages management with Telega, file navigation with
+Dired and retrieving contact data with BBDB, all while using only speech
+and sounds.
+
+
+* [Panel] Improving the Emacs Community: Onboarding, Participation, and Growth - Participants - https://live.emacsconf.org/2026/watch/dev/
+  <2026-12-12 Sat 10:30>--<2026-12-12 Sat 11:30>
+2026/talks/community
+Speakers: Participants
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/dev.webm
+vlc https://live0.emacsconf.org/dev.webm
+ffplay https://live0.emacsconf.org/dev.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: https://media.emacsconf.org/2026/current/bbb-community.html
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# [Panel] Improving the Emacs Community: Onboarding, Participation, and Growth
+
+Participants
+
+- Amin Bandali [FSF volunteer]
+- Bart Bunting [Emacspeak user]
+- Bashbunni [YouTube blogger]
+- Jeff Trull [Emacs SF organizer]
+- Protesilaos Stavrou (Prots) [Prose & Youtube blogger]
+- Qifan Wang (LdBeth) [Emacs China moderator]
+- Sacha Chua [EmacsConf organizer]
+- Tilmann Singer [Emacs Berlin organizer]
+
+
+
+The discussion idea was born from perpetual Sacha's interest in
+making Emacs community a better place.
+
+GNU Emacs and the community around it has no shortage of history.
+However, different groups of Emacs users prefer using different media
+to communicate - between the traditional mailing lists to newer
+international platforms like YouTube, or country-specific forums.
+Here, we would like to bring Emacs users representing various
+sub-communities together, so that we can learn from each other and
+hopefully come up with new ideas.
+
+Questions:
+
+1. What made you start using Emacs, and what kept you using it?
+
+2. What took you from using Emacs to actively contributing to the
+   community - participating in forums, writing Elisp, organizing
+   meetups, answering questions?
+
+3. How does Emacs show up for you in real life - colleagues, meetups,
+   friends? How did those connections form?
+
+4. If you know other software communities, what's one thing Emacs could
+   learn from them?
+
+5. What's one concrete thing you wish existed in the Emacs community a
+   year from now?
+
+**Note that you can ask other questions not limited to the above
+during public Q&A session after the panel discussion**
+
+Related: <https://lists.gnu.org/archive/html/emacsconf-org/2026-08/msg00006.html>
+
+
+* ltx-talk: Accessible presentations with ox-beamer - Pedro A. Aranda and Roger Schürch - https://live.emacsconf.org/2026/watch/gen/
+  <2026-12-12 Sat 11:10>--<2026-12-12 Sat 11:30>
+2026/talks/ltx-talk
+Speakers: Pedro A. Aranda and Roger Schürch
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/gen.webm
+vlc https://live0.emacsconf.org/gen.webm
+ffplay https://live0.emacsconf.org/gen.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: https://media.emacsconf.org/2026/current/bbb-ltx-talk.html
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# ltx-talk: Accessible presentations with ox-beamer
+Pedro A. Aranda and Roger Schürch (he) - IRC: schuemaa, <https://schurch.ento.vt.edu>\; Mastodon: @schuemaa@ecoevo.social, <mailto:rschurch@vt.edu>
+
+
+
+LaTeX' Beamer is one of several ways how users can turn Org files into presentations, and
+Org's Beamer export has been used by lecturers to create slides for university course
+content. Recent policy changes in the United States and the European Union request that
+course materials be delivered as tagged, accessible PDFs. LaTeX Beamer is not compatible
+with these requirements, but ltx-talk, a modern LuaLaTeX package based on Beamer can
+produce fully tagged PDFs.
+
+We describe the process that brought ltx-talk export support to Org mode. We then show
+some of the features of the export backend and ltx-talk, and the current limitations.
+Because ltx-talk is relatively new and under development itself, we conclude with a call
+for help to further improve Org's support of accessible PDFs on ox-beamer (and, why not,
+ox-latex) and ensure future compatibility and feature completeness.
+
+About the speaker:
+
+Pedro A. Aranda (he), currently maintaining ox-latex and ox-beamer in
+Org mode. I came from LaTeX + Emacs to Org mode and have been using ox-beamer
+and ox-latex for a long time and wanted to give back. After some patches, and
+a lo of patience to get better font configuration for LuaLaTeX, I felt
+I could go ahead and take care of them. I'm in the process of switching to
+ltx-talk for my presentations using ox-beamer.
+
+
+* Plots with ROOTs: Resilient data visualization with Emacs, Org and gnuplot - Lukas C. Bossert - https://live.emacsconf.org/2026/watch/gen/
+  <2026-12-12 Sat 13:00>--<2026-12-12 Sat 13:20>
+2026/talks/plots
+Speakers: Lukas C. Bossert
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/gen.webm
+vlc https://live0.emacsconf.org/gen.webm
+ffplay https://live0.emacsconf.org/gen.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: https://media.emacsconf.org/2026/current/bbb-plots.html
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# Plots with ROOTs: Resilient data visualization with Emacs, Org and gnuplot
+Lukas C. Bossert (he/him) - <mailto:bossert@itc.rwth-aachen.de>
+
+
+
+A figure in a report is easy to copy—and surprisingly easy to detach
+from the data, decisions and code that produced it. What would change if
+the plot were a reproducible result of the document rather than an image
+pasted into it?
+
+This talk develops a small report in Org mode, moving from a named table
+to gnuplot figures and publication outputs. Working in Doom Emacs, I
+will demonstrate direct table plotting, explicit plotting code with Org
+Babel, and reusable figure styles through Noweb references. A single
+corrected value provides the central demonstration: after re-execution,
+the figure and calculated summary change together, while the
+interpretation still requires human review.
+
+The workflow is guided by ROOT [1] —Robust, Open, Ongoing and
+Time-tested— my framework for thinking about resilient technologies.
+Rather than equating resilience with the age of a tool, I ask whether a
+workflow can be inspected, understood, repaired and handed over. Keeping
+data, plotting instructions and explanation connected is one practical
+response.
+
+The talk also addresses the less glamorous parts of reproducibility:
+hidden session state, stale results, external dependencies, output
+formats and the difference between regenerating a figure and exporting a
+document.
+
+Participants will leave with a small Org-based example and a pattern
+they can adapt for research reports, teaching materials or personal
+data. Basic familiarity with Org mode is helpful\; no prior experience
+with gnuplot is required. The demonstration uses Doom Emacs, but the
+underlying workflow is not Doom-specific.
+
+[1] <https://doi.org/10.5281/zenodo.17157587>
+
+About the speaker:
+
+Lukas C. Bossert works in research data management at RWTH Aachen
+University’s IT Center. The ROOT concept—Robust, Open, Ongoing and
+Time-tested—asks how digital workflows can remain understandable,
+maintainable and reusable. In “Plots with ROOTs,” Lukas demonstrates a
+report-building workflow that keeps data, plotting instructions and
+explanations connected through Emacs, Org and gnuplot.
+
+
+* Emacs as my portable user space across operating platforms - Mohammed Ismail Ansari (myTerminal) - https://live.emacsconf.org/2026/watch/dev/
+  <2026-12-12 Sat 13:00>--<2026-12-12 Sat 13:15>
+2026/talks/portable
+Speakers: Mohammed Ismail Ansari (myTerminal)
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/dev.webm
+vlc https://live0.emacsconf.org/dev.webm
+ffplay https://live0.emacsconf.org/dev.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: none
+
+There is a pre-recorded video for this talk, so it should be available from ${url} shortly after the talk starts.
+
+Description:
+# Emacs as my portable user space across operating platforms
+Mohammed Ismail Ansari - <https://myterminal.me>, <mailto:mail@myterminal.me>
+
+
+
+In the talk, I'll cover my brief experience using Emacs across three
+major operating systems, how it influenced the other tools within my
+toolset, my effort to share my configuration with the rest of us, and
+eventually super-emacs: my attempt at a minimal but feature-full
+starter pack for Emacs that I've been maintaining for over a decade
+now.
+
+About the speaker: I, Mohammed Ismail Ansari (aka myTerminal), come
+from an academic background in Electronics Engineering, and have been
+working professionally as a software engineer since seventeen years.
+I love to create and experiment with all kinds of machines, not just
+computers, enjoying the exploration and tinkering process. In the
+recent years I've also discovered my interest in personal
+productivity, and pairing them with some of the core elements within
+my toolset, including Linux, Emacs, and many other open-source
+software everything fits in place as if it was supposed to be.
+
+
+* Emacs everywhere: A fun romp through esoteric operating systems - Aaron Grothe - https://live.emacsconf.org/2026/watch/dev/
+  <2026-12-12 Sat 13:35>--<2026-12-12 Sat 13:55>
+2026/talks/os
+Speakers: Aaron Grothe
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/dev.webm
+vlc https://live0.emacsconf.org/dev.webm
+ffplay https://live0.emacsconf.org/dev.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: https://media.emacsconf.org/2026/current/bbb-os.html
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# Emacs everywhere: A fun romp through esoteric operating systems
+Aaron Grothe (he/him) - Pronunciation: Grow-Thee, <https://www.grothe.us> LinkedIn: <https://www.linkedin.com/in/aaron-grothe/>, <mailto:ajgrothe@yahoo.com>
+
+
+
+One of the greatest running jokes and truest philosophies in the tech world is that Emacs isn’t just a text editor\; it’s an operating system that happens to lack a good text editor. But a corollary to this philosophy is that the real Emacs can run on virtually any operating system ever conceived.Or can it?
+This talk is a lighthearted, deeply technical, and fun exploration of running full, uncompromised GNU Emacs on some of the most esoteric, vintage, and fringe operating systems in existence. If you have ever wondered whether a legendary text editor from the 1970s can comfortably coexist with modern hobbyist kernels or forgotten platforms, this is the session for you.
+
+The Journey Across the Fringe
+
+We will kick off our adventure by looking past the usual Linux, macOS, and Windows environments to explore how Emacs behaves in the wild. Our tour will take us across a fascinating spectrum of platforms, including:
+
+-   Haiku OS: The spiritual successor to BeOS, known for its incredible snappiness and unique interface design.
+-   ReactOS: The open-source effort to build an operating system binary-compatible with Windows NT.
+-   AROS (Amiga Research Operating System): Keeping the legendary Amiga spirit alive on modern hardware.
+-   GNU Hurd: The long-standing microkernel-based alternative to the Linux kernel, staying true to the core GNU philosophy.
+-   Termux on Android: Bridging the gap between pocket mobile computing and serious Unix environments.
+
+By examining these systems, the goal isn't just to marvel at technical trivia, but to discover the genuine boundaries of where Emacs succeeds, where it struggles, and what these edge cases reveal about portability and modern software design.The Redox OS Frontier and the WASM StopgapNo exploration of modern alternative operating systems would be complete without looking at Redox OS, an innovative, microkernel-based operating system written entirely in Rust. Currently, Redox OS cannot run a native version of Emacs out of the box.
+
+However, necessity is the mother of invention. To ensure nobody leaves without their text editor fix, we will demonstrate running Emacs compiled to WebAssembly (WASM) directly inside a browser on Redox OS. While we anticipate native Redox OS support arriving in the next 18 to 24 months, WASM serves as a brilliant, functional stopgap in the meantime.
+
+Conclusion
+
+Emacs in the 2020s is entirely a choice, just as choosing to daily-drive or tinker with an esoteric operating system is a choice. Together, they form an unexpectedly delightful combination for hackers, hobbyists, and digital archaeologists alike.Attendees will leave this talk with a fresh appreciation for software portability, a smile on their faces, and perhaps a new spark of inspiration to find a weird operating system for their own weekend tinkering.
+
+About the speaker:
+
+Welcome, brave souls, to an eccentric journey into digital omnipresence! While others debate modern IDEs, true enlightenment lies in the extensible glory of Emacs. But why stop at mainstream systems? Today, we boldly venture where few dare to tread: running Emacs on obscure, esoteric operating systems Haiku, ReactOS and others.  Prepare for a delightfully chaotic exploration of stubborn survival and our ultimate, unstoppable blueprint for total world domination—one bizarre kernel at a time. Resistance is futile!  Aaron Grothe has been a developer for years and has been an Emacs users for a very long time.  It was his first full screen editor and it will probably be his last :-)
+
+
+* Personal task management under stress (with Org mode) - Ihor Radchenko - https://live.emacsconf.org/2026/watch/gen/
+  <2026-12-12 Sat 13:40>--<2026-12-12 Sat 14:00>
+2026/talks/tasks
+Speakers: Ihor Radchenko
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/gen.webm
+vlc https://live0.emacsconf.org/gen.webm
+ffplay https://live0.emacsconf.org/gen.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: https://media.emacsconf.org/2026/current/bbb-tasks.html
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# Personal task management under stress (with Org mode)
+Ihor Radchenko - IRC: yantar92
+
+
+
+Ever had tasks piling up at work, then family matters on top, all with critical deadlines you cannot miss? Such moments are often the entry point to exploring GTD, P.A.R.A., pomodoro, time blocking, time budgeting, and whatnot. However, fancy personal task management techniques often sound logical and appealing, but quickly fall apart in real life. Worse, they make your life more difficult because they encourage recording **even more tasks** that will never be completed and only pile up, diluting what really matters. The truth is &ndash\; you cannot complete every possible task and explore every possible idea in your life. Not even in the short term, because emergencies do happen. To be useful, personal task management should handle failures, emergencies, and a plain lack of time and energy. In this talk, I will introduce the key principles that took me years of task management to discover\; and that I wish I had known from the beginning. I will also show the detailed workflows I built for myself, with Org mode, for Org mode maintenance and for my real life job. This is not a package, but ideas, and workflows that can be personalized as much as anything in Emacs.
+
+
+** Notes on Ihor's task management talk
+*** TODO Focus on habit of planning day
+*** TODO Look at Ihor's capture template
+*** TODO Time blocking
+*** TODO Prioritize
+- Short list of "must do today" (A)
+- Longer list of "could do today" (B)
+- Even longer list of "maybe someday" (C)
+- Backlog (not prioritized)
+*** TODO Weekly Review
+- builds agenda for the week
+- "SOMEDAY" ("BACKLOG" ?) things do not show up in the agenda
+  + in my case, this means no active time stamp
+- "HOLD", in agenda, fodder for weekly review
+  + moves to "NEXT" ("TODO"/"WAITING") or "HOLD"
+*** TODO Whole projects can be on "HOLD"
+- e.g. this week I am away from home and am not working on home maintenance projects
+*** TODO Get comfortable with "not doing".  It's reality
+*** TODO Consider time blocking approach to email, rss, news
+- Time-bounded look at incoming
+- capture, read headlines, refile to project, small # of articles to actully read
+*** TODO have a recovery plan
+- Aggressive prioritization
+  + planning session is not focused on "What AM I going to do today, but what am I NOT going to do today (most things)"
+** Ihor's files/projects
+- Talk :: https://github.com/yantar92/emacsconf-2026-tasks
+- config :: https://github.com/yantar92/emacs-config
+* My Space Cadet Deck - an Android Stream Deck replacement with deep Emacs integration - Andy Drop - https://live.emacsconf.org/2026/watch/dev/
+  <2026-12-12 Sat 14:15>--<2026-12-12 Sat 14:25>
+2026/talks/cadet
+Speakers: Andy Drop
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/dev.webm
+vlc https://live0.emacsconf.org/dev.webm
+ffplay https://live0.emacsconf.org/dev.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: https://media.emacsconf.org/2026/current/bbb-cadet.html
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# My Space Cadet Deck - an Android Stream Deck replacement with deep Emacs integration
+Andy Drop (he/him) - Web: <https://plaindrops.de> Fediverse: SpaceCadet@chaos.social, <mailto:SpaceCadet@plaindrops.de>
+
+
+
+After spending more time configuring my original Stream Deck than
+actually using it, I realized I’d rather build my own from scratch—just
+to spend even more time configuring it.
+
+This talk is a love letter to over-engineering. I’ll walk you through
+how I turned an old Android tablet into a programmable macro pad,
+complete with custom Emacs keybindings, because why use a keyboard when
+you can tap a screen like a caffeinated octopus?
+
+Expect:
+
+- *Software hacks* (SDD (Swearword Driven development), and questionable
+life choices).
+- *Emacs sorcery* (yes, it /does/ control my music, launch terminals,
+and occasionally insult me).
+- *Self-deprecating humor* (because if I can’t laugh at my own failures,
+who can?).
+
+Warning: May cause sudden urges to automate everything. Side effects
+include increased caffeine consumption, mild obsession with keyboards,
+and the occasional existential crisis when you realize you’ve spent
+three hours tweaking a button that saves you 10 seconds.
+
+About the speaker:
+
+I'm a passionate Emacs user and developer, tinkering with hardware to
+integrate it with Emacs. My talk introduces the SpaceCadet Deck, my
+Android-based Stream Deck alternative, and its deep integration with
+Emacs. I'll share my intention of building this customizable input
+device, highlighting its potential to enhance workflows. Expect live
+demos and practical tips.
+
+
+* How I solved Org Mode's biggest mobile and collaboration problems - bashbunni - https://live.emacsconf.org/2026/watch/gen/
+  <2026-12-12 Sat 14:20>--<2026-12-12 Sat 14:30>
+2026/talks/mobile
+Speakers: bashbunni
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/gen.webm
+vlc https://live0.emacsconf.org/gen.webm
+ffplay https://live0.emacsconf.org/gen.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: https://media.emacsconf.org/2026/current/bbb-mobile.html
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# How I solved Org Mode's biggest mobile and collaboration problems
+bashbunni (she/her) - <https://bashbunni.dev/> has all of my links + email
+
+
+
+Productivity apps are one of the first project ideas that come to mind for new developers. Clearly, staying organized is a problem that a lot of people have and feel that what’s out there isn’t quite meeting their needs. On top of that, many existing task management systems require a lot of upkeep. Since first trying org mode in 2024, I knew immediately that this would bring value to my workflow. It’s quick to make, modify, label, and find tasks and org agenda takes care of making it all cohesive with smaller scoped task views so you’re not overwhelmed. It was all great until the first hurdle arose: how do I share the status of these things with my teammates? Then the next: how can I update tasks on the go from my phone? For a while I mostly ignored those issues and kept using it anyway. This month I decided to tackle those problems head on and see if there is truly a viable way to make org mode seamlessly integrate into more team-based or remote workflows. Here’s what I found.
+
+About the speaker:
+
+bashbunni is a software developer and content creator. She shares her live process of learning and tinkering with new programs on Twitch and YouTube. Her community is a space for thoughtful discussion on overlooked ethical and privacy issues in tech, reminding her audience to hold companies accountable and keep a healthy amount of skepticism. She uses her platforms to support open source projects and help increase adoption of those tools. Recently, she has created content to bring attention to Doom Emacs, NixOS, and Elm. She shares her software development learning journey to encourage others in their pursuits.
+
+
+* El Remoto: browse any GitHub repos without cloning them - Ag - https://live.emacsconf.org/2026/watch/dev/
+  <2026-12-12 Sat 14:45>--<2026-12-12 Sat 15:05>
+2026/talks/remoto
+Speakers: Ag
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/dev.webm
+vlc https://live0.emacsconf.org/dev.webm
+ffplay https://live0.emacsconf.org/dev.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: https://media.emacsconf.org/2026/current/bbb-remoto.html
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# El Remoto - browse any GitHub repos without cloning them.
+Ag (he/him) - IRC: iLemming, <https://github.com/agzam>, <mailto:agzam.ibragimov@gmail.com>
+
+
+
+Imagine being able to `C-x C-f` and just browse any
+GitHub repo as if it is a local directory. Well, turns out that's doable.
+
+About the speaker:
+
+My name is Ag (he/him). I am a die-hard vimmer. I use Emacs because it
+vims better #truestory.
+
+
+* Hyperbole, My Dear Watson - Charlie Holland - https://live.emacsconf.org/2026/watch/gen/
+  <2026-12-12 Sat 14:50>--<2026-12-12 Sat 15:10>
+2026/talks/hyperbole
+Speakers: Charlie Holland
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/gen.webm
+vlc https://live0.emacsconf.org/gen.webm
+ffplay https://live0.emacsconf.org/gen.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: https://media.emacsconf.org/2026/current/bbb-hyperbole.html
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# Hyperbole, My Dear Watson
+Charlie Holland (he/him/his) - <https://chiply.dev>, <https://github.com/chiply>, <https://reddit.com/u/misterchiply>, <mailto:mister.chiply@gmail.com>
+
+
+
+In the talk, I want to build the same set of notes twice, once in plain Org
+and once in Org + GNU Hyperbole, and this talk will demonstrate the utility
+of adding Hyperbole to the typical org workflow. The subject matter (the
+thing I'm taking notes on in the demo) is the Sherlock Holmes canon, which
+I selected deliberately as it contains sixty public-domain stories, on
+Project Gutenberg as plain text.  This avoids copyright issues and also
+allows users to follow along with a note taking workflow on a complex
+resource for free.
+
+The thesis is that Org simply 'reads' text, while Hyperbole's added value
+is that it 'recognizes' text. In Org, a link is markup you have to
+explicitly type into a document, whereas in Hyperbole it is a pattern
+already in the text you read or type, and becomes live in any buffer (org,
+markdown, eww, epud, etc&hellip\;).
+
+My contrived note taking on the Sherlock canon will make the benefits of
+Hyperbole clear.
+
+-   In my notes, concepts and character names will be noted as CamelCase
+
+WikiWords.  Once created, these will show up highlighted in any EPUB file,
+EWW page, etc&hellip\;.
+
+-   HyWiki links these for free in my personal notes, but in Doyle's text
+
+they are not written in CamelCase, so a simple alias extension to
+Hyperbole's HyWiki makes it as so that "Sherlock Holmes" will show up as a
+match for the "SherlockHolmes" WikiWord in any buffer, which will serve as
+an extensibility demo that resolves a common pain point with HyWiki.
+
+-   Other elements of the canon are WikiWords already in-place.  Sherlockians
+
+have cited the stories by four-letter code since 1947, so I will define a
+button with `defil` that makes every "(SCAN)", for a example, a live
+citation.
+
+-   The Gutenberg text must stay untouched, so annotations I create will live
+
+in an explicit-button file beside it.
+
+-   Holmes's docketed index of "men and things" will be an additional demo
+
+for HyRolo.
+
+Act I shows four frictions with Org alone, and Act II removes them one
+Hyperbole mechanism at a time. I close with what Org does better, which
+alternatives to Hyperbole address each friction (org-roam, org-remark,
+denote, org-transclusion), and why Hyperbole's uniform mechanism over all
+text in every buffer is still a differentiator. The idea is that I'm
+promoting Org plus Hyperbole, not Org versus Hyperbole.
+
+About the speaker:
+
+Charlie Holland writes
+about Emacs and knowledge management at [chiply.dev](https://chiply.dev), where this talk caps a
+four-part series on GNU Hyperbole. Charlie builds the same notes on the
+Sherlock Holmes canon twice, in Org and then in Org plus Hyperbole, to show
+the value that a mature hypertext system can bring to your note taking
+workflow.
+
+
+* æmacs: having a hoot with a guile emacs - Akira Kyle - https://live.emacsconf.org/2026/watch/dev/
+  <2026-12-12 Sat 15:25>--<2026-12-12 Sat 15:45>
+2026/talks/guile
+Speakers: Akira Kyle
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/dev.webm
+vlc https://live0.emacsconf.org/dev.webm
+ffplay https://live0.emacsconf.org/dev.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: https://media.emacsconf.org/2026/current/bbb-guile.html
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# æmacs: having a hoot with a guile emacs
+Akira Kyle (he/him) - <https://akirakyle.com/> , @akira.social on bsky, @akyle@mathstodon.xyz on fediverse, <mailto:akira@akirakyle.com>
+
+
+
+I spend most of my computing time split between two programs: Emacs and a
+web browser, and only one of them sparks joy. That's what drove my
+pandemic project, emacs-webkit, which put a browser inside pgtk Emacs. I
+came away thinking the more emacs-y design would be the other way around:
+an emacs that lives within the web platform. I've since tried starting on
+it more times than I'd like to admit, from attempting to rebase the
+original guile-emacs, to deleting as much C as I could get away with, to
+compiling Emacs with emscripten. Each attempt left me better
+understanding how GNU Emacs became *the* emacs, but the human-hours
+needed to disentangle, let alone port, the [horrors](https://emacshorrors.com/) from the depths of `src/` haunted
+my dreams.
+
+Meanwhile, pieces of this puzzle of bringing emacs 2 da web
+started falling into place. In 2023 the Spritely Institute announced
+Hoot: compiling Guile Scheme to WebAssembly with Wasm GC. Then at
+EmacsConf 2024, Robin Templeton announced the revival of the OG Guile
+Emacs, building on work by Larry Valkama (lyrra), who successfully
+rebased the decade-old branch onto GNU Emacs 31. Finally, LLM agents
+started seemingly autonomously coding compilers from scratch. With
+human-hours apparently no longer a barrier, why not try? After all, if
+the web is evolving toward a polyglot wasm environment, it ought to have
+an emacs! I'd either find out the limits of agentic coding, or end up
+with my "perfect emacs" (a win-win, or so I thought).
+
+æmacs is the
+result: my apologetically vibe-coded step towards that idea. The æmacs
+frontend is implemented in Guile, compiled to wasm with Hoot, and renders
+the UI in a webview. The backend is my fork of lyrra's exploratory
+"guilemacs" branch, which, after a year of slogging through slop, is now
+a pure Guile Scheme implementation of Emacs Lisp: no C `src/` horrors
+remain! All state lives in this backend, which talks to a frontend over a
+sexp websocket protocol, letting the UI render on a different machine.
+Perhaps someday, Hoot may compile guilemacs itself for the browser.
+
+æmacs/guilemacs breaks with full GNU Emacs compatibility (e.g. unicode
+only), but loads most of Emacs' lisp/ unmodified, plus packages like
+org-mode and magit. Focusing on bootstrapping myself into æmacs as my
+main editor has kept the scope somewhat sane. But bootstrapping an editor
+with LLMs inevitably led to bootstrapping a coding harness into it too.
+gptel-agent allowed me to retreat from Claude Code's we-know-best,
+one-size-fits-all TUI back into the zen of an emacs' diy kitchen sink,
+and vibe code æmacs inside æmacs.
+
+That's how I got what I've wanted since
+I started using Emacs: smooth, continuous, inertial scrolling, not just
+through org-mode buffers full of images, but through PDFs with aemacs-pdf
+and web pages with aemacs-webkit. Doing this takes hacks in GNU Emacs,
+but no disrespect, emacs is built for hacking. Unfortunately, while LLMs
+never tire of hacking, I do. The limits I found were my own, but at least
+æmacs is now my imperfect emacs.
+
+About the speaker:
+
+I'm a PhD
+	student who has been trying to live inside emacs for over a decade. I've
+	desperately wanted org literate notebooks with inline interactive
+	plotting, so I wrote emacs-webkit as a pandemic project. I came away from
+	thinking it would be far more Emacs-y to have Emacs run inside a browser
+	instead. Unfortunately the estimated human-hours of work were far too
+	much, even for a grad student. So the idea percolated until it seemed
+	like maybe it might be possible to prototype with LLM assistance. This is
+	the story of my journey so far with emacs, web browsers, and now
+	for-better-and-worse, LLM agents.
+
+
+* Hyperbole Koutliner: The Best Autonumbered, Hyperlinking Outliner for Emacs - Bob Weiner - https://live.emacsconf.org/2026/watch/gen/
+  <2026-12-12 Sat 15:30>--<2026-12-12 Sat 15:50>
+2026/talks/koutliner
+Speakers: Bob Weiner
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/gen.webm
+vlc https://live0.emacsconf.org/gen.webm
+ffplay https://live0.emacsconf.org/gen.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: https://media.emacsconf.org/2026/current/bbb-koutliner.html
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# Hyperbole Koutliner: The Best Autonumbered, Hyperlinking Outliner for Emacs
+Bob Weiner - Pronunciation: Wine-urr, <https://gnu.org/s/hyperbole/man/hyperbole.html#Koutliner>, <mailto:rsw@gnu.org>
+
+
+
+The Koutliner (pronounced Kay-outliner) is a powerful, easy-to-use
+multi-level autonumbered outliner for producing structured documents
+in Emacs.
+
+Learn how to use the Koutliner for critical outlines that must have
+unique, legal-style autonumbering for each section, simple
+cross-references, automatic permanent hyperlink anchors and outline
+view control via single alpha characters.
+
+Learn when to use the Koutliner and when to use Org mode for outlining.
+
+The Koutliner is just one part of the extensive Hyperbole package
+designed to handle many of your everyday information management and
+hyperlinking needs.  See: <https://gnu.org/s/hyperbole/man/hyperbole.html>.
+
+About the speaker:
+
+Bob Weiner is a software developer who designs powerful, flexible
+easy-to-use systems that work out of the box with few dependencies.
+
+He developed the the Koutliner as part of the Hyperbole package prior to
+the advent of Org mode, when he needed an Emacs-based outliner with
+legal-styled numbering.  Let's see how it differs from Org mode and
+how it can help you in rapidly structuring thoughts or notes.
+
+
+* It's Probably Not a Virus - Corwin Brust - https://live.emacsconf.org/2026/watch/dev/
+  <2026-12-12 Sat 16:05>--<2026-12-12 Sat 16:25>
+2026/talks/virus
+Speakers: Corwin Brust
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/dev.webm
+vlc https://live0.emacsconf.org/dev.webm
+ffplay https://live0.emacsconf.org/dev.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: https://media.emacsconf.org/2026/current/bbb-virus.html
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# It's Probably Not a Virus
+Corwin Brust (he/him) - IRC: corwin, <https://savannah.gnu.org/users/carlc>, <mailto:corwin@bru.st>
+
+
+
+Two antivirus engines flagged pieces of the official GNU Emacs 31.1
+Windows binaries this September: McAfee quarantining preloaded .eln
+files at startup (bug#81750), and separately, a
+Trojan:Win32/Suschil!rfn report on the distributed zip itself
+(help-gnu-emacs, active since September 8). As the volunteer who
+builds and publishes these Windows binaries, I went looking for an
+actual defect: a full static-analysis pass across the shipped
+MINGW64 and UCRT64 sets (PE structure, entropy, import tables, and
+a byte-for-byte trace of the one specifically-reported export back
+to its real source) found nothing. I shipped a second release,
+built without native compilation, specifically to test whether
+removing the suspected trigger helps &ndash\; a live experiment, not a
+fix, and I said so plainly to the mailing lists and to the FSF.
+This talk walks through that investigation: what static analysis
+can and can't prove about a false-positive claim, what I found and
+what I didn't, and what it looks like to narrate an unresolved
+problem honestly in public rather than waiting for a tidy ending
+before saying anything. It closes with what's still open as of
+talk time &ndash\; including a small, telling case of two VirusTotal
+scan counts for the same file that don't agree with each other,
+and what that says about trusting a single number.
+
+About the speaker:
+
+Corwin Brust is a GNU volunteer who builds and publishes the
+official GNU Emacs Windows binary releases. This talk is a field
+report from an active, unresolved antivirus false-positive
+investigation into this year's Windows 31.1 release &ndash\; what got
+checked, what didn't turn up an answer, and what shipped anyway
+while the question stays open.
+
+
+* Close the writing accountability gap with Emacs - Blaine Mooers - https://live.emacsconf.org/2026/watch/gen/
+  <2026-12-12 Sat 16:10>--<2026-12-12 Sat 16:30>
+2026/talks/writing
+Speakers: Blaine Mooers
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/gen.webm
+vlc https://live0.emacsconf.org/gen.webm
+ffplay https://live0.emacsconf.org/gen.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: https://media.emacsconf.org/2026/current/bbb-writing.html
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# Close the writing accountability gap with Emacs
+Blaine Mooers (he, him) - Pronunciation: Mooers is spoken as "Mores", <mailto:blaine-mooers@ou.edu>
+
+
+
+This 20-minute talk introduces writing-schedule.el and writing-habit.el available on GitHub at MooersLab.
+These tools address the challenge of managing multiple writing projects in parallel and measuring adherence to the writing schedule.
+These measurements provide valuable feedback that you can use to close the gap between your planned and actual writing activity.
+You can use this to make your writing habit antifragile, growing stronger in response to disruptions.
+
+These tools address also address the seemingly unsolvable problem of managing multiple parallel writing projects in academia.
+This issue is also widespread in other walks of life.
+Emacs can address this issue.
+
+Writing projects can span multiple days, weeks, months, and even years before they are finished.
+Long-running projects need to move forward steadily, while shorter writing projects have many deadlines.
+You can focus on only one project at a time, but you can make progress on two to four projects in a day by adhering to a schedule.
+Scheduling recurring events with time blocks is a popular approach to handling parallel projects.
+However, setting time blocks on paper or in an electronic application (e.g., iCal, gCal, or Outlook Express) quickly becomes tedious.
+We harness Emacs to cut the time spent scheduling the upcoming week in half.
+
+The package writing-schedule.el uses an org-mode table to plan the week's writing.
+Single letters are mapped to specific projects and added to cells of the table to assign time blocks to specific writing projects.
+You can quickly reassign the letters to a different project if you will use similar time slots in the upcoming week.
+
+You can use a table from the prior year as a template because the pattern of discretionary time available for writing is likely similar from year to year.
+You can create template files to reflect seasonal fluctuations in discretionary time available for writing.
+Writing schedule tables can accommodate 1-7 day work weeks.
+The information in the org-table can be exported as a list of scheduled TODOs for org-agenda, to a PDF file in the time-blocking format advocated by Calvin Newport, and to an .ics file for importing into iCal, gCal, or Outlook calendar.
+You can shift the time blocks as the day progresses to reflect what really happened.
+
+The time blocks are assigned to different writing activities: generative writing, editing, and support activities.
+You can schedule these activities to match your daily pattern of alertness and energy.
+Morning larks can assign generative writing to the early hours of the day\; night owls can assign generative writing to the late hours.
+Both groups do editing best at peak alertness, usually between 9:30 and 11:30 A.M.
+They can assign support writing activities to the afternoons.
+
+This is the ideal pattern, but real-life obligations disrupt it.
+The record for the past week is compared with the planned events to measure adherence to the writing schedule using the dashboard produced by the package writing-habit.el.
+The package provides several bar plots comparing time scheduled and time spent by project and by writing activity.
+
+About the speaker:
+
+Blaine Mooers is an associate professor of biochemistry and physiology at the University of Oklahoma Health Campus, where he specializes in macromolecular crystallography.
+His research focuses on RNA structures and protein-drug complexes important in cancer.
+An avid Emacs, LaTeX, Clojure, and Python user for many years, he builds tools that optimize scientific workflows, including writing workflows.
+In this talk, he shares writing-schedule.el, which brings time blocking to org-agenda, and the template system he uses to schedule a week in minutes.
+His aim is an antifragile writing habit that grows stronger through the disruptions of academic life.
+
+
+* Saturday closing remarks / open session - https://live.emacsconf.org/2026/watch/gen/
+  <2026-12-12 Sat 16:50>--<2026-12-12 Sat 17:00>
+2026/talks/sat-close
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/gen.webm
+vlc https://live0.emacsconf.org/gen.webm
+ffplay https://live0.emacsconf.org/gen.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: https://media.emacsconf.org/2026/current/bbb-sat-close.html
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# Saturday closing remarks / open session
+
+
+* Sunday opening remarks - Sacha Chua - https://live.emacsconf.org/2026/watch/gen/
+  <2026-12-13 Sun 09:00>--<2026-12-13 Sun 09:10>
+2026/talks/sun-open
+Speakers: Sacha Chua
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/gen.webm
+vlc https://live0.emacsconf.org/gen.webm
+ffplay https://live0.emacsconf.org/gen.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: Etherpad
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# Sunday opening remarks
+Sacha Chua
+
+
+* BONE and gnaw.el: tracking what matters - Bastien Guerry - https://live.emacsconf.org/2026/watch/gen/
+  <2026-12-13 Sun 09:10>--<2026-12-13 Sun 09:20>
+2026/talks/bone
+Speakers: Bastien Guerry
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/gen.webm
+vlc https://live0.emacsconf.org/gen.webm
+ffplay https://live0.emacsconf.org/gen.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: https://media.emacsconf.org/2026/current/bbb-bone.html
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# BONE and gnaw.el: tracking what matters
+Bastien Guerry (he) - IRC: bzg, <https://bzg.fr>, <mailto:bzg@bzg.fr>
+
+
+
+Most free software projects use three communication channels: one for
+general feedback, one for bug reports, and one for contributions.
+Projects that use patches instead of pull/merge requests (e.g. Emacs)
+can reduce this to two channels: a discussion list and a bug tracker.
+Some opinionated projects (e.g. Org mode) use only one channel: a
+mailing list for general discussions, bug reports and patches. This
+makes it easy for everyone to track everything. However, this requires
+a tool to help filter all the input. The Org mode tracker uses BONE
+for this filtering, and Org mode contributors can use gnaw.el as a
+BONE client.
+
+BONE (Backlog Of Notable Emails) is a bug tracker written in Clojure
+that watches a project's mailing list. An email whose subject starts
+with [BUG], [PATCH] or [FR] becomes a report. Replies update it with a
+small, fixed vocabulary: "Confirmed.", "Acked.", "Owned.", "Closed.",
+plus the usual review trailers like Reviewed-by:. Nobody creates an
+account, nobody fills a form, nobody leaves their mail client. The
+mailbox stays the single source of truth: the tracker database can be
+rebuilt from the archive at any time. BONE then exports the reports as
+static HTML, RSS, Org and, most importantly, plain reports.json files
+that anyone can fetch and reuse.
+
+gnaw.el is the Emacs client for BONE. M-x gnaw opens a report browser
+listing the bugs, patches and feature requests of the sources you
+follow, across projects. From that buffer you can search reports, read
+the underlying emails in Gnus, notmuch or mu4e, view and apply patches
+directly into a local git repository, open attachments, and organize
+your own work with local sticky and dismiss marks.
+
+The talk will:
+
+-   show BONE in action on a real mailing list, from the tagged email to
+    the exported reports\;
+-   demo gnaw.el: browsing, searching, reading, applying a patch, all
+    from Emacs\;
+-   discuss the pros and cons of using this tool for Org mode.
+
+The audience is anyone who maintains or contributes to a project
+through a mailing list, anyone who is tired of forge accounts, and
+anyone curious about what a tracker looks like when it is derived from
+the conversation instead of replacing it.
+
+Links:
+
+-   [BONE - Reports - Org mode ML](https://tracker.orgmode.org)
+-   BONE: <https://codeberg.org/bzg/bone>
+-   gnaw.el: <https://codeberg.org/bzg/gnaw.el>
+-   The essay behind the idea:
+    <https://bzg.fr/en/notes/the-issue-with-issue-trackers/>
+
+About the speaker:
+
+Bastien Guerry has been maintaining Org mode from 2011 until 2025.
+
+
+* Local file history possibilities in Emacs - Wouter Groeneveld - https://live.emacsconf.org/2026/watch/gen/
+  <2026-12-13 Sun 09:40>--<2026-12-13 Sun 09:55>
+2026/talks/local
+Speakers: Wouter Groeneveld
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/gen.webm
+vlc https://live0.emacsconf.org/gen.webm
+ffplay https://live0.emacsconf.org/gen.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: https://media.emacsconf.org/2026/current/bbb-local.html
+
+There is a pre-recorded video for this talk, so it should be available from ${url} shortly after the talk starts.
+
+Description:
+# Local File History Possibilities in Emacs
+Wouter Groeneveld - <https://brainbaking.com>, <mailto:wouter@brainbaking.com>
+
+
+
+Emacs offers a myriad of ways to keep track of previous versions
+of your document: through tilde-like backup files, auto-save
+files, and of course the extensive built-in undo history
+system. Navigating that can be a chore unless you install
+something like vundo to visualize the undo tree. But with a huge
+undo-limit, even vundo can become unwieldy. What if we can conjure
+up a way to diff between the current document and the state it was
+in ten or twenty minutes ago, not unlike IntelliJ's local history
+system? Using a combination of Consult (preview) and diff-buff,
+that can be easily done! In this lightning talk, we'll explore how
+to quickly browse through diff history and roll back using
+built-in Emacs tooling.
+
+
+* prefix-tab-groups - marco wahl - https://live.emacsconf.org/2026/watch/dev/
+  <2026-12-13 Sun 10:00>--<2026-12-13 Sun 10:10>
+2026/talks/prefix
+Speakers: marco wahl
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/dev.webm
+vlc https://live0.emacsconf.org/dev.webm
+ffplay https://live0.emacsconf.org/dev.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: #emacsconf
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# prefix-tab-groups
+marco wahl (he) - <mailto:marcowahl@gmail.com>
+
+
+
+about using a certain prefixing as an alternative to grouping with parens
+nd about using that to write (e)lisp code.
+
+About the speaker:
+
+-   an old man wants to share an idea about text structuring and
+    how emacs can help with that.
+-   he actually uses this structuring for personal note taking.
+
+
+* hutch: code reviews for the mildly disenfranchised - Akshay Gupta - https://live.emacsconf.org/2026/watch/gen/
+  <2026-12-13 Sun 10:15>--<2026-12-13 Sun 10:25>
+2026/talks/hutch
+Speakers: Akshay Gupta
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/gen.webm
+vlc https://live0.emacsconf.org/gen.webm
+ffplay https://live0.emacsconf.org/gen.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: Etherpad
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# hutch: code reviews for the mildly disenfranchised
+Akshay Gupta (he/him) - Pronunciation: "UCK-shay", IRC: kitallis, Bluesky: repartee.party  Homepage: <https://kitallis.in>, <mailto:mail@kitallis.in>
+
+
+
+We're here today, roughly 500 days <https://en.wikipedia.org/wiki/List_of_large_language_models#2025> in, and coding agents are genuinely more productive than, previously, instructed <https://www.youtube.com/watch?v=U_cSLPv34xk>. They are now driving much of our daily work, helping us organize, process information and be more useful overall, and, with this brainwave of an opening, I present yet another attempt at wedging large languages, agents, coding harnesses etcetera inside our beloved buffers, or something.
+
+But hopefully, an unseemly angle to consider, first.
+
+I continue to hand-write and often, hand-commit code. I prefer the pedagogical aspect of AI more than the task completing automaton aspects. The latter has driven all sorts of explosion of tooling around not just writing, but reviewing code too. Like review agents jumping in, before your colleagues do, and plopping gobs of logorrhea across twenty pull requests before you have had a chance to wake up and look at your phone. This works, sometimes, for some people. But if you're like me, you still have people looking at code before they are deployed to users, and for that, it's overall better if you respect those people and their time.
+
+This is where hutch slides in.
+
+hutch <https://github.com/adjaecent/magit-hutch> is a Magit-induced, buffer-local interface over LLM review output. Instead of the review living on code-forges as comments for everyone to see, it appears patch-shaped (usually) within Magit's transient blocks and can be triaged and applied directly within emacs, **before** you commit and push.
+
+Here's an example workflow:
+
+Imagine you've just finished implementing a function. Before committing, you ask hutch to review the diff through the Magit buffer. You get a new actionable buffer back:
+
+    src/infirmary.rb
+    @@ ...
+    - def eligible?(user) = user.age >= 18 && user.age < 18
+    + def eligible?(user) = user.age >= 18 && user.age < 65
+
+    [hutch] This condition can literally never be true
+    [hutch] Did you mean `user.age < 65`?
+    [hutch] apply suggestion? [y]es [n]o [e]dit
+
+You can now accept, reject, or investigate each suggestion without leaving the Magit workflow. If the suggestions are useful, hutch can turn them into patches and apply\; if it's nonsense, you dismiss it right there. None of it leaves your safe space.
+
+The talk walks through how it works and when it doesn't:
+
+- tour of the workflow: how to use hutch, when to use hutch, how to approve and reject things
+- patches over comments: hutch biasing outputs towards actionable items, rather than just prose
+- tools: guardrails, every agent loop earning its keep, gptel's state-machine
+- evals: how does it stack up against other external tooling on recognized benchmarks
+- dead-on-arrival: where it fails and why this is only useful if you work in a specific niche way
+
+This is a Magit and review-workflow talk that happens to involve an LLM, it doesn't purport any arguments about whether you should or shouldn't use AI with emacs.
+
+**Note:** The hutch package is available on MELPA <https://melpa.org/#/hutch>.
+
+About the speaker:
+
+Modern day aesthetically-relevant hacker. Long-time Clojure and Ruby programmer, reluctant polyglot by way of building high-throughput backends. Recently wound-down my startup Tramline, a mobile release orchestration tool, now kept alive as open source. Emacs and Magit are my daily drivers.
+
+
+* Emacs as a Window Manager and concurrency - Thomas Koch - https://live.emacsconf.org/2026/watch/dev/
+  <2026-12-13 Sun 10:20>--<2026-12-13 Sun 10:40>
+2026/talks/rau
+Speakers: Thomas Koch
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/dev.webm
+vlc https://live0.emacsconf.org/dev.webm
+ffplay https://live0.emacsconf.org/dev.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: https://media.emacsconf.org/2026/current/bbb-rau.html
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# Emacs as a Window Manager and concurrency
+Thomas Koch - <https://blog.koch.ro>, <mailto:thomas@koch.ro>
+
+
+
+Rau is one of three different Wayland Window Manager projects active right now
+and the only one written only in Elisp (at the moment).
+
+I'll present the current state of Rau, compare it with the other two projects
+(Reka, EWM) and discuss some difficulties encountered with a focus on
+concurrency and Emacs.
+
+Rau is already fully functional for daily use. The single threaded nature of
+Emacs however is a major issue that will require to move the major part of Rau
+from Elisp into an Emacs module and thus into another language.
+
+<https://github.com/thkoch2001/rau>
+
+About the speaker:
+
+Thomas Koch has a preference for logic, correctness and elegance.
+Therefore, he likes Haskell, Emacs, Nix, Postgres and tries to help the success of <https://github.com/axiosoph/axios>.
+He deeply values open, respectful discussions with people of diverse perspectives.
+
+
+* Beyond the Chatbot: Team-Oriented AI in Emacs - Mohsen BANAN - https://live.emacsconf.org/2026/watch/gen/
+  <2026-12-13 Sun 10:35>--<2026-12-13 Sun 10:55>
+2026/talks/team
+Speakers: Mohsen BANAN
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/gen.webm
+vlc https://live0.emacsconf.org/gen.webm
+ffplay https://live0.emacsconf.org/gen.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: https://media.emacsconf.org/2026/current/bbb-team.html
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# Beyond the Chatbot: Team-Oriented AI in Emacs
+Mohsen BANAN (he/him) - Pronunciation: MO-HH-SS-EN, <https://github.com/mohsenBanan>
+
+
+
+Subtitle: Durable, transferable AI context with the org-based bisos.aiActivity
+
+In these early days, none of us can claim to have figured out the right way
+to
+collaborate with our AI-Assistants (Claude, etc.). The common workflows are
+rudimentary: a back-and-forth chat that produces some result, which you
+then try
+to preserve in a CLAUDE.md\; or "make a Plan, then build it." Integration of
+AI
+into our digital ecosystems and our usage environments remains primitive,
+individualistic, and experimental.
+
+Emacs is omni-moded. Over the past 40+ years people have added a mode for
+anything and everything, so layering AI-Assistants on top of all of those
+modes
+is the natural and instinctive model for Emacs. This omni-context,
+editor-centered, integrated usage environment now supports AI across all
+work
+contexts &mdash\; software development (in any language), content creation and
+publishing (such as LaTeX), sophisticated email management (like Gnus), and
+task
+and time management (using org-mode) &mdash\; consistently, naturally, and
+intuitively. The richness of this convivial aspect of Emacs is unique\;
+those who
+think only in terms of the likes of VS-Code don't know what they are
+missing.
+
+Integration of AI into Emacs has multiple dimensions. This talk organizes
+them
+into three:
+
+1.  Emacs packages, modes, and interfaces for talking to existing LLM-AIs &mdash\;
+    gptel, aidermacs, claude-code.el, and many more.
+
+2.  MCPs that expose Emacs' editing-oriented capabilities, and MCPs that
+    give AIs
+    full or partial access to the Lisp engine (and to Emacs applications) &mdash\;
+    e.g. claude-code-ide.el and monet.
+
+3.  AI-Workflows for establishing transferable, team-oriented long contexts
+    that survive across sessions, machines, and even a change of AI-Assistant.
+
+First I survey (1) and (2) &mdash\; the fast-moving landscape of Emacs AI packages &mdash\; and make the case that we do not yet have a framework for layering and modularizing these efforts.
+A great deal of duplicated and disjoint work is in progress.
+At this stage, that is not necessarily a bad thing.
+
+The emphasis of this presentation is on (3).
+Here the real problem is continuity across a discontinuity: Claude doesn't remember yesterday, and a colleague can read your code but not how you collaborated with your AI to produce it.
+I introduce an org-mode-based set of tools centered on bisos.aiActivity &mdash\; a move beyond the chatbot toward AI that is convivial (shaped by its user, not the reverse), collaborative (many sessions and many colleagues toward shared goals), and cumulative (each participant profits from the others' AI interactions).
+
+aiActivity has two parts:
+
+1.  bisos.aiActivity &mdash\; a PyPI package (the thin execution engine),
+    installed with:
+
+        pipx install bisos.aiActivity
+
+    Sources:  <https://github.com/bisos-pip/aiActivity>
+2.  A set of templates &mdash\; where the compounding value lives. The reference
+    templates tree is public and meant to be forked and adapted:
+
+    <https://github.com/bxexamples/aiActivityTemplates>
+
+The templates encode:
+
+-   AI-Activity &mdash\; the kind of work being done (e.g. bisos-pip, lcnt),
+    symlinked from a shared tree so refinements propagate to every project.
+-   AI-WorkPlan &mdash\; this specific effort, broken into Stages and TODOs.
+-   AI-DevStatus &mdash\; a working-state handoff to the next AI-session or colleague.
+-   A set of Skills and a set of Commands.
+
+The model rests on org-mode, deliberately, not Markdown: real TODO state
+machines, scheduling, cross-referencing anchors, archiving, and dynamic
+blocks.
+Projects are decomposed with a hierarchical, tree-and-siblings model
+(initiate / initiateSub), so a base repo and its subprojects each carry
+their own
+plan while inheriting shared conventions. For Emacs package development, we
+can
+build directly on this.
+
+bisos.aiActivity originates in &mdash\; and its default templates encode the
+conventions of &mdash\; the Libre-Halaal ByStar/BISOS (ByStar Internet Services
+OS)
+digital ecosystem (<https://github.com/bisos>, <https://www.by-star.net>), whose
+Emacs-based usage environment is Blee (<https://github.com/bx-blee>). None of
+that is a prerequisite: the tool is org-mode based and the templates are
+open.
+Take them, adapt them &mdash\; and if you try it, let me know what breaks.
+
+
+* Org Babel everywhere - George Huebner - https://live.emacsconf.org/2026/watch/dev/
+  <2026-12-13 Sun 11:00>--<2026-12-13 Sun 11:10>
+2026/talks/babel
+Speakers: George Huebner
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/dev.webm
+vlc https://live0.emacsconf.org/dev.webm
+ffplay https://live0.emacsconf.org/dev.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: https://media.emacsconf.org/2026/current/bbb-babel.html
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# Org Babel everywhere
+George Huebner (he/him) - IRC: Shorden, <https://feyor.sh>, <mailto:george@feyor.sh>
+
+
+
+Org Babel provides a wonderful literate programming experience that works across dozens of languages, but it requires an Elisp library to teach Org how to "speak" different languages.
+Thanks to Org's Library of Babel, the same functionality can be achieved for an arbitrary "runnable" in less than 20 lines of shell script and Elisp!
+
+I'm a physics undergraduate at UIUC and I primarily work with Nix(OS), Zig, and Haskell, all from within Emacs.
+I've used Emacs and Org mode to solve CTF challenges, write up my quantum mechanics homework, maintain a blog, and even write a production-worthy runbook or two.
+Emacs is also my go-to tool for email, IRC, RSS, music, task management, and even sometimes editing text.
+
+
+* Beyond shell history: Saving compilation output in Emacs - Jonathan Otsuka - https://live.emacsconf.org/2026/watch/gen/
+  <2026-12-13 Sun 11:15>--<2026-12-13 Sun 11:35>
+2026/talks/compile
+Speakers: Jonathan Otsuka
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/gen.webm
+vlc https://live0.emacsconf.org/gen.webm
+ffplay https://live0.emacsconf.org/gen.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: https://media.emacsconf.org/2026/current/bbb-compile.html
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# Beyond Shell History: Saving Compilation Output in Emacs
+Jonathan Otsuka (he/him) - Pronunciation: O-tsu-ka, https://github.com/djgoku/compilation-history
+
+
+
+I often want to look up a command I ran earlier and see what it printed.
+Shell history gives me the command, but not its output. Emacs compilation
+buffers have both, but once the buffer is gone, I need somewhere else to look.
+
+I built `compilation-history` to save that information. It stores each
+compilation in SQLite, including the command, output, exit code, timing,
+working directory, and Git context. I can search previous runs, reopen their
+output, and run a command again without having to piece it together from
+memory or notes.
+
+I'll show how I use the package and how it saves and displays previous runs.
+I'll also show how I use it with AI coding agents. You can use
+`emacs-mcp-server` or just plain `emacsclient` to have an agent run commands
+through `compilation-start`. Those commands end up in the same history as my own,
+so I can go back and check what a test, build, or diagnostic command printed
+after the agent session is over.
+
+About the speaker:
+
+Jonathan Otsuka is a software engineer who enjoys working with Emacs
+Lisp and Elixir. His open-source projects include
+\\`compilation-history\\`, \\`sops\\` for editing encrypted files in Emacs,
+and, more recently, \\`misemacs\\`, a tool for creating reproducible,
+self-contained Emacs builds. away from the keyboard, he enjoys
+swimming and cycling.
+
+
+* El-gpu and pix-el: GNU Emacs 2D and 3D game programming - Emanuel Berg - https://live.emacsconf.org/2026/watch/dev/
+  <2026-12-13 Sun 11:30>--<2026-12-13 Sun 11:50>
+2026/talks/el-gpu
+Speakers: Emanuel Berg
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/dev.webm
+vlc https://live0.emacsconf.org/dev.webm
+ffplay https://live0.emacsconf.org/dev.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: https://media.emacsconf.org/2026/current/bbb-el-gpu.html
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# El-gpu and pix-el: GNU Emacs 2D and 3D game programming
+Emanuel Berg (he/him) - Pronunciation: Swenglish, IRC: lacni, incal@dataswamp.org
+
+
+
+In this project, prepared especially for EmacsConf 2026, two modules -
+`el-gpu` and `pix-el` - for graphics on-board the GPU and CPU,
+respectively - have joined forces and been adapted to the newly added
+canvas format, an exciting new feature included in vanilla GNU Emacs.
+
+In this video we show no less than three games - a snake clone, which
+operates on a per-pixel basis\; a Tetris game, with tiles loaded on the
+fly from any visual creation even as it only exists in drawing
+program, still a dynamic, editable object\; and a Descent-like space
+shooter, powered-up by SDL and OpenGL, executing part CPU-side Emacs
+Lisp (Elisp), part CPU-side dynamic module C, and part all-GPU GLSL.
+
+el-gpu and pix-el, like their predecessor, bad.el (boxing after dark),
+which was demonstrated at EmacsConf 2025, comes with an interactive
+studio, that has its own UI\; it offers OOP-style drawing, as well as
+explicit pixel-plotting, with layerjs, procedural shaders, functional
+alpha masks, and RGB bitwise blenders, including for transparency\;
+with image editing, effects, rotation, and transformation, with new
+idiomatic GNU Emacs lisp, e.g. the `with-pixels` macro\; also offering
+several ways of drawing text on the CPU as well as GPU\; and much more.
+
+<https://dataswamp.org/~incal/el-gpu>
+
+
+* DnD and Org Roam: Becoming a Better DM with Emacs - James R. Stoup - https://live.emacsconf.org/2026/watch/gen/
+  <2026-12-13 Sun 13:00>--<2026-12-13 Sun 13:20>
+2026/talks/dnd
+Speakers: James R. Stoup
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/gen.webm
+vlc https://live0.emacsconf.org/gen.webm
+ffplay https://live0.emacsconf.org/gen.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: after the event
+
+There is a pre-recorded video for this talk, so it should be available from ${url} shortly after the talk starts.
+
+Description:
+# DnD and Org Roam: Becoming a Better DM with Emacs
+James R. Stoup - <https://github.com/james-stoup>, <mailto:jrstoup@gmail.com>
+
+
+
+Being a Dungeon Master can be quite challenging. You are
+expected to build a world, populate it with NPCs, and craft storylines, all
+the while keeping track of various plot threads, magic items, and player
+quests. It can quickly become overwhelming. Most DMs use a combination of
+paper handouts, notebooks, websites, and note taking software to keep track
+of everything. But there is a better way.
+
+Using Org Mode and Org Roam, we can create a system for tracking the game
+in real time. Giving the DM (or player) the tools needed to record and link
+relevant notes, without slowing things down. Additionally, we are going to
+show off Org Roam's backlink visualization system for quickly discovering
+links in your data.
+
+There are lots of tutorials on Org Roam that focus on the Zettelkasten
+method. And while that is useful, most users aren't writing research
+papers. This is a tutorial for the rest of us, a fun walk-through that
+shows off the power of Org Roam via a realistic use case.
+
+About the speaker:
+
+My name is James Stoup and I have been writing software for
+20 years. I have really fallen in love with Emacs & Org Mode these past few
+years, so in my spare time I enjoy writing tutorials to help others get
+into it as well.
+
+
+* [Panel] Emacs, LLMs, and Free Software - Participants - https://live.emacsconf.org/2026/watch/dev/
+  <2026-12-13 Sun 13:00>--<2026-12-13 Sun 14:00>
+2026/talks/llms
+Speakers: Participants
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/dev.webm
+vlc https://live0.emacsconf.org/dev.webm
+ffplay https://live0.emacsconf.org/dev.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: https://media.emacsconf.org/2026/current/bbb-llms.html
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# [Panel] Emacs, LLMs, and Free Software
+
+Participants:
+
+- Alvaro Ramirez [known by agent-shell.el]
+- Andrew Hyatt [known by llm.el]
+- Divya Ranjan [known by canvas patch and Human Emacs]
+- Karthik Chikmagalur [known by gptel.el]
+- Screwlisp [known by lisperGopherClimate show]
+
+
+
+The topic of AI (as a broad concept) and its flagship technology -
+LLMs - is rather controversial. Some of us enthusiastically accept the
+technology and its potential to change lives for the better\; some are
+more cautious, or outright question the long-term consequences for
+individuals, countries, and the whole world\; raise ethical concerns,
+or point to high energy consumption (especially concentrated in USA).
+However, there is no doubt that Emacs (and the whole world) cannot
+ignore the topic.
+
+The Emacs community already has both proponents and opponents of
+the LLMs and a number of LLM integrations have appeared over the
+last few years.  Here, we have brought a number of Emacs users
+with very different views about AI together, to make the range of
+positions explicit and to explore how Emacs and its community can
+support different approaches without fracturing.
+
+We tried our best to lay out the questions constructively, and to
+avoid the general topics that have already been beaten to death
+in online discussions across the web. We ask both the panel
+participants and the EmacsConf audience to approach the
+discussion the same way: with the goal of understanding each
+other's positions and finding ways for different choices to
+coexist.
+
+P.S. There is no system but GNU, and Linux is one of its kernels :)
+
+Questions:
+
+1. If you were to imagine an ideal AI software you would use with
+   Emacs, how would it look like? How would it **not** look like? What
+   freedoms it would need to have?  Feel free to answer anything, not
+   limiting yourself to current LLM architectures.  If your answer is
+   that no such software should exist, that is a valid answer.
+
+2. What is the most useful application of LLMs with Emacs for you
+   personally? If you are not using LLMs, imagine that there is an
+   ideal AI or complex automation software (non-AI) you would be
+   willing to use and come up with such application.
+
+3. What is the most critical use case in your Emacs workflows where
+   you would **avoid** using AI?
+
+4. Imagine that there is an LLM-generated code submitted to Emacs that
+   implements long-awaited feature (for example, multi-threading
+   support in Emacs or time zone support in Org). As a maintainer,
+   under what conditions, if any, would you accept LLM-generated code,
+   and what would need to change for you to accept it? As a user,
+   would you be willing to use such a new feature?  You can answer as
+   a maintainer, user, or both.
+
+5. What is one thing the Emacs community should build, document, or
+   support (for newcomers or otherwise) around LLMs/AI in the next
+   year? And one thing it should decline to do?
+
+**Note that you can ask other questions not limited to the above
+during public Q&A session after the panel discussion**
+
+Related:
+<https://lists.gnu.org/archive/html/emacsconf-org/2026-08/msg00007.html>
+
+
+* bible-gateway: A Two-Edged Sword in Emacs - Kristjon Ciko - https://live.emacsconf.org/2026/watch/gen/
+  <2026-12-13 Sun 13:30>--<2026-12-13 Sun 13:50>
+2026/talks/bible
+Speakers: Kristjon Ciko
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/gen.webm
+vlc https://live0.emacsconf.org/gen.webm
+ffplay https://live0.emacsconf.org/gen.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: https://media.emacsconf.org/2026/current/bbb-bible.html
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# bible-gateway: A Two-Edged Sword in Emacs
+Kristjon Ciko (he/him) - <mailto:kristjoc@uio.no>
+
+
+
+[bible-gateway](https://github.com/kristjoc/bible-gateway) is a simple Emacs
+client for [BibleGateway](https://biblegateway.com) that fetches verses,
+passages, and search results directly into Emacs.
+
+Unlike other approaches to reading the Bible in Emacs, bible-gateway doesn't
+require installing extra programs, downloading Bible text modules, or signing up
+for an API key or subscription. It simply works by fetching and parsing web
+pages, and stores almost nothing locally: just a small cache for the verse of
+the day and a short preview of each verse you're memorising. It currently
+supports 14 public-domain Bible versions in several languages, all fetched live.
+
+In this talk, I'll walk through the main features with quick demos:
+
+-   Verse of the day, usable as an emacs-dashboard footer or a `*scratch*` buffer message
+-   Insert a Bible passage at point
+-   Read a passage in a dedicated buffer, with n/p verse-by-verse navigation
+-   Listen to a Bible chapter as audio, opened in the browser
+-   Search the Bible by keyword, with clickable, paginated results
+-   Follow a daily reading plan from a CSV file, with automatic progress tracking
+-   Compare two Bible translations side by side in one window
+-   Memorise verses using a touch-typing practice mode with live feedback
+-   Switch between the 14 supported Bible versions/languages
+
+About the speaker:
+
+Kristjon Ciko is a postdoc in the Department of Informatics at the University of
+Oslo. His research focuses on computer networks, transport protocols, and Wi-Fi.
+Kristjon has been using Emacs since 2020 and now uses it for nearly everything:
+email, Zulip, Org mode, LaTeX, and coding (C/C++, Python, and various scripting
+languages). He originally built bible-gateway to show the verse of the day in
+the emacs-dashboard footer. Over time, the package grew into a toolkit for daily
+Bible reading, memorising Scripture, and preparing devotions and sermons, all
+without leaving Emacs.
+
+
+* Plain text presentations in GNU Emacs with ffs - Amin Bandali - https://live.emacsconf.org/2026/watch/gen/
+  <2026-12-13 Sun 14:10>--<2026-12-13 Sun 14:30>
+2026/talks/ffs
+Speakers: Amin Bandali
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/gen.webm
+vlc https://live0.emacsconf.org/gen.webm
+ffplay https://live0.emacsconf.org/gen.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: https://media.emacsconf.org/2026/current/bbb-ffs.html
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# Plain text presentations in GNU Emacs with ffs
+Amin Bandali (he/him) - IRC: bandali, <https://www.kelar.org/~bandali>, <mailto:bandali@gnu.org>
+
+
+
+This talk introduces ffs, a package that provides a simple
+presentation mode which can be applied to any buffer for reading,
+writing, editing, and presenting slides.  Slides are separated
+using the `page-delimiter`, by default the `^L` character, known
+as the form feed.
+
+-   Manual: <https://www.kelar.org/~bandali/ffs/ffs.html>
+-   GNU ELPA: <https://elpa.gnu.org/packages/ffs.html>
+
+About the speaker:
+
+Amin Bandali is a computing scientist and activist for user freedom,
+and a participant in various free software projects and communities.
+
+In this talk, Bandali will demonstrate configuring and using ffs for
+minimalist presentations in GNU Emacs.
+
+
+* Ghost in the Shell: a libghostty powered terminal for Emacs - Daniel Kraus - https://live.emacsconf.org/2026/watch/dev/
+  <2026-12-13 Sun 14:20>--<2026-12-13 Sun 14:40>
+2026/talks/ghostel
+Speakers: Daniel Kraus
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/dev.webm
+vlc https://live0.emacsconf.org/dev.webm
+ffplay https://live0.emacsconf.org/dev.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: https://media.emacsconf.org/2026/current/bbb-ghostel.html
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# Ghost in the Shell: a libghostty powered terminal for Emacs
+Daniel Kraus (he/him) - IRC: dakra, @dakra@fosstodon.org, <mailto:daniel@kraus.my>
+
+
+
+Ghostel is a terminal emulator built on libghostty-vt, the VT engine behind the Ghostty terminal.
+
+This talk gives an overview of the features Ghostel and its extensions provide.
+I briefly cover what Emacs offers out of the box (term, shell) and the existing alternatives (vterm, eat),
+and explain why a new terminal emulator for Emacs is still needed.
+
+Most of the talk is demos.
+Some show what the libghostty engine makes possible, others what Emacs Lisp integration
+makes possible. An external terminal can give you the first but not the second.
+The terminals inside Emacs give you the second but not the first.
+Ghostel is the only one where you get both in the same buffer.
+
+To try it yourself you can install Ghostel from melpa or from
+GitHub: <https://github.com/dakra/ghostel>
+
+About the speaker:
+
+Daniel Kraus discovered Emacs over 25 years ago and is the author of numerous Emacs
+packages and other free software. Professionally he works with Python, Java and
+TypeScript, but privately he favors Lisps, mainly Clojure and Elisp.
+
+In this talk he introduces Ghostel, a terminal emulator for Emacs built on the VT engine
+from Ghostty, and demos what it makes possible that no other terminal can.
+
+
+* Column-aligning text in Emacs - Jeff Trull - https://live.emacsconf.org/2026/watch/gen/
+  <2026-12-13 Sun 14:50>--<2026-12-13 Sun 15:10>
+2026/talks/align
+Speakers: Jeff Trull
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/gen.webm
+vlc https://live0.emacsconf.org/gen.webm
+ffplay https://live0.emacsconf.org/gen.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: https://media.emacsconf.org/2026/current/bbb-align.html
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# Column-aligning text in Emacs
+Jeff Trull (he/him) - Pronunciation: rhymes with "hull" and "dull", Mastodon: @jaafar@hachyderm.io Blog: <http://jefftrull.github.io/> Email: <mailto:edaskel@att.net>
+
+
+
+Emacs has a rich set of features for manipulating ordinary text. The "fill"
+features align text at the right or left edges of a paragraph, while
+"indent" adds space at the start of a line based on the level within an
+outline, or the depth of a block in code.
+
+Emacs also has a framework for lining up text **inside** a line to match
+adjacent lines, creating the appearance of columns. For example, some
+coders like to have equal signs in a series of assignment statements line
+up, like this:
+
+    apple    = 12\;
+    rambutan = 42\;
+
+The [align.el family of functions](https://www.gnu.org/software/emacs/manual///html_node/emacs/Code-Alignment.html) provides functions like align, which is the entry point for mode-based code alignment, as well as align-regexp, which gives interactive, user-defined access to the same features.
+The presenter will give a basic introduction to the user-facing features before diving into a technical explanation of how to use the framework at the Lisp level to create your own alignment rules and features.
+The technical portion will touch on packages like rx and peg in addition to align.el.
+
+Format: **20 minutes** and outline:
+
+-   Motivation: the uses of (column) alignment
+-   Built-in align: features you can use out-of-the-box in programming modes
+
+-   Customizing built-in align
+    -   align-regexp for interactive alignment
+    -   customizing align-rules-list for modes
+-   align.el for the ELisp coder
+    -   Readable regexp with rx
+    -   Example: Creating org-mode tables from columns
+    -   Example: peg parsers as an alternative to regexp
+
+About the speaker:
+
+Jeff is a long-time Emacs user working on improving his ELisp skills.
+The dominance of VSCode makes him sad.
+
+He discovered the align.el framework while trying to improve Emacs
+formatting support for a C++ library he uses, Boost.SML
+<https://github.com/boost-ext/sml>.
+
+
+* A (sort of) REPL for learning SVG - Eduardo Ochs - https://live.emacsconf.org/2026/watch/dev/
+  <2026-12-13 Sun 15:00>--<2026-12-13 Sun 15:20>
+2026/talks/svg
+Speakers: Eduardo Ochs
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/dev.webm
+vlc https://live0.emacsconf.org/dev.webm
+ffplay https://live0.emacsconf.org/dev.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: #emacsconf
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# A (sort of) REPL for learning SVG
+Eduardo Ochs
+
+
+
+<https://anggtwu.net/2026-eepitch-svg.html>
+
+
+* Revisiting Emacs Mouse Interactions with Anju - Charles Y. Choi - https://live.emacsconf.org/2026/watch/gen/
+  <2026-12-13 Sun 15:30>--<2026-12-13 Sun 15:50>
+2026/talks/anju
+Speakers: Charles Y. Choi
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/gen.webm
+vlc https://live0.emacsconf.org/gen.webm
+ffplay https://live0.emacsconf.org/gen.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: #emacsconf, speaker nick: kickingvegas
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# Revisiting Emacs Mouse Interactions with Anju
+Charles Y. Choi - IRC: kickingvegas, Website: <http://yummymelon.com/devnull/> Mastodon: @kickingvegas@sfba.social, <mailto:kickingvegas@gmail.com>
+
+
+
+Anju (안주) is a project to align mouse interactions in Emacs with contemporary expectations in 2026. Effort towards this alignment is made in the areas of context-sensitive menus, de-emphasis of middle mouse button usage, support for direct manipulation, and re-organization of the main menu bar. The features offered by Anju are opinionated, but avoids unconventional behavior. Anju aspires to bring a calmer mouse experience to Emacs.
+
+This talk will present an overview of Anju (<https://kickingvegas.github.io/anju/>), describing its design decisions and implementation.
+
+About the speaker: Charles Choi is a Computer Engineer and Emacs enthusiast.
+
+
+* Emacs on Android - Emacs for the next 40 years - Greg Silverstein - https://live.emacsconf.org/2026/watch/gen/
+  <2026-12-13 Sun 16:00>--<2026-12-13 Sun 16:10>
+2026/talks/android
+Speakers: Greg Silverstein
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/gen.webm
+vlc https://live0.emacsconf.org/gen.webm
+ffplay https://live0.emacsconf.org/gen.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: https://media.emacsconf.org/2026/current/bbb-android.html
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# Emacs on Android - Emacs for the next 40 years
+Greg Silverstein (he/him) - <https://gsilvers.github.io/me/>
+
+
+
+I consider Emacs' most important feature in the past few years the official Android builds of Emacs.
+
+Software engineers are often more aligned with the free as in speech version of free software and less about the free as in beer. We are lucky and work in a well compensated field. Pressures of ai and regimes are pushing the price of computing up and many people may only have a smart phone in the future. Many already do in the developing world. In the developed world price pressure may push to poor from desktops and laptops as datacenters eat up the silicon. We need to make sure Emacs meets its future users where they are to have it last the nest 40 years. Being where the users are is what gave us the vibrant ecosystem we have today.
+
+In 2026 we also are learning that being sedentary at a computer is not great for health. Having real computing on the go is more important than ever.
+
+I will demonstrate Emacs on mobile and its quirks as a user and make a plea to the community to focus on and help improve this valuable feature in the next years. I would like to cover
+
+-   Emacs and android installation
+-   Coziness and fonts
+-   Some use cases
+-   Advocate that people use and contribute to the community
+
+About the speaker:
+
+My name is Greg Silverstein. While not a regular Emacs contributor nor a very active community member, I have been a user of Emacs on and off for 20 years or so, and very heavily for the last five.
+
+
+* Sunday closing remarks - https://live.emacsconf.org/2026/watch/gen/
+  <2026-12-13 Sun 16:30>--<2026-12-13 Sun 16:40>
+2026/talks/sun-close
+
+Times are approximate and may change. Please check the talk webpage for details and other resources.
+
+Watch live using a streaming media player. Some examples:
+mpv https://live0.emacsconf.org/gen.webm
+vlc https://live0.emacsconf.org/gen.webm
+ffplay https://live0.emacsconf.org/gen.webm
+
+or watch using the web-based player: ${watch-track}
+
+Q&A: https://media.emacsconf.org/2026/current/bbb-sun-close.html
+
+This talk is live. We'll upload it to https://media.emacsconf.org/2026 by January or so. You can subscribe to emacsconf-discuss for updates: https://lists.gnu.org/mailman/listinfo/emacsconf-discuss
+
+Description:
+# Sunday closing remarks
+
+

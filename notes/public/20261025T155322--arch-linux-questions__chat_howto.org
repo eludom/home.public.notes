@@ -1,0 +1,979 @@
+
+
+#+title:      arch linux questions
+#+date:       [2026-10-25 Sun 15:53]
+#+filetags:   :chat:howto:public:
+#+identifier: 20261025T155322
+
+#+begin_src elisp :results raw
+  gptel-org-branching-context
+#+end_src
+
+These are questions about using a recent arch linux with xfce on a raspberry pi. 
+
+* Display Questions
+** XFCE questions
+*** Font in bottom line of display
+I've changed the resolution of the display, and the size of fonts in the windows (e.g. emacs buffers) is reasonable, but the fonts on the bottom line of the xfce display (date, time, fonts next to program names) is still way too small.  How do I fix that?
+
+
+Right-click the bottom bar (the XFCE panel) → *Panel* → *Panel Preferences*.
+
+In the *Appearance* tab, look for *Use custom font* (or a font selector) and set a larger size, e.g. *12pt* or *14pt*. This only changes the panel fonts (clock, taskbar labels, tray icons).
+
+If you don't see that option, you can also go to *Settings → Appearance → Fonts* and increase the *Default font* size or adjust *DPI* to e.g. *120* – but that will affect all applications.
+*** QUESTION How do I make the cursor bigger?
+- State "QUESTION"   from              [2026-11-04 Wed 12:39] \\
+  How I make the cursor bigger?  Sometimes I cant find it.
+  This is on an arch xfce desktop (asking in general, not about emacs specifically)
+
+  A few options on XFCE/X11:
+
+  *Enlarge the cursor*
+
+  1. *GUI:* Settings → Mouse and Touchpad → Theme tab → there's a *Cursor size* slider (XFCE 4.16+). Pick something like 48 or 64.
+  2. *CLI equivalent* (xfconf backs that slider):
+     #+begin_src 
+     xfconf-query -c xsettings -p /Gtk/CursorThemeSize -s 48
+     xfconf-query -c xsettings -p /Gtk/CursorThemeName  -s Adwaita
+     #+end_src
+  3. *Caveat:* the size only works if the theme ships it. Check:
+     #+begin_src 
+     ls /usr/share/icons/<theme>/cursors/
+     #+end_src
+     Many default themes cap at 24–32. Themes with large sizes: *Bibata*, *Breeze*, *Adwaita* (via =adwaita-cursors=), *Whiteglass*, *Chameleon* (AUR). Bibata in particular goes to 96 and has a clean high-contrast look.
+  4. *Per-session env fallback* (helps stubborn non-GTK apps, e.g. Qt/X apps):
+     #+begin_src 
+     ~/.config/environment.d/cursor.conf:
+     XCURSOR_SIZE=48
+     XCURSOR_THEME=Adwaita
+     #+end_src
+     Log out/in for it to take effect everywhere.
+
+  *Making it easy to /find*/
+
+  XFCE has no built-in "locate pointer" shortcut (KDE does, via Meta). Workarounds:
+
+  - Small script bound to a key (Settings → Keyboard → Application Shortcuts) that flashes a ring at the cursor:
+    #+begin_src 
+    #!/bin/sh
+    eval $(xdotool getmouselocation --shell)
+    zenity --info --text="<b>⬤</b>" --no-wrap --timeout=1 2>/dev/null &
+    xdotool mousemove $X $Y
+    #+end_src
+    Rough, but works. Cleaner: draw with =xdotool= + =import=/=convert= from ImageMagick.
+  - Or just pick a theme with a *contrasting outline* (Bibata, Breeze) — a bold white cursor with a black border is far easier to spot than default Adwaita on any background.
+
+* Key Binding Questions
+** What keyboard shortcut can I use to start a program by name
+- e.g. I know I have zen browser installed and I want to start without using the mouse
+
+In XFCE, the default shortcut to launch a program by name is:
+
+- *Alt+F2* – opens the “Run Program” dialog. Type the name (e.g., =zen=) and press Enter.
+
+You can also customize or add your own shortcut:
+
+1. Go to *Settings → Keyboard → Application Shortcuts*.
+2. Click *Add*, enter the command (e.g., =zen=) and assign a key combo (e.g., =Super+R=).
+
+For a more flexible launcher (fuzzy search, desktop entries), install =rofi= or =dmenu= and bind it to a key:
+
+#+begin_src bash
+sudo pacman -S rofi
+#+end_src
+
+Then add a shortcut with the command =rofi -show run=.
+*** It's not working on my Knesis Advantage 2
+I plugged in a random USB keybaord, and it worked.
+When I press ALT+F2 on the Knesis, it appears to be only sending the F2 (emacs keyboard lossage shows that).
+ALT-F3 is similarly only sending F3.  I don't think I've remapped or refined those keys on the Knesis.
+What's up?
+
+Your Kinesis is not sending the Alt modifier at all — this is a keyboard/firmware issue, not an XFCE or Emacs problem.
+
+*** Diagnose with =xev=
+
+Run:
+
+#+begin_src bash
+xev
+#+end_src
+
+Click the small window, then press and hold the Alt key. You should see something like:
+
+#+begin_src 
+KeyPress event ...
+    state 0x0, keycode 64, keysym 0xffe9, Alt_L
+#+end_src
+
+If you see =Alt_L=, Alt is being sent. If you see =Super_L=, =Meta_L=, or nothing at all, the key is either remapped or misconfigured.
+
+Now press =Alt+F2= in =xev=. A normal Alt+F2 should show a =KeyPress= with =state 0x8= (Mod1) and =keysym F2=. If only =F2= appears, the Alt key is not recognized as a modifier.
+
+*** Fix / workaround
+
+1. *Reset the Kinesis keymap*  
+   The Advantage2 has built-in keymaps that may have been changed accidentally. Reset the active keymap to factory defaults using the =Program= key or the SmartSet software. Check the manual for the exact reset procedure (usually involves the =Program= key and a =F=-key command).
+
+2. *Make sure the PC/Mac switch is set correctly*  
+   If the keyboard is in Mac mode, some modifier positions may behave differently on Linux. Set it to PC mode.
+
+3. *Temporary X-level workaround*  
+   If the Alt key is sending a different modifier (e.g. Super), you can remap that keycode to Alt:
+
+   #+begin_src bash
+   xmodmap -e "keycode 64 = Alt_L"
+   xmodmap -e "add mod1 = Alt_L"
+   #+end_src
+
+   Replace =64= with the keycode shown in =xev=.
+
+4. *Avoid Alt+F2 for now*  
+   Bind the XFCE launcher to a key that works, e.g. =Super+R=:
+
+   - Settings → Keyboard → Application Shortcuts → Add
+   - Command: =xfce4-appfinder=
+   - Shortcut: =Super+R=
+
+This gets you a run dialog immediately without relying on the broken Alt key.
+* Installing and uninstalling things
+** List the basic commands for pacman, yay and flatpack
+I want commands at least to
+
+- list what's installed
+  + packages and versions
+- update installed packages
+- install a new package
+- remove a package
+- see what package provides an existing file (e.g. /bin/ls)
+- list what a packages provides
+
+*** pacman
+- list installed: `pacman -Q` (versions), `pacman -Qe` (explicit)
+- search: `pacman -Ss'
+- update: `sudo pacman -Syu`
+- install: `sudo pacman -S <pkg>`
+- remove: `sudo pacman -Rns <pkg>`
+- find file owner: `pacman -Qo /bin/ls` (or `pacman -F /bin/ls` for uninstalled)
+- list files of pkg: `pacman -Ql <pkg>`
+
+*** yay (AUR helper)
+- basically same as pacman, but with `yay` instead of `pacman`. Remove with `yay -Rns`, etc.
+- update: `yay -Syu`
+- install: `yay -S <pkg>`
+
+*** flatpak
+- list installed: `flatpak list`
+- update: `flatpak update`
+- install: `flatpak install flathub <app-id>`
+- remove: `flatpak uninstall <app-id>`
+- list files: `flatpak info <app-id>` (shows metadata, not file list; files are sandboxed)
+- find file owner: not applicable (sandboxed)
+
+Add note: run `pacman -Fy` to build file database for pacman -F. Also note: yay -Qo works because yay wraps pacman.
+
+We can include a small table but plain list is fine.
+
+Make sure to mention "versions" for list installed.
+
+We'll keep it concise, but enough.
+#+end_reasoning
+
+**Pacman (native packages)*
+- List installed (name+version): =pacman -Q=
+- List explicitly installed: =pacman -Qe=
+- Update all: =sudo pacman -Syu=
+- Install: =sudo pacman -S <package>=
+- Remove (with unused deps + config): =sudo pacman -Rns <package>=
+- Find which package owns a file: =pacman -Qo /bin/ls= (installed)
+- Find owner from online file database: =pacman -F /bin/ls= (after =sudo pacman -Fy=)
+- List files owned by a package: =pacman -Ql <package>=
+
+*Yay (AUR helper, also wraps pacman)*
+- Same as pacman for most commands, just replace =pacman= with =yay=.
+- Update (AUR + repo): =yay -Syu=
+- Install (repo or AUR): =yay -S <package>=
+- Remove: =yay -Rns <package>=
+- List files / find owner: =yay -Ql <package>= / =yay -Qo /bin/ls=
+
+*Flatpak (sandboxed, separate)*
+- Search: =flatpak search=
+- List installed: =flatpak list=
+- Update all: =flatpak update=
+- Install: =flatpak install flathub <app-id>=
+- Remove: =flatpak uninstall <app-id>=
+- Show app info/provides: =flatpak info <app-id>=
+- Find file owner: not applicable — files are inside the sandbox, not on your host FS.
+
+** What does yay "Packages to cleanBuild" mean?
+yay -S brave-bin
+AUR Explicit (1): brave-bin-1:1.98.60-1
+:: PKGBUILD up to date, skipping download: brave-bin
+  1 brave-bin                                (Build Files Exist)
+==> Packages to cleanBuild?
+==> [N]one [A]ll [Ab]ort [I]nstalled [No]tInstalled or (1 2 3, 1-3, ^4)
+
+
+=yay= is asking whether you want to *clean the existing build files* for =brave-bin= before rebuilding it.
+
+- When you install an AUR package, =yay= stores the downloaded source and compiled files in a cache directory (=~/.cache/yay/brave-bin=).
+- If those files already exist (from a previous build or an interrupted one), =yay= normally reuses them to save time and bandwidth.
+- Choosing *cleanBuild* will delete that directory and force a fresh download and compilation from scratch.
+
+*Options*:
+- =[N]one= – keep existing build files (fast), just rebuild/install using what’s there.
+- =[A]ll= – clean all listed packages (here only one).
+- =[Ab]ort= – cancel the operation.
+- =[I]nstalled= – clean only packages that are already installed (relevant when upgrading).
+- =[No]tInstalled= – clean only those not currently installed.
+- You can also type numbers to select specific packages.
+
+For a single package, just answer =N= unless you suspect the previous build is corrupted or you need a completely fresh compile. On a Raspberry Pi, cleaning means longer build times, so only do it if you have a reason.
+
+** Brave install with yay skipping signatures, I want them checked
+- Note taken on [2026-10-28 Wed 06:42] \\
+  From brave.com (read the script first...)
+
+  #+begin_example sh 
+  curl -fsS https://dl.brave.com/install.sh | sh
+  curl -fsSLO "https://dl.brave.com/install.sh{,.asc}" && gpg --keyserver hkps://keys.openpgp.org --recv-keys D16166072CACDF2C9429CBF11BF41E37D039F691 && gpg --verify install.sh.asc
+  #+end_example
+==> WARNING: Skipping verification of source file PGP signatures.
+
+
+The warning =Skipping verification of source file PGP signatures= means *makepkg* found no =validpgpkeys= in the AUR PKGBUILD, so it fell back to checksums and skipped PGP verification. This is /normal/ for binary AUR packages like =brave-bin= — they rely on SHA‑256 checksums, not PGP signatures.
+
+If you want PGP signatures checked:
+
+1. *Check the PKGBUILD* to see whether it defines =validpgpkeys=:
+   #+begin_src bash
+   yay -G brave-bin
+   cd brave-bin
+   grep -n validpgpkeys PKGBUILD
+   #+end_src
+   If it’s empty or missing, the maintainer didn’t provide PGP fingerprints — you can’t force verification without adding them.
+
+2. *Add validpgpkeys manually* (advanced). You’d need the Brave signing key from [Brave’s GitHub](https://github.com/brave/brave-browser/releases) and import it into =gpg=. Then edit the PKGBUILD:
+   #+begin_src bash
+   validpgpkeys=('B0E4...')   # actual key fingerprint
+   #+end_src
+   But changing the PKGBUILD means you’re now responsible for maintaining it — not ideal.
+
+3. *Use Brave’s official Arch repo* instead. It’s signed with pacman keys and avoids AUR entirely:
+   #+begin_src bash
+   sudo pacman-key --recv-key ...
+   sudo pacman-key --lsign-key ...
+   #+end_src
+   See the [official instructions](https://brave-browser.readthedocs.io/en/latest/installing-brave.html#arch-linux).
+
+4. *Double-check you haven’t globally disabled PGP checks* in =/etc/makepkg.conf=. Look for =SKIPPGPCHECK= — it should be commented out or empty.
+
+For AUR binary packages, checksums are usually sufficient unless you’re paranoid about the PKGBUILD source being tampered with. If so, verify the source URL is Brave’s official domain and use =sha256sum= on the downloaded artifact.
+** yay failed to install a package
+
+yay failed to install a package, likely do a network outage:
+ 
+curl: (33) HTTP server does not seem to support byte ranges. Cannot resume.
+==> ERROR: Failure while downloading https://github.com/BrowserWorks/waterfox/archive/refs/tags/6.7.6.tar.gz
+
+How do I restart?
+
+Just re-run the same =yay= command. yay will retry the download.  
+
+If it still complains about the partial file (because the server doesn’t support resume), remove the partial tarball from yay’s cache first:  
+#+begin_src bash
+rm ~/.cache/yay/waterfox/waterfox-6.7.6.tar.gz   # adjust package name/path as needed
+#+end_src
+Then run the install command again.  
+
+You can also force a fresh download with:  
+#+begin_src bash
+yay -S --redownload <package>
+#+end_src
+*** no gpg keys for waterfox
+
+How do I get/install/use GPG keys for waterfox ?
+
+==> WARNING: Skipping verification of source file PGP signatures.
+==> Validating source files with sha256sums...
+    waterfox-6.7.6.tar.gz ... FAILED
+    waterfox-6.7.6-locales.tar.gz ... Passed
+    waterfox.desktop ... Passed
+==> ERROR: One or more files did not pass the validity check!
+ -> error downloading sources: /home/gmj/.cache/yay/waterfox 
+
+The real problem is a corrupted/incomplete download – the SHA256 check failed. The PGP warning is separate (the maintainer's key isn’t in your keyring), but it wouldn’t block the build by default. Fix the file first, then optionally handle the key.
+
+*1. Remove the broken tarball from yay’s cache:*
+#+begin_src bash
+rm ~/.cache/yay/waterfox/waterfox-6.7.6.tar.gz
+#+end_src
+
+*2. Re‑install / update the package again* – yay will re‑download it fresh:
+#+begin_src bash
+yay -S waterfox    # or your original command
+#+end_src
+
+If it still fails, use =--redownload=:
+#+begin_src bash
+yay -S --redownload waterfox
+#+end_src
+
+*3. (Optional) Import the GPG key* so yay can verify signatures automatically.  
+Find the key ID from the [AUR package page](https://aur.archlinux.org/packages/waterfox) (look in the PKGBUILD for =validpgpkeys=). Then import it:
+#+begin_src bash
+gpg --recv-keys <KEY_ID>
+#+end_src
+For example, if the key is =B5C9B307...= (check the page), do:
+#+begin_src bash
+gpg --recv-keys B5C9B307
+#+end_src
+After importing, yay will use it next time.
+
+> ⚠️ Avoid skipping checksums with =--mflags --skippgpcheck= unless you absolutely trust the source – it defeats security.
+
+The hash failure is almost certainly because the previous download was incomplete (the server didn’t support resume). Removing the partial file and re‑downloading should resolve it.
+		
+** QUESTION listing things installed
+- State "QUESTION"   from              [2026-11-04 Wed 11:13] \\
+  How do I list things that have been installed with YAY
+
+  In yay (same as pacman, with yay-specific extras):
+
+  - *=yay -Q=* — all installed packages
+  - *=yay -Qm=* — packages installed from AUR / not in sync repos (the closest thing to "installed with yay")
+  - *=yay -Qe=* — explicitly installed (not pulled in as deps)
+  - *=yay -Qqe=* — explicitly installed /and/ foreign (i.e. AUR, explicitly installed)
+  - *=yay -Qs <term>=* — search installed packages by name/desc
+  - *=yay -Qdt=* — orphaned dependencies
+  - *=yay -Qi <pkg>=* — detailed info on one installed package
+
+  Note: =yay -Qm= shows foreign packages regardless of whether they came from yay or =pacman -U=, since pacman doesn't record the installer.
+** QUESTION Finding packages to install with flatpak
+- State "QUESTION"   from              [2026-11-04 Wed 11:16] \\
+  How do I list packages that can be installed with flatpak ?
+
+Use =flatpak search= for keyword discovery, and =flatpak remote-ls= to list everything available from your configured remotes.
+
+*Search by name/description:*
+#+begin_src bash
+flatpak search brave
+flatpak search browser
+#+end_src
+
+*List all available apps* (from all configured remotes):
+#+begin_src bash
+flatpak remote-ls --app
+#+end_src
+
+*List available apps from a specific remote* (e.g. Flathub):
+#+begin_src bash
+flatpak remote-ls flathub --app
+#+end_src
+
+*List available runtimes* (not apps):
+#+begin_src bash
+flatpak remote-ls --runtime
+#+end_src
+
+If Flathub isn’t configured yet:
+#+begin_src bash
+flatpak remotes                          # see configured remotes
+flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+#+end_src
+
+Then install by app ID (shown in the output):
+#+begin_src bash
+flatpak install flathub <app-id>
+#+end_src
+* System Config
+** Cron not running
+cronie 1.7.1-1 is installed, but ps | grep cron shows nothing running.
+How do I see if cron is running and how do I start it?
+
+To see the status and start cron on Arch Linux (including on Raspberry Pi):
+
+1. *Check if cronie is running via systemd:*
+   #+begin_src bash
+   systemctl status cronie
+   #+end_src
+   This shows whether the service is active/inactive and any errors.
+
+2. *Start cronie immediately (for the current session):*
+   #+begin_src bash
+   sudo systemctl start cronie
+   #+end_src
+
+3. *Enable cronie to start automatically at boot:*
+   #+begin_src bash
+   sudo systemctl enable cronie
+   #+end_src
+
+4. *Verify it is running:*
+   #+begin_src bash
+   systemctl status cronie
+   ps aux | grep crond   # the actual process name is crond
+   #+end_src
+
+5. *Check logs if something is wrong:*
+   #+begin_src bash
+   journalctl -u cronie -b
+   #+end_src
+
+Note: On Arch, services are not enabled by default; you must explicitly =enable= and =start= them. The cronie daemon runs as =crond=, so =ps | grep cron= might miss it if you’re looking for =cronie= specifically—but =grep cron= should catch it. If nothing shows, the service simply isn’t running.
+
+** Locate database not built, how to fix, put in cron
+gmj@cherry archlinux [master] $ pacman -Q | grep locate
+plocate 1.1.22-1
+gmj@cherry archlinux [master] $ plocate foo
+
+
+1. Build the database immediately:
+   #+begin_src bash
+   sudo updatedb
+   #+end_src
+
+2. Check it works:
+   #+begin_src bash
+   plocate foo
+   #+end_src
+
+3. Add a cron job to keep it updated. Edit root's crontab:
+   #+begin_src bash
+   sudo crontab -e
+   #+end_src
+   Add a line like:
+   #+begin_src 
+   0 3 * * * /usr/bin/updatedb
+   #+end_src
+   That runs every day at 03:00.
+
+Notes:
+- =updatedb= is part of =plocate=.
+- Running it as root ensures the whole filesystem is indexed.
+- If you use a laptop with power management, you may prefer a systemd timer instead, but cron works fine if enabled and running.
+** what are BTSRSF snapshots
+
+
+It looks like you meant *Btrfs snapshots* — “BTSRSF” is a common typo for Btrfs.
+
+Btrfs snapshots are a core feature of the Btrfs filesystem. A snapshot is a point-in-time copy of a subvolume. Snapshots are created almost instantly and consume no extra space initially; they only use additional space when files change (copy-on-write).
+
+Common uses on Arch Linux (including on Raspberry Pi):
+
+- *System rollbacks* — snapshot your root subvolume before a system upgrade, then roll back if something breaks.
+- *Backups* — take snapshots before risky operations and send them to another drive (=btrfs send= / =btrfs receive=).
+- *Testing* — create a snapshot of a subvolume to experiment without affecting the original.
+
+Typical commands:
+
+#+begin_src bash
+# Create a read-write snapshot
+sudo btrfs subvolume snapshot / /@root-snapshot-$(date +%Y%m%d)
+
+# Create a read-only snapshot (useful for sending to another disk)
+sudo btrfs subvolume snapshot -r / /@root-ro-$(date +%Y%m%d)
+
+# List snapshots
+sudo btrfs subvolume list /
+#+end_src
+
+To actually boot from snapshots you also need to configure the bootloader (e.g., GRUB or systemd-boot with Btrfs snapshot support) or use tools like =snapper= or =timeshift=.
+
+If you meant something else by “BTSRSF,” let me know — but in the context of Arch on a Raspberry Pi, Btrfs snapshots are the likely topic.
+*** what is saved in them?
+
+A Btrfs snapshot saves the /entire state of the subvolume/ at the moment it's taken — that means:
+
+- All files and directories
+- File contents (via copy-on-write, only changed blocks get copied later)
+- Metadata: permissions, ownership, timestamps, extended attributes
+- Subvolume layout and structure
+- File system flags (like immutable or append-only)
+
+It does *not* save:
+- RAM, running processes, open file descriptors
+- Mount points or other unrelated subvolumes (unless you snapshot them separately)
+- Network connections, device states, or anything outside the filesystem
+
+In practice, if you snapshot your root subvolume, you get a complete "image" of the installed system (OS, configs, user data, packages) as of that moment. You can boot from it or roll back to it later.
+
+Because of copy-on-write, the snapshot initially shares all blocks with the live subvolume — so it doesn't consume extra space until you modify files. After modifications, the snapshot keeps the old versions of
+those files, so it grows to store only the differences.
+
+**** Is it good for mounted user filesystems?
+
+
+Short answer: *It depends on what kind of “mounted user filesystem” you mean.*
+
+*** If it’s a /separate B
+
+Yes — Btrfs snapshots work well. You can snapshot that subvolume independently:
+
+#+begin_src bash
+sudo btrfs subvolume snapshot /home /home-backup-$(date +%Y%m%d)
+#+end_src
+
+This captures all user files, permissions, and metadata exactly as they are. It’s a great way to back up user data or roll back changes.
+
+*** If it’s a /separate filesystem/ mounted on a path /inside/ a Btrfs subvolume (e.g. an external drive at =/mnt/data= or =/home= on ext4)
+
+*No — the snapshot will /not/ contain the data from that mounted filesystem.* A Btrfs snapshot only captures the contents of the Btrfs subvolume itself. Mount points to /other/ filesystems appear as empty directories in the snapshot. You’d need to snapshot the other filesystem separately using its own tools (e.g. LVM snapshots, =rsync=, or a Btrfs subvolume if you reformat it).
+
+*** If it’s a /user-mounted network/FUSE filesystem/ (e.g. SSHFS, NFS, encfs)
+
+*No.* These aren’t part of the Btrfs filesystem at all. The snapshot will just contain an empty mount point or a symlink — the actual remote data is never touched.
+
+---
+
+*** Practical rule of thumb
+
+Btrfs snapshots are excellent for:
+- Root system subvolumes
+- =/home=, =/var=, =/srv=, etc. — /as long as they are Btrfs subvolumes/
+
+They are *not* a solution for:
+- Non-Btrfs partitions
+- External drives (unless reformatted to Btrfs)
+- Network or virtual filesystems
+
+For those, use dedicated backup tools (=rsync=, =restic=, =borg=, etc.). If your user filesystems are already Btrfs subvolumes, snapshots are a lightweight, instant way to protect them.
+
+***** Why not use btrfs for, e.g, /dev/sdb1 mounted on /data?
+Any downsides?   Steps to set one up that way?
+
+You /can/ use Btrfs for =/data= — the earlier point was that snapshots only work on Btrfs filesystems, not on ext4/xfs. If you format =/dev/sdb1= as Btrfs, you get snapshots there too.
+
+*Downsides of Btrfs on a separate data drive*
+- *Copy‑on‑write overhead* – every write may allocate new blocks, which can slow down workloads with many small writes (databases, logs).
+- *Fragmentation* – worse than ext4 over time, especially for large, frequently modified files. Mitigate with =autodefrag= mount option or periodic =btrfs filesystem defragment=.
+- *Write amplification* – metadata/checksum updates eat extra writes; less pleasant on cheap SD cards/USB drives.
+- *Checksumming overhead* – reading uses CPU, but protection against silent corruption is usually worth it.
+- *Compatibility* – if you ever remove the drive, it must be mounted on a Btrfs‑capable system (Arch has it built‑in).
+
+If none of those bother you, Btrfs is fine for =/data=. Just create a subvolume (or several) inside it so you can snapshot selectively.
+
+*Steps to set it up*
+
+#+begin_src bash
+# 1. Format the partition (WARNING: destroys data)
+sudo mkfs.btrfs -f /dev/sdb1
+
+# 2. Mount it temporarily
+sudo mount /dev/sdb1 /mnt
+
+# 3. (Recommended) Create a subvolume for your data
+sudo btrfs subvolume create /mnt/data
+
+# 4. Unmount and remount properly
+sudo umount /mnt
+sudo mount -o subvol=/data /dev/sdb1 /data
+
+# 5. Make mount permanent — add to /etc/fstab
+#    Use UUID for reliability:
+sudo blkid /dev/sdb1   # copy the UUID
+
+# Then append a line like:
+# UUID=<your-uuid>  /data  btrfs  rw,subvol=/data,noatime,compress=zstd  0  0
+
+# If you skip subvolumes, use subvol=/ or omit the subvol option.
+#+end_src
+
+*Snapshot /data example*
+#+begin_src bash
+sudo btrfs subvolume snapshot /data /data/.snapshots/$(date +%Y%m%d)
+#+end_src
+Just remember: the snapshot lives /inside/ =/data= by default, so back it up elsewhere or use a separate subvolume for snapshots.
+* Default shell
+On arch linux I did chsh to /bin/bash, but I'm still getting zsh.  How do I fix that?
+
+First, verify what your login shell is actually set to:
+
+#+begin_src bash
+getent passwd "$USER"
+#+end_src
+
+The last field (after the final colon) should be =/bin/bash=. If it still shows =/usr/bin/zsh=, the =chsh= didn’t stick. Run it properly:
+
+#+begin_src bash
+chsh -s /bin/bash
+#+end_src
+
+Then *log out completely* and log back in.
+
+If =/etc/passwd= already says =/bin/bash= but you still get zsh when opening a terminal, something is explicitly launching zsh. Check:
+
+- *Terminal emulator settings* – e.g. XFCE Terminal: /Edit → Preferences → General → Command/. Make sure it isn’t hardcoded to =zsh=.
+- *Shell startup files* – look for =exec zsh= or =export SHELL=/usr/bin/zsh= in =~/.bashrc=, =~/.profile=, =~/.xinitrc=.
+- *tmux* – if you use tmux, it may have =default-shell= set to zsh in =~/.tmux.conf=.
+- *=$SHELL= in a fresh terminal* – run =echo $SHELL=. If it shows zsh, something in your environment is exporting it.
+
+To test the real login shell, switch to a plain TTY with *Ctrl+Alt+F2* and log in there. That should show you bash if the passwd entry is correct.
+
+=chsh= updates =/etc/passwd=, but your /current/ session already has =zsh= running. The change only takes effect after you *log out and back in* (or start a new login shell).
+
+To check what your default shell actually is:
+
+#+begin_src bash
+getent passwd $USER
+echo $SHELL
+#+end_src
+
+- =getent passwd $USER= shows the real login shell from =/etc/passwd=.
+- =$SHELL= may still show the old value until you re-login.
+
+If =getent= shows =/bin/bash= but you still get =zsh= after login, the problem is in your terminal or desktop session:
+
+1. *XFCE terminal*  
+   Open it → /Edit → Preferences → General/. Check the /Command/ setting. Make sure it’s not set to =zsh= or =-e zsh=. Also check the /Profiles/ tab for a custom shell.
+
+2. *Terminal startup file*  
+   Some users put =exec zsh= in =~/.bashrc= or =~/.profile=. Check:
+
+   #+begin_src bash
+   grep -n zsh ~/.bashrc ~/.profile ~/.bash_profile 2>/dev/null
+   #+end_src
+
+3. *Ensure =/bin/bash= is in =/etc/shells=*  
+   If it isn’t, =chsh= may have silently failed. Add it if missing:
+
+   #+begin_src bash
+   echo /bin/bash | sudo tee -a /etc/shells
+   #+end_src
+
+Then log out completely and back in.
+* reinstall from zst?
+If I have a .zst file form the pamcan cache, can I reinstall from it?
+
+Yes. A =.zst= file is a zstd-compressed pacman package. You can install/reinstall it directly with:
+
+#+begin_src bash
+sudo pacman -U /var/cache/pacman/pkg/package-1.2.3-1-x86_64.pkg.tar.zst
+#+end_src
+
+- To /reinstall/ the exact same version, just run that command – pacman will reinstall it.
+- To /downgrade/ to an older cached version, =pacman -U= also works.
+- You can also extract it manually with =tar -I zstd -xvf package.pkg.tar.zst= if you only need the files, but =pacman -U= is the normal way.
+
+The cache is usually at =/var/cache/pacman/pkg/=. If your =.zst= file is elsewhere, give that path instead.
+** How do i use a .zst.sig with the re-install if I have it?
+
+Put the =.sig= file *next to the package* with the same name, then use =pacman -U= as normal:
+
+#+begin_src 
+mv package-1.2.3-1-x86_64.pkg.tar.zst.sig /path/to/package-1.2.3-1-x86_64.pkg.tar.zst.sig
+sudo pacman -U /path/to/package-1.2.3-1-x86_64.pkg.tar.zst
+#+end_src
+
+Pacman will automatically look for =package-...pkg.tar.zst.sig= and verify it if your =SigLevel= allows/requires it.
+
+If you want to manually verify it first:
+
+#+begin_src bash
+gpg --verify package.pkg.tar.zst.sig package.pkg.tar.zst
+#+end_src
+
+For official Arch packages, make sure the key is in the =pacman-key= keyring (it usually is, since pacman already trusts them). For unofficial/AUR packages, you may need to import the packager's GPG key first.
+
+If =SigLevel= in =/etc/pacman.conf= is set to =Optional= or =Never=, pacman won't complain even if the signature is missing or fails. You can check with:
+
+#+begin_src bash
+grep -E "SigLevel|LocalFileSigLevel" /etc/pacman.conf
+#+end_src
+
+For local file installs, =LocalFileSigLevel= matters. If it's missing/unset, it falls back to =SigLevel=.
+* Python questions
+** What's the right way to install matpltlib for python?
+
+
+On Arch Linux, the best way is:
+
+*System-wide (recommended):*
+#+begin_src bash
+sudo pacman -S python-matplotlib
+#+end_src
+
+This installs a version compatible with Arch’s system Python and handles all dependencies. It also survives upgrades cleanly.
+
+*For a project (virtual environment):*
+#+begin_src bash
+python -m venv venv
+source venv/bin/activate
+python -m pip install matplotlib
+#+end_src
+
+This is the right approach if you want the latest version or need to isolate dependencies.
+
+*Avoid:*
+- =pip install matplotlib= directly on the system Python – Arch does not support that and it can break pacman-managed packages.
+- Installing from AUR (=python-matplotlib-git=, etc.) – unnecessary unless you need a specific git build.
+
+So: =pacman= for system-wide, =venv= + =pip= for per-project.
+* Booting
+** PROMPT PC still booting to windows
+:LOGBOOK:
+- State "PROMPT"     from              [2026-11-10 Tue 14:04] \\
+  I installed arch linux onto an HP Pavilion 17 laptop (2016) that already had both linux and Windows on it.
+  Linux was installed on /dev/sda6, so I reinstalled manjaro over top of it.
+  When it boots, it just comes up with windows.   How do I get it to give me an option between windows and linux
+
+  Response from: deepseek/deepseek-v4.1-flash-1017
+
+  A few likely causes, in order of probability:
+
+  *1. HP firmware boot order points to Windows Boot Manager*
+  Reboot and press *F9* (or *Esc → F9*) at the HP splash to get the boot menu. Look for a "manjaro" or "grub" entry. If it's there, use *F10* / BIOS setup to move it above "Windows Boot Manager", or boot into it once and reorder from Linux.
+
+  *2. GRUB entry doesn't exist / was installed to the wrong place*
+  The Manjaro installer may have put GRUB on =/dev/sda6= (a partition) or as BIOS/MBR boot, rather than registering with UEFI. This is common if Windows is UEFI but Manjaro went in legacy/BIOS mode — check in your BIOS setup whether "Legacy Support" is on.
+
+
+  *3. Secure Boot is interfering* — HP 2016 units will happily refuse unsigned GRUB. Disable Secure Boot in BIOS.
+
+  ---
+
+  *Fix from a Manjaro live USB (if the entry is missing):*
+
+  #+begin_src bash
+  # identify partitions
+  lsblk -f
+  # mount your manjaro root (adjust)
+  sudo mount /dev/sda6 /mnt
+  sudo mount /dev/sda1 /mnt/boot/efi      # the EFI System Partition (FAT32)
+  # if separate /boot, mount it too
+
+  # chroot
+  sudo manjaro-chroot /mnt /bin/bash
+
+  # check what UEFI sees
+  efibootmgr -v
+
+  # if no manjaro/grub entry exists, reinstall GRUB for UEFI:
+  grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=manjaro --recheck
+
+  # make sure os-prober finds Windows
+  pacman -S --needed os-prober
+  # enable it in /etc/default/grub:  GRUB_DISABLE_OS_PROBER=false
+  grub-mkconfig -o /boot/grub/grub.cfg
+
+  # fix boot order if needed (0000 = manjaro, 0001 = Windows, use your actual numbers)
+  efibootmgr -o 0000,0001
+  #+end_src
+
+  Then reboot. If =efibootmgr -v= shows *no* Manjaro/GRUB entry /and/ grub-install fails with "EFI variables not supported", you installed Manjaro in BIOS mode — you'll need to redo it with the USB booted in UEFI mode (select the "UEFI: <usb>" entry in F9, not the plain one), and make sure Secure Boot is off during install.
+:END:
+
+** PROMPT dd device too small
+:LOGBOOK:
+- State "PROMPT"     from              [2026-11-10 Tue 15:00] \\
+  I'm trying to DD a recent linux image to a sub device, but getting "no space left on device",
+  the image appears to be about 5G and the capacatiy on the device is listed as 16GB and it
+  shows up that way when I mount it's old partition.
+
+  ls  
+   -rw-r--r-- 1 gmj gmj 4.8G Nov 10 12:17 manjaro-xfce-26.1.0-260812-linux71.iso
+  gmj@vechio Downloads $ df | grep sdc
+  /dev/sdc1        16G  4.9G  9.7G  34% /run/media/gmj/e7c5b4f3-9642-45f7-b765-08e795821855
+  (reverse-i-search)`dd': sudo dd if=manjaro-xfce-26.1.0-260812-linux71.iso of=/dev/sdc bs=4M status=progress oflag=sync conv=fsync
+:END:
+
+
+
+Response from: deepseek/deepseek-v4.1-flash-1017
+
+The “no space left on device” from =dd= almost always means the kernel thinks the target block device is smaller than the ISO. A 16 GB drive and a 4.8 GB image should fit, so check these in order:
+
+*1. Unmount the device first*  
+You’re writing to =/dev/sdc= while =/dev/sdc1= is mounted. That doesn’t cause this exact error, but it’s unsafe and can confuse the kernel. Close anything using it, then:
+
+#+begin_src bash
+sudo umount /dev/sdc1
+#+end_src
+
+*2. Verify the real device size*
+
+#+begin_src bash
+lsblk -b /dev/sdc
+sudo blockdev --getsize64 /dev/sdc
+stat -c '%s bytes' manjaro-xfce-26.1.0-260812-linux71.iso
+#+end_src
+
+=blockdev --getsize64` must be larger than the ISO’s byte count. If it isn’t, the drive is not really 16 GB (or the wrong device is being targeted).
+
+**3. Simplify the dd command**  
+Drop `oflag=sync` — it forces synchronous writes and can make failures more likely on cheap USB drives. Use:
+
+#+begin_src bash
+sudo dd if=manjaro-xfce-26.1.0-260812-linux71.iso of=/dev/sdc bs=4M status=progress conv=fsync
+#+end_src
+
+**4. Check for a fake or failing drive**  
+Many “16 GB” USB sticks/SD cards are counterfeit and actually have far less usable flash. Test with a harmless write:
+
+#+begin_src bash
+sudo dd if=/dev/zero of=/dev/sdc bs=4M count=200 status=progress
+#+end_src
+
+If that fails before ~800 MB, the drive is bad/fake. Also check the kernel log:
+
+#+begin_src bash
+dmesg | tail -40
+#+end_src
+
+Look for I/O errors, “Medium not present”, or “reset high-speed USB device”.
+
+**5. If the size is correct and writes work**  
+Then the original `dd` should succeed after unmounting. If it still fails, try another USB port (preferably direct, not through a hub) and another drive to rule out the reader/cable.
+
+In short: unmount `/dev/sdc1`, confirm `blockdev --getsize64 /dev/sdc` is > 4.8 GB, then re-run `dd` without `oflag=sync`. If the size check already fails, the drive is misreporting its capacity.
+** PROMPT Not a block device
+:LOGBOOK:
+- State "PROMPT"     from              [2026-11-10 Tue 15:06] \\
+  Tried this 
+  *2. Verify the real device size*
+
+  #+begin_src bash
+  lsblk -b /dev/sdc
+  sudo blockdev --getsize64 /dev/sdc
+  stat -c '%s bytes' manjaro-xfce-26.1.0-260812-linux71.iso
+  #+end_src
+
+
+  gmj@vechio Downloads $ sudo lsblk -b /dev/sdc1
+  lsblk: /dev/sdc1: not a block device
+  gmj@vechio Downloads $ sudo blockdev --getsize64 /dev/sdc
+  blockdev: ioctl error on BLKGETSIZE64: Inappropriate ioctl for device
+  gmj@vechio Downloads $ sudo lsblk -b /dev/sdc
+  lsblk: /dev/sdc: not a block device
+  gmj@vechio Downloads $ sudo blockdev --getsize64 /dev/sdc1
+  blockdev: ioctl error on BLKGETSIZE64: Inappropriate ioctl for device
+  gmj@vechio Downloads $ 
+
+
+
+  Response from: deepseek/deepseek-v4.1-flash-1017
+
+  =/dev/sdc= isn't a block device — the node likely doesn't exist (or isn't the USB). Check what's actually there:
+
+  #+begin_src bash
+  ls -l /dev/sd*
+  lsblk -o NAME,SIZE,TYPE,TRAN,MODEL,MOUNTPOINTS
+  #+end_src
+
+  If =/dev/sd*= is missing entirely, the USB isn't enumerated. Try:
+
+  #+begin_src bash
+  sudo dmesg -T | tail -30      # replug the USB first
+  #+end_src
+
+  Common causes:
+  - USB stick is dead / bad port / hub → try another port and another stick
+  - =sdc= is just the wrong letter — use the name =lsblk= shows (check =TRAN= = =usb=)
+  - The path is a regular file (e.g., you =dd='d to a file named =sdc= in that dir) → =ls -l= will confirm
+
+  Paste the =lsblk= output and we'll pick the right device.
+
+                                                 /
+  sdc     14.9G disk usb    Cruzer U             
+  ├─sdc1   5.1G part                             
+  └─sdc2     4M part                             
+  sdd        0B disk usb    ENVY 5530 serie
+
+  Response from: deepseek/deepseek-v4.1-flash-1017
+
+  Odd: =lsblk= sees it (via =/sys=) but =/dev/sdc= isn't a block node. So something's wrong with the device node itself, not the stick.
+
+  Check both layers:
+
+  #+begin_src bash
+  ls -l /dev/sdc /dev/sdc1
+  stat -c '%n | %F | %t:%T' /dev/sdc /dev/sdc1
+  cat /sys/block/sdc/size /sys/class/block/sdc/dev
+  type -a lsblk blockdev          # any alias/function shadowing them?
+  #+end_src
+
+  - =/sys/block/sdc/size= is in 512-byte sectors → real size = value × 512
+  - If =ls -l= shows a /regular file/ / /character device/ instead of =b= (block), the node is bogus. Recreate it or just replug:
+
+  #+begin_src bash
+  sudo udevadm trigger --action=change /sys/block/sdc
+  ls -l /dev/sdc                   # should now be brw-rw---- ... 8:32
+  #+end_src
+
+  If it stays broken, replug the stick (or reboot) — a stale/mangled =/dev/sdc= node from an earlier unplug is the usual cause.
+
+  Once =/dev/sdc= is a proper block device, the original check works:
+
+  #+begin_src bash
+  sudo blockdev --getsize64 /dev/sdc
+  stat -c '%s' manjaro-xfce-26.1.0-260812-linux71.iso
+  #+end_src
+
+  Note: =sdc1= (5.1G) + =sdc2= (4M) means the ISO is /already/ on the stick (isohybrid layout), so you can also verify content directly:
+
+  #+begin_src bash
+  ISO=manjaro-xfce-26.1.0-260812-linux71.iso
+  sudo cmp -n "$(stat -c %s "$ISO")" "$ISO" /dev/sdc && echo MATCH
+  #+end_src
+
+  Paste the =ls -l= / =stat= output and we'll nail it down.
+   ls -l /dev/sdc*
+  -rw-r--r-- 1 root root 4040732672 Nov 10 15:10 /dev/sdc
+  -rw-r--r-- 1 root root          0 Nov 10 15:08 /dev/sdc1
+  brw-rw---- 1 root disk      8, 34 Nov 10 15:10 /dev/sdc2
+
+
+  Response from: deepseek/deepseek-v4.1-flash-1017
+
+  There's the problem. Two of the nodes are *regular files*, not block devices:
+
+  | node | type | note |
+  |---|---|---|
+  | =/dev/sdc= | =-rw-r--r--= regular, 4 GB | stray file from an earlier =dd= |
+  | =/dev/sdc1= | =rw-= regular, 0 B | stray empty file |
+  | =/dev/sdc2= | =brw-rw---- 8,34= | the only real node |
+
+  So an earlier =sudo dd ... of=/dev/sdc= ran while =/dev/sdc= didn't exist → =dd= happily created a 4 GB *file* named =sdc= in =/dev=. (That 4040732672 is almost certainly your ISO size, so the stick was never actually written.)
+
+  Kernel majors say the real device is 8:32 (=sdc=), 8:33 (=sdc1=), 8:34 (=sdc2=).
+
+  Fix — delete the fake files, have udev recreate the nodes:
+
+  #+begin_src bash
+  # sanity check first: confirm they're plain files, not devices
+  file /dev/sdc /dev/sdc1
+
+  sudo rm -f /dev/sdc /dev/sdc1
+  sudo udevadm trigger --action=add /sys/class/block/sdc
+  sudo udevadm settle
+  ls -l /dev/sdc*
+  #+end_src
+
+  Expect =brw-rw---- 8, 32= and =brw-rw---- 8, 33=. If udev doesn't recreate them:
+
+  #+begin_src bash
+  sudo mknod /dev/sdc  b 8 32
+  sudo mknod /dev/sdc1 b 8 33
+  sudo chown root:disk /dev/sdc /dev/sdc1
+  sudo chmod 660 /dev/sdc /dev/sdc1
+  ls -l /dev/sdc*
+  #+end_src
+
+  Then the original verification works:
+
+  #+begin_src bash
+  sudo blockdev --getsize64 /dev/sdc        # ~15.6e9, not 4040732672
+  ISO=manjaro-xfce-26.1.0-260812-linux71.isostat -c '%s  %n' "$ISO"
+  #+end_src
+
+  And to actually write it this time (device node must exist — verify with =ls -l /dev/sdc= *before* running dd):
+
+  #+begin_src bash
+  sudo dd if="$ISO" of=/dev/sdc bs=4M oflag=direct status=progress conv=fsync
+  sync
+  sudo cmp -n "$(stat -c %s "$ISO")" "$ISO" /dev/sdc && echo MATCH
+  #+end_src
+
+  The =cmp= check is your safety net: with a real block node it reads the stick back; if you ever point it at a file again, =MATCH= means nothing got written.
+:END:

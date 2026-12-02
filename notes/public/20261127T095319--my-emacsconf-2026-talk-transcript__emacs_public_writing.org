@@ -1,0 +1,412 @@
+#+title:      My emacsconf 2026 talk transcript
+#+date:       [2026-11-27 Fri 09:53]
+#+filetags:   :emacs:public:writing:
+#+identifier: 20261127T095319
+
+Hello, my name is George Jones.
+I'm going to be talking to you about planning
+with Emacs and other things.
+So this is a picture of me hiking in northern
+Sweden in July.
+It's very pretty up there.
+If you're looking for a very pretty place to go,
+I recommend it.
+Before I go any further, I just need to make a
+shout out to the people who have made Emacs
+possible.
+All these people have made things and life would
+not be possible without the various
+contributions, so it takes a village.
+Just briefly, like I said, I am retired.
+I did a lot of programming in my career.
+I did cybersecurity towards the end, and I do a
+fair bit of backpacking these days.
+I'm going to go briefly through some history.
+I've got a section at the end with links.
+I'm not going to go through it, but if you want
+to read more about the history and stuff, it's
+there.
+Okay, as we all know, Emacs born around 1976.
+MIT, Stallman, Steele.
+78, my brother went to Carnegie Mellon.
+Steele moved to CMU, so they were running, he was
+running in the circles where Emacs was growing.
+My first memory of Emacs was a large pile of
+green bar printouts that my brother brought home.
+In my high school, we had modems and terminals,
+which were used by some of my friends to dial up
+to the Ohio State DEC20, which was the only
+computer in Columbus able to run Emacs in those
+days.
+In the 7980-81 timeframe, I was apparently using
+Emacs at least some, enough so that when I got to
+my first intern job at a shop that used Multics,
+I very quickly gravitated towards the Multics
+Emacs, which was the first Emacs to use Lisp as
+its extension language.
+And it's also, as far as I know, the only Emacs
+who has its source code comments in Yiddish and
+Latin.
+Okay, my first job after college was at
+CompuServe.
+My brother had interned there and brought FINE
+with him from Carnegie Mellon.
+FINE was a DEC10 implementation of Emacs.
+Stands for FINE is not Emacs.
+Not to be confused with EIN.
+EIN is not Emacs.
+Not to be confused with GNU.
+GNU is not UNIX.
+Acronyms were popular then.
+I was hired by a guy named Wilhite.
+You may know him for this little file format
+named GIF.
+I was two doors down when he was demoing it to
+the executives and stuff.
+And then Steve and I hacked together on the
+MicroEmacs sources.
+I ported to the Amiga and posted to NetSources.
+And that's kind of how it got out to the world.
+We're not going to do the extra credit.
+Common era Emacs, right?
+GNU.
+Been using that mostly since 1987 to present.
+Just one more historical aside for a very brief
+period, I ran the GNU to news email gateway.
+And since the Org Mode has come out, it's been
+sort of my life in plain text as I'm sure many of
+you are as well.
+So from here,
+We're going to look at some pictures of large
+quadrupeds.
+Here is a herd of reindeer I saw while I was in
+northern Sweden.
+I was lost when I took this picture.
+I didn't know I was lost yet, but I was.
+Here's a cute deer that I saw in southern
+Virginia earlier this year staring at me.
+I stared at him.
+He walked off.
+And of course, this being an Emacs conference, we
+have our favorite large quadruped.
+Now, you may be asking, as I am, what do large
+quadrupeds have to do with Emacs and playing?
+Well, I'm asking myself a lot of tangentially
+related questions.
+I find myself off the grid a lot.
+I find myself retired not sitting at a keyboard
+all day.
+I'm finding myself using paper a lot for planning
+and sort of keeping the phone off.
+And I'm just doing a lot of thinking.
+This is really where this came from.
+I'm just doing a lot of thinking about where,
+when, how, and why I use Emacs.
+My hope is that you may ask the same questions
+and you may find this and the demos that I'll do
+in a few minutes useful.
+Okay, if all you're looking for here is things
+that you can steal and use in your own Emacs
+config, this is the part of the talk for you.
+Right now, I'm going to go through sort of two
+sections.
+One, I'm just going to describe the file
+structures that I use, the various files that I
+use, and two, I'm going to get into the demos.
+So this is to give you context.
+As with most people, I have, you know, sort of an
+Emacs setup.
+Mine's Orgified, stolen from Satya a long time
+ago.
+I've been dumping stuff in my Emacs list
+directory forever.
+I have a somewhat unique setup using stow where I
+create git repos for my various things.
+And so, for instance, my .emacs file is going to
+get symlinked up to
+For context, my main Denote directory is in Notes.
+In the process of starting to learn Denote, I
+created sort of my own silo thing, and it looks
+like there's now a project.
+There's a downloadable thing on Melpa called
+Denote Solo, which does, I think, what I was
+suggesting.
+Okay, so about my planning.
+It's always a work in progress.
+I think the way I plan has changed as I was
+preparing these demos.
+There's cruft here.
+You can tell me about it.
+It also sort of accretes Larry Wall's famous
+saying, there's more than one way to do it.
+He was the creator of Perl, and Perl does things
+seven ways.
+There are git repos at the end, so you can pull
+this stuff.
+I'm going to go through these things roughly in
+chronological order in which I use them.
+And everything comes together in Org Agenda.
+Okay, so this is about the time Org came out.
+I started putting things in separate planning
+files and in the process of creating this demo, I
+think I'm actually moving back here.
+Just to give you an idea.
+Oh, yeah, I need to tell you sort of how I think
+about things.
+I tend to do all my deep thinking early and block
+as many interrupts as I can.
+Middle of the day, I might, you know, use a web
+browser, allow some interrupts, but, you know, do
+things that require some focus.
+Late in the day, I'm calling customer service
+people or, you know, or letting, you know,
+letting Twitter or something interrupt me all day
+long.
+So just so you can see what one of my project
+files looks like, here's the template that I use
+when I create a new one.
+Actually, we need to go here.
+And so most of the stuff actually just goes in
+the planning.
+Sometimes there's background, backlog, that sort
+of thing.
+And here's one I created actually today.
+I've got some issues with foundation water around
+my foundation.
+So that.
+So, you know, here's one that I created today.
+I've got some planning stuff, I've got some
+action items, and we'll see this guy in the
+agenda a little bit later.
+About two years ago, I decided that it was a good
+idea to just capture all my new todo's into a
+tree structure directory, not into the project
+files.
+And so they look like this.
+And this is what I'm doing today.
+So, you know, this day I captured a bunch of
+things for the talks and they're all done.
+Last year, I've been playing a little bit with a
+way to capture
+I'm thinking this is too heavyweight, but again,
+it's a way of structuring the day and planning
+things.
+I think this is going to move into Org Agenda.
+But here's one such day that was captured.
+So I have a capture template that'll do
+everything from the date down.
+And you know so again I will have my offline
+stuff right I will I will allocate um you know
+review do a daily review check the account make
+sure I check the calendar the email and all that
+and then then put things into the schedule uh
+then I might have some things that require a
+little bit of thought
+I have some custom to do template things.
+You're seeing one of them here in the
+You see one of them here in the info.
+And yeah, you'll see those.
+All right.
+And this is where we finally get to the actual
+demos.
+Yes, I'm done with my intro stuff.
+Right.
+So, capture templates.
+First, let's capture a new denote thing about...
+We'll write something about Star Trek.
+We're going to call it a planning note and plan
+to watch.
+Okay, now I've got a note.
+Now I'm going to capture this note into my diary
+thing that I was just telling you about my daily
+capture.
+That just gets captured there and watch next
+episode.
+Okay, now that's in my diary for today.
+And then I can add schedules to it or whatever I
+want.
+Now it's scheduled for today.
+Great.
+Okay, so that's capturing a denote item.
+That's capturing, putting it in my diary.
+We're already doing Star Trek, so let's just go
+back to the one we had.
+Let's just say I captured a new one.
+Okay, I'm going to ask the AIs what I should
+watch now.
+Queering OpenRouter.
+OpenRouter is thinking about what Star Trek I
+should watch.
+And it's telling me all the things I can watch in
+Star Trek, and I'll come back to this.
+But I do a lot of this style interaction in
+notes, you know, questions, follow-up questions,
+just having somebody, almost like having somebody
+to talk to over your shoulder.
+I capture, yeah, I've already showed you the 26,
+the capturing to the daily planning thing.
+I capture templates for blogging.
+I was trying to log my paper stuff that way.
+Okay, denote real quick.
+If you're new to denote, the denote files have a
+date stamp, the title, and a bunch of tags.
+So I tag all my AI things with chat so that I
+know that they're chats.
+Writing things, sometimes I blog with that.
+Tagging is, of course, its own thing.
+Carl Voigt has done a very thorough job of saying
+how you should tag.
+I recommend you read his stuff.
+Denote DURAD.
+Yeah, that's the main thing, my main interface
+into DURAD.
+So let's just find everything about talks.
+Right, here's all the notes that I've done about
+talks either in the title or in the tags.
+And let's go back to the Star Trek thing and
+let's insert a link to something about a talk.
+We're going to insert a link into the Star Trek
+thing about doing AV for the EmacsConfTalk
+because, well, we can.
+Doesn't make sense, but that's just the way you
+do it.
+And then you can go over to, you know, the AV,
+how you do AV for EmacsConfTalk.
+Okay, and yeah, we're doing fine on time here.
+I'm thinking that the...
+The agenda is actually, I'm going to move all
+this daily planning stuff into the agenda.
+I'm just going to give you two quick demos of the
+agenda because this is really sort of the nerve
+center of how I use planning in Emacs.
+So again, I've got this, you know, problem with
+my foundation.
+I've got this thing here and I'm going to just do
+the agenda on this file.
+So I'm going to do control C, A. I'm going to
+restrict it to this buffer and then run the
+agenda.
+And this has got to get smaller.
+All right.
+So here's some things that I've done this week.
+Here's some things that I'm going to do this week.
+I said I was going to check the budget.
+I don't want to because it's going to be
+expensive.
+So that got put off a couple of days.
+Let's go back and just type a B and go back and
+see what I did last week.
+Did some things.
+Cool.
+Let's go back.
+Right, go here.
+We're going to take a quick look at my daily plan
+thing.
+We'll run the agenda on this.
+Right, and here's some agenda things for today
+and last week.
+And it's about time for me to wrap this up.
+Ah, sorry about that.
+Yes, this is sometimes when you use xy keys, it
+gets messed up.
+All right, so that's the agenda.
+All right, so where does this leave us?
+Actually, where does it leave me?
+I'm just going to go through the answers for
+myself here.
+And your answers, of course, may be different.
+What's the goal?
+Very often for me the truth is I'm just
+interested in yak shaving and playing with Emacs
+and Shiny objects.
+Sometimes I actually have to plan things like
+when I was planning my trip to Sweden.
+Sometimes the goal is actually to convince
+yourself that you're getting things done or that
+you're planning efficiently when really you're
+just yak shaving.
+Yeah, and sometimes you actually do need to get
+things done like getting my planning done.
+And for me, currently one of the major goals is
+avoiding distractions.
+And there's a bunch of ways I'm doing that,
+turning the phone off and such.
+What tools am I using in Emacs?
+We just saw that Org Mode, Agenda, Denote,
+Templates.
+They all work very, very well.
+Outside of Emacs, you know, the reality is
+sometimes I just do nothing.
+I just do things.
+Quite often lately, I'm journaling on my paper
+journal.
+And, you know, sometimes these things make it
+into Emacs and sometimes they don't.
+Once in a while, I'll just tag things in my email
+box.
+As I've mentioned, I'm currently on a pretty
+heavy no phone kick, just trying to get the phone
+out of my life because it's mainly a distraction
+machine.
+And web tools, again, I'm leaning towards local.
+All right, there's a bunch of human realities.
+You know, there is life, there are people, the
+world happens, you know, and things like that
+happen.
+If you're still working, your boss is going to
+set deadlines for you.
+Turns out, sometime, you know, after a little
+time passes, you might find yourself retiring
+like I did, and then you figure out, okay, now
+what's going on?
+Discipline, right?
+No amount of tooling is going to help if you lack
+discipline.
+That's probably one of my main problems.
+Memory, you know, at some point you start
+forgetting things.
+The muscle memory kicks in.
+But there's just a huge amount of commands and
+things to remember in Emacs.
+I got repetitive stress injury.
+Fortunately, Zali's fly keys helped me with that.
+The ergonomic keyboards that I'm using now help a
+lot with that.
+But in the irony department, now that I'm writing
+a lot more with a pen and paper, I'm starting to
+get actually writer's crap.
+You can't win.
+Who am I planning for today?
+It's mostly myself, my family, my friends.
+Obviously, if you're still working or at school,
+it's going to be that.
+I've alluded to this several times, but really
+I'm...
+I try and maintain, you know, use the early part
+of the day to plan when I have my best focus.
+Mid to late morning, you know, start doing some
+things.
+Later in the day, you know, if I have to call
+customer service people or something, then that
+gets done.
+Where am I planning?
+Northern Sweden above the Arctic Circle with a
+notebook.
+At the computer, obviously in Emacs.
+How am I planning?
+Well, that's just kind of what I just went over
+the whole talk.
+There is some extra credit stuff here.
+I've written a bunch of blog stuff.
+A lot of things have happened.
+If you're interested, you can go read them.
+The story with Wilhite and GIF and MicroEmacs was
+kind of important to me.
+And lastly, let's, you know, if you want to get a
+hold of me, you can do it this way.
+Let's see.
+Right.
+You want to get my stuff, you can get it this way.
+And at this point I'll take questions.
+
+

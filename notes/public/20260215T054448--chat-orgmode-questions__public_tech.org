@@ -8,22 +8,6 @@
 * Open pictures in org mode
 In org mode when I have the cursor sitting on a link to a picture, org-return splits the screen and opens the picture in the lower part of the screen.  I then have to delete-other-windows to make it fullscreen.  How do I make it default to opening in full screen
 
-#+begin_reasoning
-**Configuring Image Opening**
-
-I'm currently exploring Org mode's capabilities to achieve full-screen image viewing on `RET` press for image links. My focus is on ensuring the image occupies the entire frame, bypassing the default window split behavior.
-
-**Refining Image Viewing**
-
-I'm investigating how Org mode handles link opening, specifically the `org-link-frame-setup` variable. My goal is to alter the default behavior so that pressing `RET` on an image link opens it in the current window, rather than splitting it.
-
-**Testing Full Screen Options**
-
-I'm now focusing on the specific "full screen" aspect, distinguishing between opening in the current window and truly closing other windows. I'm evaluating if a custom function or advice is needed to achieve the latter, beyond simply overriding `org-link-frame-setup` with `find-file`.
-
-
-#+end_reasoning
-
 To stop Org mode from splitting the window and instead open file links (including images) in the *current window*, set =file= in =org-link-frame-setup= to =find-file=:
 
 #+begin_src elisp
@@ -820,14 +804,6 @@ Other options:
 The =#+STARTUP:= keyword in individual files will override this default.
 * What is follow mode in emacs org mode agenda
 
-#+begin_reasoning
-**Exploring Org Agenda's Follow Mode**
-
-I'm currently investigating the intricacies of `org-agenda-follow-mode` within Emacs Org agenda. My focus is on understanding its functionality and how it integrates with my existing workflow to streamline agenda management.
-
-
-#+end_reasoning
-
 **Follow Mode* (=org-agenda-follow-mode=) automatically displays the original Org file entry in another window as you move point (cursor) up and down through the agenda list. 
 
 *** Key Features:
@@ -845,26 +821,10 @@ If you prefer follow mode to open entries in an indirect buffer (so it doesn't m
 *** Update key in org agenda?
 In org agenda mode, how do you update the agenda (e.g. reflect it in the agenda if a TODO has been completed in one of the agenda files ).  I seem to recall there being a single key?
 
-#+begin_reasoning
-**Refreshing Org Agenda Now**
-
-I'm focusing on the precise keybinding to trigger an Org Agenda refresh. It seems like a fundamental operation for keeping my task view current after modifying source files.
-
-
-#+end_reasoning
-
 Press *=r=* (or *=g=*) in the agenda buffer.
 
 This runs =org-agenda-redo=, which re-reads all your agenda files and updates the display.
 * What is the thing in denote filenames that allows you to sort them
-
-#+begin_reasoning
-**Exploring Denote File Names**
-
-I'm currently investigating the specific element within Denote filenames that facilitates chronological sorting. My focus is on identifying this mechanism to understand its implementation and implications for file organization within the system.
-
-
-#+end_reasoning
 
 The thing that allows sorting in Denote filenames is the *Identifier* (or timestamp).
 
@@ -881,14 +841,6 @@ Because it uses big-endian date order (Year $\rightarrow$ Month $\rightarrow$ Da
 
 **** 
 what goes between the "--" and how is it used
-
-#+begin_reasoning
-**Exploring Denote Filename Structure**
-
-I'm currently examining the components that follow the `--` delimiter in Denote filenames. My focus is on understanding their purpose and how they contribute to the organizational logic within the system.
-
-
-#+end_reasoning
 
 Between the =--= (double hyphen) and the =__= (double underscore) goes the *Slug* (the readable title of the note).
 
@@ -909,18 +861,6 @@ Between the =--= (double hyphen) and the =__= (double underscore) goes the *Slug
 4. *URL/FS Friendly:* Denote converts spaces to hyphens and strips special characters to make titles safe for all file systems and URLs.
 
 **** Tell me about denote signatures.  I think I want to order a few files, likely in dired
-
-#+begin_reasoning
-**Exploring Denote Signatures**
-
-I'm currently deep in understanding how Denote's signature system functions and how to leverage it for file ordering, especially within the dired environment. My focus is on practical implementation and demonstrating its utility.
-
-**Investigating Signature Mechanics**
-
-I'm now focusing on the exact placement and implications of Denote's signature component. Specifically, I'm examining how the `==SIGNATURE` string directly influences dired's sorting behavior, particularly when multiple files share similar timestamps or when signatures are intended for manual sequencing.
-
-
-#+end_reasoning
 
 In Denote, a *Signature* is an optional string added to a filename used for *sequential ordering*, *hierarchical structuring*, or creating Luhmann-style /Folgezettel/ (e.g., =1=, =1a=, =1a1=, =1b=).
 
@@ -971,18 +911,6 @@ If you want files to display in a fixed order in Dired regardless of when they w
 
 ***** Won't the dates dictate the sorting?
 
-#+begin_reasoning
-**Analyzing Date's Influence**
-
-I'm currently processing how the timestamp prefix in Denote filenames might influence sorting. My recent focus is on understanding the implications for organizing entries, ensuring chronological integrity is maintained and exploring potential conflicts or advantages with other sorting criteria.
-
-**Clarifying Sort Order**
-
-My analysis revealed a nuance: standard alphabetical sorting prioritizes the leading timestamp, not the signature, unless `denote-sort-dired` is employed. I am now focusing on how the signature becomes relevant for ordering, especially when timestamps are identical or when using Denote's specialized sorting function.
-
-
-#+end_reasoning
-
 **Yes, absolutely.* You caught a key detail: in default Dired (or standard file managers), sorting is alphabetical from left to right, so the *timestamp always wins*. 
 
 If you create Note A on Monday (=20260210...==2=) and Note B on Tuesday (=20260211...==1=), default Dired will put Note A first because =20260210= comes before =20260211=, ignoring your signatures ===2= and ===1=.
@@ -1007,3 +935,273 @@ If you are creating a sequence of related notes around the same time, their time
 
 **** Option 3: Manual Timestamp Adjustment (If necessary)
 When renaming an existing file with =M-x denote-rename-file=, Denote allows you to edit the identifier/timestamp if you strictly want default Dired to order them chronologically to match your sequence.
+* PROMPT How do I use an .ics file with org mode
+:LOGBOOK:
+- State "PROMPT"     from              [2026-11-27 Fri 13:46] \\
+  I have an org mode file, https://media.emacsconf.org/2026/emacsconf.ics, for emacsconf.  How do I use it with orgmode? 
+
+  Response from: deepseek/deepseek-v4.1-flash-1017
+
+  Org has no built-in ICS *importer* — =ox-icalendar= only exports Org → ICS. So you pick one of these:
+
+  ** View it (no editing)
+  Install =calfw= from MELPA, then:
+
+  #+begin_src elisp
+  (require 'calfw-ical)
+  (calfw-ical "https://media.emacsconf.org/2026/emacsconf.ics")
+  #+end_src
+
+  or interactively =M-x calfw-ical-open-url=. Read-only calendar view.
+
+  ** Convert it to Org (so it's in your agenda)
+  Use an external converter, then add the result to =org-agenda-files=.
+
+  *AWK converter* (no deps):
+  #+begin_src sh
+  curl -fsSLo /tmp/ical2org.awk https://raw.githubusercontent.com/mschmitt/ical2org/master/ical2org.awk
+  curl -fsSL https://media.emacsconf.org/2026/emacsconf.ics | awk -f /tmp/ical2org.awk > ~/org/emacsconf2026.org
+  #+end_src
+  (repos vary; the widely used one is Eric S Fraga / Dirk Olmes' =ical2org.awk=, and there are Python equivalents like =ical2org.py=.)
+
+  Then:
+  #+begin_src elisp
+  (add-to-list 'org-agenda-files "~/org/emacsconf2026.org")
+  #+end_src
+
+  ** Built-in =icalendar.el= (diary, not Org)
+  #+begin_src elisp
+  (icalendar-import-file "/path/to/emacsconf.ics" "~/diary")
+  #+end_src
+  Produces diary-format entries; =org-agenda= can read them via =org-agenda-include-diary= / =diary-file=, but it's clunkier than real Org headings.
+
+  *Recommendation:* for EmacsConf, =calfw-ical= is the fastest way to just see the schedule; if you want the talks as agenda entries, run =ical2org.awk= once and point =org-agenda-files= at the output.
+:END:
+* PROMPT Tell me about schedule items in org atenda
+:LOGBOOK:
+- State "PROMPT"     from              [2026-11-28 Sat 04:38] \\
+  I have items in my org mode schedule.org such as:
+
+  *** 2026-11-28 Saturday
+  **** no range, just hours
+          <2026-11-28 04:00-04:00>
+  **** range, dates
+          <2026-11-28 04:00>--<2026-11-28 04:00>
+
+  Tell me how those can be used in the agenda, how they will show up.
+
+  Response from: deepseek/deepseek-v4.1-flash-1017
+
+  ** What you have
+
+  A plain *active timestamp range* in the body of an entry:
+
+  #+begin_src org
+  **** range, dates
+       <2026-11-28 04:00>--<2026-11-28 04:00>
+  #+end_src
+
+  Angle brackets = active (agenda-visible). Square brackets would be inactive and would /not/ show in the agenda. The =*** 2026-11-28 Saturday= headline is just a heading; it only appears in the agenda if /it/ carries a timestamp. The child with the timestamp is the entry that gets listed.
+
+  ** Making it show up
+
+  1. The file must be in =org-agenda-files= (e.g. =(add-to-list 'org-agenda-files "~/schedule.org")=), or included via =C-c [=.
+  2. Generate an agenda: =C-c a a= (day/week view), or =C-c a L= (timeline view, best for time ranges).
+
+  ** How it displays
+
+  - *Day/week agenda (=C-c a a=)*: The entry appears on 2026-11-28 under the heading text =range, dates=, placed at its start time (04:00) in the time grid. A range is shown as a block from start to end time.
+  - *Timeline (=C-c a L=)*: shows the block positioned on the clock from 04:00 to 04:00.
+  - *Multi-day ranges* (e.g. =<2026-11-27>--<2026-11-29>=): the entry is listed on *each day* of the range.
+  - *Zero-length range*: =<04:00>--<04:00>= has no duration, so it will effectively be a point at 04:00 — you won't see a block. If you want a single instant, just use a point timestamp =<2026-11-28 04:00>=. If you want a real block, give it an end time later than the start.
+
+  ** Important distinction
+
+  These are just *timestamped entries*, not tasks. They are not =SCHEDULED:=/=DEADLINE:= items, so:
+  - They won't appear in =C-c a t= (TODO list) or in the agenda's "Scheduled/Deadline" lines.
+  - They /do/ appear in the day/week and timeline agenda views because they are active timestamps.
+  - To make it a task that Org tracks, use =SCHEDULED: <...>= or =DEADLINE: <...>= under a TODO heading.
+
+  So: keep them as-is if you want a lightweight date/time log; they'll show up as time blocks (or points) on the days they cover.
+:END:
+** How to use scheduled for recurring time blocks
+I have some things that I want do on a recurring basis, most/all days.  For instance, first time I sit down at the computer I want to spend 30 minutes planning the day, but the time I sit down and start varies.   How can I express this ?using schdules?, ?maybe just have a repeating daily TODO for something like "Schedule Today's Time Blocks" and use simple single day/time-range schedule items? 
+
+Response from: deepseek/deepseek-v4.1-flash-1017
+
+**Yes — your instinct is right. Separate the /recurring intention/ from the /actual time block/.* Org timestamps are clock-based; there is no "first sit-down at the computer" trigger. So you handle the variable start time by /not/ giving the recurring task a fixed hour, and by using the plan task to generate the real blocks.
+
+*1. The recurring "plan the day" task*
+#+begin_src org
+ * TODO Plan today's time blocks
+  SCHEDULED: <2026-11-28 Sat .+1d>
+  :PROPERTIES:
+  :STYLE: habit
+  :Effort: 0:30
+  :END:
+#+end_src
+- =.+1d= = repeats daily, next occurrence computed from when you /complete/ it. Skip a day and it doesn't pile up; the next one lands the day after you last ticked it. That's the right repeater for "most/all days, whenever I get to it."
+- Leaving the *time off* the timestamp matters: it appears in the agenda under the day's "Scheduled" line with no clock time, so it doesn't nag at an arbitrary hour like 04:00.
+- =:STYLE: habit= (needs =(require 'org-habit)=) gives you the consistency graph — good for "most days" tracking.
+"- =:Effort: 0:30= marks it as a 30-minute job.
+
+*2. The actual blocks* — when you sit down, write point timestamps or ranges for that day:
+#+begin_src org
+ * 2026-11-28 Saturday
+ ** Email triage
+   <2026-11-28 09:00-09:30>
+ ** Deep work
+   <2026-11-28 09:30-12:00>
+#+end_src
+These show as blocks in =C-c a a= (day/week grid) and =C-c a L= (timeline).
+
+*Repeater cheat-sheet*
+| Repeater | Next date computed from       | Best for                    |
+|----------+-------------------------------+-----------------------------|
+| =+1d=    | original date (fixed cadence) | strict "every N days"       |
+| =++1d=   | the last scheduled date       | skip-tolerant but anchored  |
+| =.+1d=   | the completion date           | "every day-ish, whenever" ✓ |
+
+*Alternatives worth knowing*
+- A plain non-TODO repeating timestamp in the body — =<2026-11-28 Sat +1d>= — shows each day in the agenda with no state or completion tracking. Use if you just want a reminder line, not a task.
+- =org-clock=: clock in when you actually start; records /when/ it happened without pretending there's a schedule.
+- Diary sexp like =%%(diary-cyclic 1 1 1 2026)= does the same "appears every day" trick, but habits are the idiomatic modern route.
+- Strict =+1d= with a time is what you want for genuinely fixed appointments — not this.
+
+*Pitfall:* don't try to make one entry serve as both the plan and the time-blocked result, and don't put a fixed hour on the plan task expecting "whenever." Keep the flexible recurring TODO and the concrete single-day blocks separate — exactly the two-step you proposed.
+*** Tell me about org timeline
+
+Your earlier result:
+
+=C-c a L= (timeline)
+
+does not exist (at least in my mostly default bindings)
+
+Response from: deepseek/deepseek-v4.1-flash-1017
+
+You're right — my mistake. The /timeline/ was bound to =L= in the agenda dispatcher only in older Org; it's been deprecated/obsolete since Org 9.2 and is gone (or at least not in the default dispatcher) in current versions. =M-x org-timeline= is likewise obsolete.
+
+What it /was/: a per-*file/ chronological view — it took the current buffer's file, sorted its timestamped entries by date/time, and drew a graphical time axis in the left margin with entries positioned against it. Limitations that made it redundant:
+- It only ever looked at the current buffer's file, never your =org-agenda-files=.
+- It predated the agenda's time grid and didn't coexist well with repeaters, ranges, or the agenda machinery generally.
+
+*What to use instead for your time blocks*
+- =C-c a a= — day/week agenda with the time grid. This is the modern replacement for what you wanted: your =<04:00-05:30>= ranges show as blocks in the grid, and you can toggle =v d= (day) / =v w= (week) / =v m= (month). Customize =org-agenda-time-grid= if you want the axis to start/end at different hours (default grid starts at 8:00 and ends at 20:00 — worth knowing if your 04:00 blocks look absent).
+- =C-c C-x C-r= inside the agenda (clock report) for "what did I actually spend time on," if you clock in.
+- If you want a chronological /listing/ (no grid) of one file, just open it and use =M-x org-occur= or a sparse tree (=C-c /=) — no timeline needed.
+
+For your plan-the-day workflow, the day agenda grid is the whole answer; the timeline wouldn't have added anything the grid doesn't already do.
+* PROMPT how do I include image with a caption in org mode
+
+Response from: deepseek/deepseek-v4.1-flash-1017
+
+Use =#+CAPTION:= on the line directly above the image link:
+
+#+begin_src org
+#+CAPTION: A lovely diagram
+[[file:./images/diagram.png]]
+#+end_src
+
+That's it. The caption is used when exporting (HTML, LaTeX, etc.) and displayed in the Org buffer if =org-links-with-captions= rendering is on.
+
+A few useful variants:
+
+- *Short + long caption* (short goes into lists of figures):
+  #+begin_src org
+  #+CAPTION[Fig 1]: A much longer description of the diagram
+  [[file:diagram.png]]
+  #+end_src
+
+- *Named image* for cross-referencing in LaTeX/HTML:
+  #+begin_src org
+  #+NAME: fig-diagram
+  #+CAPTION: A lovely diagram
+  [[file:diagram.png]]
+  #+end_src
+
+- *Resize on export* with an attr line between caption and link:
+  #+begin_src org
+  #+CAPTION: A lovely diagram
+  #+ATTR_HTML: :width 400px :alt "diagram"
+  [[file:diagram.png]]
+  #+end_src
+
+The blank line between the caption and the link is *not* required — they must be adjacent, but no blank line in between.
+* PROMPT Moving items within org tree structured diary entries
+:LOGBOOK:
+- State "PROMPT"     from              [2026-12-02 Wed 07:43] \\
+  I want a way to quickly moved items in my tree-structured org mode diary to the date for which they currently have the active timestamp,
+  e.g. I want something that will move the "Donate..." entry from 2026-12-01 to 2026-12-02.   What are some options and key-bindings?
+
+  ** 2026-12 December
+  *** 2026-12-01 Tuesday
+  **** TODO [#C] Donate more to Reason, renew subscription             :dic:
+  SCHEDULED: <2026-12-02 Wed>
+  [2026-12-01 Tue 19:18]
+  Move form cherry to dan as main machine
+  *** 2026-12-02 Wednesday
+  **** IN-PROGRESS [#A] Move form cherry to dan as main machine
+
+  Response from: deepseek/deepseek-v4.1-flash-1017
+
+  The clean way is a small custom command that (1) grabs the active timestamp from the entry, (2) jumps to (or creates) the matching =org-datetree= date heading, and (3) refiles the subtree there with =org-refile=. Everything else (=C-c C-w= by hand, cut/paste) works but is slower.
+
+  ** Option 1 — Custom command + keybinding (recommended)
+
+  #+begin_src elisp
+  (defun my/org-refile-to-timestamp-date ()
+    "Refile the current entry to the date heading of its active timestamp."
+    (interactive)
+    (let* ((file (buffer-file-name))
+           (ts (save-excursion
+                 (org-back-to-heading t)
+                 (and (re-search-forward
+                       org-ts-regexp
+                       (save-excursion (org-end-of-subtree t) (point))
+                       t)
+                      (match-string 0))))
+           pos)
+      (unless ts
+        (user-error "No active timestamp in this entry"))
+      (let ((date (calendar-gregorian-from-absolute
+                   (org-time-string-to-absolute ts))))
+        (save-excursion
+          (save-restriction
+            (widen)
+            (goto-char (point-min))
+            (org-datetree-find-date-create date)   ; creates headings if needed
+            (setq pos (copy-marker (point))))))
+      (org-refile nil nil (list nil file nil pos))))
+
+  (with-eval-after-load 'org
+    (define-key org-mode-map (kbd "C-c D") #'my/org-refile-to-timestamp-date))
+  #+end_src
+
+  #+RESULTS:
+  : my/org-refile-to-timestamp-date
+
+  It uses =org-datetree-find-date-create=, whose defaults (=%Y=, =%Y-%m %B=, =%Y-%m-%d %A=) match exactly the tree shape in your example (=** 2026-12 December= / =*** 2026-12-02 Wednesday=). So placing point anywhere in the =Donate...= entry and hitting =C-c D= moves it to the 2026-12-02 heading, creating the month/day headings if they don't yet exist.
+
+  ** Option 2 — Stock =org-refile= (=C-c C-w=)
+
+  Make date headings refile targets and drill down with completion:
+
+  #+begin_src elisp
+  (setq org-refile-targets '((nil :maxlevel . 4))
+        org-refile-use-outline-path 'file
+        org-outline-path-complete-in-steps t)
+  #+end_src
+
+  Then =C-c C-w=, type =2026-12-02=, hit RET. Works fine for a single move, but the completion list gets unwieldy once your diary spans many dates — this is why the command above is nicer.
+
+  ** Option 3 — Manual =org-datetree= + cut/paste
+
+  =M-x org-datetree-find-date-create= (it prompts for a date), then =C-c C-x C-w= / =C-c C-x C-y= (=org-cut-subtree= / =org-paste-subtree=). Two-step and error-prone; only useful if you want to eyeball the target before moving.
+
+  ** Other notes
+
+  - The timestamp is left untouched by =org-refile=, which is usually what you want.
+  - If you have several entries to move at once, mark them in the agenda and use =B r= (=org-agenda-bulk-action= → refile) — but you still pick a single target, so for date-by-timestamp moves the custom command is the better fit.
+  - If your timestamps are sometimes inactive (=[...]=), swap =org-ts-regexp= for =org-ts-regexp-both= in the function.
+  - Bind the command to something memorable — =C-c D= for "date" is a common choice, but any free =C-c <letter>= works.
+:END:

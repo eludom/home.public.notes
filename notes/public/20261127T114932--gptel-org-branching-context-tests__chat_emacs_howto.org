@@ -1,0 +1,53 @@
+#+title:      gptel-org-branching-context tests
+#+date:       [2026-11-27 Fri 11:49]
+#+filetags:   :chat:emacs:howto:
+#+identifier: 20261127T114932
+
+* Heading 1
+heading 1 text
+* Heading 2
+heading 2 text
+
+** Heading 2.1
+heading 2.1 text
+** Heading 2.2
+heading 2.2 text
+
+Show me all the text that was sent to you:
+
+
+
+* C-x g my/gptel-send-with-context, gptel-org-branching-context t
+
+Only sends up the current org heirarchy
+Response from: deepseek/deepseek-v4.1-flash-1017
+
+#+begin_src text
+* Heading 2
+heading 2 text
+
+** Heading 2.2
+heading 2.2 text
+
+Show me all the text that was sent to you:
+#+end_src
+
+* C-x G my/gptel-send-no-context, gptel-org-branching-context nil
+
+Sends all text in buffer prior to point
+
+Response from: deepseek/deepseek-v4.1-flash-1017
+
+#+begin_src text
+* Heading 1
+heading 1 text
+* Heading 2
+heading 2 text
+
+** Heading 2.1
+heading 2.1 text
+** Heading 2.2
+heading 2.2 text
+
+Show me all the text that was sent to you:
+#+end_src
