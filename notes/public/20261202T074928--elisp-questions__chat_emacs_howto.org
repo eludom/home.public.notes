@@ -1,0 +1,77 @@
+#+title:      Elisp questions
+#+date:       [2026-12-02 Wed 07:49]
+#+filetags:   :chat:emacs:howto:
+#+identifier: 20261202T074928
+
+[[file:~/notes/public/20261125T082214--emacs-ai-questions__chat_emacs_howto.org]]
+
+* PROMPT Let vs Let*
+:LOGBOOK:
+- State "PROMPT"     from              [2026-12-02 Wed 07:50] \\
+  What is the difference between let* and let in the code below and why are they used?
+
+    #+begin_example elisp 
+    (defun my/org-refile-to-timestamp-date ()
+      "Refile the current entry to the date heading of its active timestamp."
+      (interactive)
+      (let* ((file (buffer-file-name))
+             (ts (save-excursion
+                   (org-back-to-heading t)
+                   (and (re-search-forward
+                         org-ts-regexp
+                         (save-excursion (org-end-of-subtree t) (point))
+                         t)
+                        (match-string 0))))
+             pos)
+        (unless ts
+          (user-error "No active timestamp in this entry"))
+        (let ((date (calendar-gregorian-from-absolute
+                     (org-time-string-to-absolute ts))))
+          (save-excursion
+            (save-restriction
+              (widen)
+    #+end_example
+
+
+  Response from: deepseek/deepseek-v4.1-flash-1017
+
+  =let= and =let*= differ in *when the initializer forms are evaluated*.
+
+  - =let= binds all variables “in parallel”: every initializer is evaluated in the surrounding environment, before any of the new bindings exist.
+  - =let*= binds “sequentially”: each initializer can refer to variables bound earlier in the same =let*=.
+
+  Example:
+
+  #+begin_src elisp
+  (let ((a 1)
+        (b (+ a 1)))   ; ERROR / uses outer a, not the new a
+    b)
+
+  (let* ((a 1)
+         (b (+ a 1)))  ; b = 2, sees the new a
+    b)
+  #+end_src
+
+  In your function:
+
+  #+begin_src elisp
+  (let* ((file (buffer-file-name))
+         (ts (save-excursion ...))
+         ...)
+    ...)
+  #+end_src
+
+  =let*= is appropriate because the outer bindings are computed in sequence and later bindings can depend on earlier ones. For example, =ts= is computed from the current Org entry, and later values such as =pos=/=date= may need to use =ts= or =file=. With plain =let=, those later initializers would not see the newly bound =file= or =ts=.
+
+  The inner form:
+
+  #+begin_src elisp
+  (let ((date (calendar-gregorian-from-absolute
+               (org-time-string-to-absolute ts))))
+    ...)
+  #+end_src
+
+  uses plain =let= because it has only one binding. =date=’s initializer uses =ts=, but =ts= comes from the enclosing =let*=, so it is already visible. For a single binding, =let= and =let*= are effectively equivalent.
+
+  So: use =let*= when later initializers depend on earlier bindings; use =let= when bindings are independent or when there is only one binding.
+:END:

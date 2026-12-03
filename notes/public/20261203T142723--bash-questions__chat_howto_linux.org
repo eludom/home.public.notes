@@ -1,0 +1,42 @@
+#+title:      bash questions
+#+date:       [2026-12-03 Thu 14:27]
+#+filetags:   :chat:howto:linux:
+#+identifier: 20261203T142723
+
+* PROMPT Can I make pushd behave like cd -P WRT links
+:LOGBOOK:
+- State "PROMPT"     from              [2026-12-03 Thu 14:28] \\
+  Can I make pushd behave like cd -P WRT links
+
+  Response from: deepseek/deepseek-v4.1-flash-1017
+
+  In bash, no — =pushd= has no =-P=/=-L= flags (only =-n=, =+N=, =-N=). It always behaves logically, like plain =cd=.
+
+  Two workarounds:
+
+  *One-off:* append a re-canonicalization after it:
+  #+begin_src bash
+  pushd "$dir" && cd -P .    # cd -P . rewrites $PWD to the physical path
+  #+end_src
+
+  *Wrapper:*
+  #+begin_src bash
+  pushd() {
+    if [[ ${1-} == -n ]]; then
+      builtin pushd "$@"          # no cd happened, leave PWD alone
+    else
+      builtin pushd "$@" && cd -P .
+    fi
+  }
+  #+end_src
+
+  Note that =cd -P .= only fixes =$PWD= (and =dirs +0=); earlier stack entries retain whatever form they were pushed as. If you also want those canonical, resolve before pushing:
+
+  #+begin_src bash
+  pushd -- "$(cd -P -- "$dir" && pwd)"
+  #+end_src
+
+  In *zsh*, this is a shell option instead of a builtin flag: =setopt CHASE_LINKS= (affects =cd=, and =pushd= follows it).
+:END:
+
+

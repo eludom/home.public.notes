@@ -1,0 +1,195 @@
+#+title:      git questions
+#+date:       [2026-12-03 Thu 14:44]
+#+filetags:   :chat:howto:linux:
+#+identifier: 20261203T144433
+
+* PROMPT How can I git add all .org files here and in subdirs?
+:LOGBOOK:
+- State "PROMPT"     from              [2026-12-03 Thu 14:46] \\
+  How can I git add all .org files here and in subdirs?
+
+  Response from: deepseek/deepseek-v4.1-flash-1017
+
+  #+begin_src 
+  git add '*.org'
+  #+end_src
+
+  Quote it — Git treats =*.org= as a pathspec glob that matches at any depth, so it catches =.org= files in the current dir and all subdirs. Without quotes, the shell would expand it (and usually fail, since bash doesn't recurse by default).
+
+  If you also want to respect =.gitignore= (which =git add= does anyway) but be extra explicit, an equivalent is:
+
+  #+begin_src 
+  git add -- '*.org'
+  #+end_src
+
+  Or, shell-side:
+
+  #+begin_src 
+  find . -name '*.org' -exec git add {} +
+  #+end_src
+:END:
+
+* PROMPT I want to include .pdf and .jpg file in git, what are the downsides and alternatives, files in .git/ getting large?
+:LOGBOOK:
+- State "PROMPT"     from              [2026-12-03 Thu 14:49] \\
+  I want to include .pdf and .jpg file in git, what are the downsides and alternatives, files in .git/ getting large?
+
+  ** Downsides of committing PDFs/JPGs directly
+
+  - *No usable diffs or merges.* Binary blobs can't be line-diffed; conflicts are "pick one side." Review tools can't show changes meaningfully.
+  - *Every revision stores (nearly) a full copy.* Git delta-compresses text well; for compressed formats (PDF, JPEG, PNG) there's little redundant data left to delta, so each commit that touches the file adds roughly a full blob to =.git/=.
+  - *=.git/= grows permanently.* History is append-only. Deleting or overwriting the file later doesn't shrink the repo — the old blobs stay in history until you rewrite it (=git filter-repo=).
+  - *Everyone pays.* Clone/fetch/checkout times grow for all collaborators, even those who never open the file. CI caches and mirrors inherit the cost.
+  - *Host limits.* GitHub: 100 MB hard per-file limit, warns >50 MB, repo ~1 GB "strongly recommended" max.
+  - *Accidental churn.* Exporting the same PDF a few times, or re-saving a JPG at a different quality, silently bloats history.
+
+  *Does =.git/= get large?* Yes — it's roughly =number_of_revisions × file_size= for binaries. Check with:
+
+  #+begin_src sh
+  git count-objects -vH
+  #+end_src
+
+  If each file is added once and never changes, a few MB is fine. The damage comes from re-commits of the same file.
+
+  ** Good alternatives
+
+  | Option                         | Use when                                                                                                                                                                                                                                                            |
+  |--------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+  | *Git LFS*                      | Files are binary, need versioning, and remotes support it (GitHub, GitLab, Bitbucket). Pointers in history, blobs in LFS storage. =git lfs track "*.pdf" "*.jpg"= then commit =.gitattributes=. Costs: extra tooling, storage/bandwidth quotas, not vendor-neutral. |
+  | *Commit once, never overwrite* | Final assets that don't change. Small enough that one copy is acceptable.                                                                                                                                                                                           |
+  | *GitHub/GitLab Releases*       | Built/generated PDFs attached to tags. Keeps repo lean, no LFS quota, but not versioned in working tree.                                                                                                                                                            |
+  | *External storage + manifest*  | S3/GCS/CDN bucket, plus a script + checksum (or a =Makefile= target) that fetches into the working tree. Repo stays tiny. Watch link rot.                                                                                                                           |
+  | *DVC*                          | Large datasets/models with more elaborate                                                                                                                                                                                                                           |
+:END:
+
+** Alternatives?
+
+I have
+
+~/notes/ which mostly has .org file
+
+and
+
+~/notes/Doc which mostly has .PDF
+
+I occasionally want to move the files to a different system.
+The clean way (at least I think so) that I've been using is to just
+put everything into git repos,  push to a common (bare repo for local thigns) and then push/pull
+from another local machine.
+
+The model is simple.   I want something with a simple model that does the same thing.   
+
+Response from: deepseek/deepseek-v4.1-flash-1017
+
+For your case the bloat fear is mostly about /churn/, not about PDFs existing. Two files matter:
+
+*If a PDF/JPG is committed once and never overwritten*, git is fine — one blob = one copy. A few hundred MB of static PDFs in =.git= is normal and harmless. Check:
+
+#+begin_src sh
+git count-objects -vH
+#+end_src
+
+*The damage comes from re-committing the same file* (re-exporting a PDF, re-saving a JPG at different quality). Each overwrite adds ~a full copy to history, permanently.
+
+So the decision tree for your simple model:
+
+1. *PDFs are write-once (you add, rarely replace)* → keep exactly what you do now. Add a discipline: if a PDF changes, save it as a new name (=doc-2026-12.pdf=) rather than overwriting. Same =git push=/=pull= model, no new tooling, =.git= stays small.
+
+2. *PDFs get overwritten in place* → you have two real options:
+   - *Git LFS*: same commands, =git lfs track "*.pdf" "*.jpg"=, commit =.gitattributes=. Caveat: with a /local bare repo/ remote, LFS needs git-lfs installed on both ends and works best over =ssh://= URLs (the SSH transfer agent); plain =file://=/path remotes are fiddly. Test before relying on it. Also costs quota if you ever move to GitHub.
+   - *Keep Doc/ out of git; sync it separately.* Since you only "occasionally move files," the simplest same-model alternative is a one-liner:
+     #+begin_src sh
+     rsync -av --delete ~/notes/Doc/ otherhost:~/notes/Doc/
+     #+end_src
+     Or Syncthing for continuous two-way sync with a dead-simple mental model (no history, but you said you just want to move files). This is arguably the /simplest/ thing that "does the same thing" for the Doc directory — no LFS, no churn accounting.
+
+3. *You need version history of the PDFs themselves* → LFS is the honest answer; accept the extra tooling.
+
+*Recommendation for you:* keep =~/notes/= (org) in git as-is. For =~/notes/Doc/=, if you're not rewriting PDFs, just commit them once and stop worrying — measure with =git count-objects -vH=. If you /do/ rewrite them, =rsync= is the lower-friction answer given your "occasionally move files" usage; LFS only if you specifically want the versioned blobs.
+
+One more thing: deleting a PDF later doesn't shrink =.git=. Only =git filter-repo= does, and that's a rewrite — avoid needing it by not committing churny binaries in the first place.
+
+*** The model
+
+The model is mostly:
+
+In ~/ntoes/
+
+  create org files, they are often edited and changed.   Just treat as normal git files
+
+ in ~/docs
+
+   Add a pdf (say a doctors form), it may get a rename (e.g. turning it into a denote file with timestamps and tags), but that's about the only change for most files
+
+
+ What's the simplest thing to do  
+
+Response from: deepseek/deepseek-v4.1-flash-1017
+
+Your usage is the easy case: /add once, maybe rename/. Renames don't bloat git — a rename reuses the same blob, only the tree entry changes. So there's no churn, and =.git= grows by roughly the size of each PDF, once.
+
+/Simplest thing:/ just commit them. Same repo layout you already have, same push/pull model. No LFS, no rsync, no rules.
+
+#+begin_src sh
+cd ~/docs
+git init          # or use the existing repo
+git add .
+git commit -m "add docs"
+#+end_src
+
+Keep ~/notes/ and ~/docs/ as they are — either one repo or two, doesn't matter at this scale.
+
+Two small habits worth having, because they're free:
+
+- /Don't overwrite a PDF in place./ If a form changes, add =form-2027.pdf= rather than replacing =form.pdf=. That's the only thing that would add a second blob.
+- /Watch single file size./ Anything under ~50 MB is fine forever. If you ever get a giant scan, that one file costs its size in every clone — acceptable once, annoying only if it happens often.
+
+Optional, one line, just tidiness so git never tries to text-diff a PDF:
+
+#+begin_src sh
+echo '*.pdf binary' >> .gitattributes
+#+end_src
+
+Git already detects binaries, so this is cosmetic.
+
+That's it — you're already doing the simplest correct thing
+* PROMPT how can I override an entry in .gitignore oncek
+
+Response from: deepseek/deepseek-v4.1-flash-1017
+
+**One-time override: =git add -f=*
+
+#+begin_src sh
+git add -f path/to/ignored-file
+#+end_src
+
+The =-f= (=--force=) flag bypasses =.gitignore= for that single =git add=. Once the file is tracked, ignore rules no longer apply to it at all — Git only consults =.gitignore= for /untracked/ files.
+
+*To see which rule is ignoring it:*
+
+#+begin_src sh
+git check-ignore -v path/to/file
+#+end_src
+
+*If you want a persistent exception instead of a one-shot*, add a negation pattern to =.gitignore=:
+
+#+begin_src gitignore
+*.log
+!important.log
+#+end_src
+
+Caveats for negation patterns:
+- They only work if the /parent directory/ isn't excluded. If =.gitignore= has =build/=, then =!build/keep.txt= will not work; you must un-ignore the directory first:
+  #+begin_src gitignore
+  build/*
+  !build/keep.txt
+  #+end_src
+- Last matching pattern wins, so put =!= lines after the rule they override.
+- Tracked files are never affected by =.gitignore=, so if the file is already tracked, you'd need =git rm --cached file= before the ignore rule takes effect.
+
+*Useful related commands:*
+
+#+begin_src sh
+git status --ignored          # show ignored files
+git ls-files -i -c --exclude-standard   # tracked files matching ignore rules
+#+end_src
