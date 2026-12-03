@@ -3,17 +3,14 @@ This is a test of gptel branching context
 * Number one
 The color is red
 
+
 * Number two
 The color is green
-
-What colors are mentioned above?
-
-
-
-Response from: deepseek/deepseek-v4.1-flash-1017
-
-** C-x C-g
+** Number three
+The color is black
+What colors do you see?
 
 Response from: deepseek/deepseek-v4.1-flash-1017
 
-Red and green.
+I see three colors: *red*, *green*, and *black*.
+

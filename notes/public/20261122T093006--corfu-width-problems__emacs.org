@@ -3,6 +3,23 @@
 #+filetags:   :emacs:
 #+identifier: 20261122T093006
 
+* BLUF - I'm doing this
+
+  ;;  visual-fill-column was giving me problems
+  ;;  the margins were being randomly set with the result
+  ;;  that I got narrow windows
+  ;;
+  ;; (use-package visual-fill-column
+  ;;   :ensure t
+  ;;   :disabled t)
+  ;; (remove-hook 'text-mode-hook #'visual-fill-column-mode)  
+
+  (add-hook 'text-mode-hook #'visual-line-mode)
+  (setq-default fill-column 80)
+
+* Long discussion 
+
+
 In my emacs config I have
 
       (setq corfu-min-width 60)
@@ -295,6 +312,8 @@ Adjust the 10 to taste."
 (advice-add 'set-window-margins :before #'my/margin-watch-advice)
 #+end_src
 
+#+RESULTS:
+
 Then:
 
 #+begin_src elisp
@@ -322,3 +341,395 @@ Notes:
 #+end_src
 
 Either version costs nothing on the 99% of calls where margins are unchanged or small, and never touches the echo area — so =C-c C-c= and friends keep working.
+
+
+**** Triggered
+
+I've seen the following two triggers of the backtrace.
+What's causing the problem and I how do I fix it?
+
+[2026-11-27 11:06:57] L=0 R=35 in "schedule-us-eastern.org"
+  backtrace()
+  (let ((standard-output standard-output)) (backtrace))
+  (progn (let ((standard-output standard-output)) (backtrace)) (with-current-buffer standard-output (buffer-string)))
+  (unwind-protect (progn (let ((standard-output standard-output)) (backtrace)) (with-current-buffer standard-output (buffer-string))) (kill-buffer standard-output))
+  (let ((standard-output (generate-new-buffer " *string-output*" t))) (unwind-protect (progn (let ((standard-output standard-output)) (backtrace)) (with-current-buffer standard-output (buffer-string))) (kill-buffer standard-output)))
+  (with-output-to-string (backtrace))
+  (let* ((w (or window (selected-window))) (bt (with-output-to-string (backtrace))) (buf (get-buffer-create my/margin-watch-log))) (with-current-buffer buf (goto-char (point-max)) (insert (format-time-string "\n[%F %T] ") (format "L=%S R=%S in %S\n" left right (buffer-name (window-buffer w))) bt "\n")))
+  (if (equal (cons left right) my/margin-watch--last) nil (setq my/margin-watch--last (cons left right)) (let* ((w (or window (selected-window))) (bt (with-output-to-string (backtrace))) (buf (get-buffer-create my/margin-watch-log))) (with-current-buffer buf (goto-char (point-max)) (insert (format-time-string "\n[%F %T] ") (format "L=%S R=%S in %S\n" left right (buffer-name (window-buffer w))) bt "\n"))))
+  (unless (equal (cons left right) my/margin-watch--last) (setq my/margin-watch--last (cons left right)) (let* ((w (or window (selected-window))) (bt (with-output-to-string (backtrace))) (buf (get-buffer-create my/margin-watch-log))) (with-current-buffer buf (goto-char (point-max)) (insert (format-time-string "\n[%F %T] ") (format "L=%S R=%S in %S\n" left right (buffer-name (window-buffer w))) bt "\n"))))
+  (progn (unless (equal (cons left right) my/margin-watch--last) (setq my/margin-watch--last (cons left right)) (let* ((w (or window (selected-window))) (bt (with-output-to-string (backtrace))) (buf (get-buffer-create my/margin-watch-log))) (with-current-buffer buf (goto-char (point-max)) (insert (format-time-string "\n[%F %T] ") (format "L=%S R=%S in %S\n" left right (buffer-name (window-buffer w))) bt "\n")))))
+  (if (my/margin-watch--suspicious-p left right) (progn (unless (equal (cons left right) my/margin-watch--last) (setq my/margin-watch--last (cons left right)) (let* ((w (or window (selected-window))) (bt (with-output-to-string (backtrace))) (buf (get-buffer-create my/margin-watch-log))) (with-current-buffer buf (goto-char (point-max)) (insert (format-time-string "\n[%F %T] ") (format "L=%S R=%S in %S\n" left right (buffer-name ...)) bt "\n"))))))
+  (when (my/margin-watch--suspicious-p left right) (unless (equal (cons left right) my/margin-watch--last) (setq my/margin-watch--last (cons left right)) (let* ((w (or window (selected-window))) (bt (with-output-to-string (backtrace))) (buf (get-buffer-create my/margin-watch-log))) (with-current-buffer buf (goto-char (point-max)) (insert (format-time-string "\n[%F %T] ") (format "L=%S R=%S in %S\n" left right (buffer-name (window-buffer w))) bt "\n")))))
+  my/margin-watch-advice(#<window 87 on schedule-us-eastern.org> 0 35)
+  apply(my/margin-watch-advice (#<window 87 on schedule-us-eastern.org> 0 35))
+  set-window-margins(#<window 87 on schedule-us-eastern.org> 0 35)
+  visual-fill-column--set-margins(#<window 87 on schedule-us-eastern.org>)
+  visual-fill-column--adjust-window(#<window 87 on schedule-us-eastern.org>)
+  redisplay_internal\ \(C\ function\)()
+  completing-read-default("Write file: " read-file-name-internal file-exists-p nil "~/Downloads/" file-name-history "~/Downloads/schedule-us-eastern.org" nil)
+  read-file-name-default("Write file: " nil nil nil nil nil)
+  read-file-name("Write file: " nil nil nil nil)
+  byte-code("\10\203\16\0\303\304\305\211\211\211%\202\33\0\303\304\11\306\307\310 !\11\"\305\211%\n?D\207" [buffer-file-name default-directory current-prefix-arg read-file-name "Write file: " nil expand-file-name file-name-nondirectory buffer-name] 6)
+  command-execute(write-file)
+  recursive-edit()
+  debug(error (error "Attempt to insert a non-directory: /home/gmj/stow/home.private.notes/notes/private/contacts.org/"))
+  error("Attempt to insert a non-directory: %s" "/home/gmj/stow/home.private.notes/notes/private/contacts.org/")
+  dired-insert-subdir("/home/gmj/stow/home.private.notes/notes/private/contacts.org/" nil nil)
+  dired-maybe-insert-subdir("/home/gmj/stow/home.private.notes/notes/private/contacts.org" nil)
+  funcall-interactively(dired-maybe-insert-subdir "/home/gmj/stow/home.private.notes/notes/private/contacts.org" nil)
+  command-execute(dired-maybe-insert-subdir)
+
+
+[2026-11-27 11:41:23] L=0 R=65 in "ge.org"
+  backtrace()
+  (let ((standard-output standard-output)) (backtrace))
+  (progn (let ((standard-output standard-output)) (backtrace)) (with-current-buffer standard-output (buffer-string)))
+  (unwind-protect (progn (let ((standard-output standard-output)) (backtrace)) (with-current-buffer standard-output (buffer-string))) (kill-buffer standard-output))
+  (let ((standard-output (generate-new-buffer " *string-output*" t))) (unwind-protect (progn (let ((standard-output standard-output)) (backtrace)) (with-current-buffer standard-output (buffer-string))) (kill-buffer standard-output)))
+  (with-output-to-string (backtrace))
+  (let* ((w (or window (selected-window))) (bt (with-output-to-string (backtrace))) (buf (get-buffer-create my/margin-watch-log))) (with-current-buffer buf (goto-char (point-max)) (insert (format-time-string "\n[%F %T] ") (format "L=%S R=%S in %S\n" left right (buffer-name (window-buffer w))) bt "\n")))
+  (if (equal (cons left right) my/margin-watch--last) nil (setq my/margin-watch--last (cons left right)) (let* ((w (or window (selected-window))) (bt (with-output-to-string (backtrace))) (buf (get-buffer-create my/margin-watch-log))) (with-current-buffer buf (goto-char (point-max)) (insert (format-time-string "\n[%F %T] ") (format "L=%S R=%S in %S\n" left right (buffer-name (window-buffer w))) bt "\n"))))
+  (unless (equal (cons left right) my/margin-watch--last) (setq my/margin-watch--last (cons left right)) (let* ((w (or window (selected-window))) (bt (with-output-to-string (backtrace))) (buf (get-buffer-create my/margin-watch-log))) (with-current-buffer buf (goto-char (point-max)) (insert (format-time-string "\n[%F %T] ") (format "L=%S R=%S in %S\n" left right (buffer-name (window-buffer w))) bt "\n"))))
+  (progn (unless (equal (cons left right) my/margin-watch--last) (setq my/margin-watch--last (cons left right)) (let* ((w (or window (selected-window))) (bt (with-output-to-string (backtrace))) (buf (get-buffer-create my/margin-watch-log))) (with-current-buffer buf (goto-char (point-max)) (insert (format-time-string "\n[%F %T] ") (format "L=%S R=%S in %S\n" left right (buffer-name (window-buffer w))) bt "\n")))))
+  (if (my/margin-watch--suspicious-p left right) (progn (unless (equal (cons left right) my/margin-watch--last) (setq my/margin-watch--last (cons left right)) (let* ((w (or window (selected-window))) (bt (with-output-to-string (backtrace))) (buf (get-buffer-create my/margin-watch-log))) (with-current-buffer buf (goto-char (point-max)) (insert (format-time-string "\n[%F %T] ") (format "L=%S R=%S in %S\n" left right (buffer-name ...)) bt "\n"))))))
+  (when (my/margin-watch--suspicious-p left right) (unless (equal (cons left right) my/margin-watch--last) (setq my/margin-watch--last (cons left right)) (let* ((w (or window (selected-window))) (bt (with-output-to-string (backtrace))) (buf (get-buffer-create my/margin-watch-log))) (with-current-buffer buf (goto-char (point-max)) (insert (format-time-string "\n[%F %T] ") (format "L=%S R=%S in %S\n" left right (buffer-name (window-buffer w))) bt "\n")))))
+  my/margin-watch-advice(#<window 155 on ge.org> 0 65)
+  apply(my/margin-watch-advice (#<window 155 on ge.org> 0 65))
+  set-window-margins(#<window 155 on ge.org> 0 65)
+  visual-fill-column--set-margins(#<window 155 on ge.org>)
+  visual-fill-column--adjust-window(#<window 155 on ge.org>)
+  redisplay_internal\ \(C\ function\)()
+  recursive-edit()
+  debug(error (error "Attempt to insert a non-directory: /home/gmj/stow/home.private.notes/notes/private/contacts.org/"))
+  error("Attempt to insert a non-directory: %s" "/home/gmj/stow/home.private.notes/notes/private/contacts.org/")
+  dired-insert-subdir("/home/gmj/stow/home.private.notes/notes/private/contacts.org/" nil nil)
+  dired-maybe-insert-subdir("/home/gmj/stow/home.private.notes/notes/private/contacts.org" nil)
+  funcall-interactively(dired-maybe-insert-subdir "/home/gmj/stow/home.private.notes/notes/private/contacts.org" nil)
+  command-execute(dired-maybe-insert-subdir)
+
+
+
+Response from: deepseek/deepseek-v4.1-flash-1017
+
+** Short answer
+
+*It's =visual-fill-column=, not Corfu.* The backtrace is unambiguous:
+
+#+begin_src elisp
+visual-fill-column--adjust-window(...)
+visual-fill-column--set-margins(...)
+set-window-margins(#<window ...> 0 65)   ; ← right margin = 65 columns
+#+end_src
+
+=visual-fill-column= is setting a huge *right margin*, which shrinks the text area. Nothing is "resizing" — your window is where it always was, but the body is being squeezed by a margin. That also explains the earlier =(19 85 84 70)=: 85-column window − 65-column right margin ≈ 19-column text area.
+
+** Why the numbers look like Corfu
+
+Right margin is =window-total-width − target-text-width= (when =visual-fill-column-center-text= is nil). Your two cases:
+
+- =R=65= in =ge.org=
+- =R=35= in =schedule-us-eastern.org=
+
+If the windows were ~125 and ~95 columns respectively, both give a *target text width of 60* — exactly your new =corfu-min-width=. In the earlier debug (=R ≈ 65=, =window-width 19=) the target looked like ~20, i.e. your /old/ =corfu-min-width=.
+
+That is almost certainly not a coincidence. Check whether something in your config ties these together:
+
+#+begin_src sh
+grep -rn "visual-fill-column-width" ~/.emacs.d
+grep -rn "fill-column.*corfu\|corfu.*fill-column" ~/.emacs.d
+grep -rn "visual-fill-column.*corfu\|corfu.*visual-fill-column" ~/.emacs.d
+#+end_src
+
+And in the offending buffer, evaluate:
+
+#+begin_src elisp
+(list (window-total-width)
+      (window-body-width)
+      visual-fill-column-width
+      visual-fill-column-center-text
+      fill-column)
+#+end_src
+
+One of those (=visual-fill-column-width= or =fill-column=) is coming out as 60 (or 20), and /that/ is what's doing it. =visual-fill-column= uses =fill-column= when =visual-fill-column-width= is =nil=, and =fill-column= in a buffer can be set by an org property, a mode hook, or a stray =(setq fill-column …)=.
+
+** Fixes
+
+1. *Confirm* by turning it off locally:
+   #+begin_src elisp
+   M-x visual-fill-column-mode RET      ; in the affected buffer
+   #+end_src
+   The width should snap back immediately. If so, it's confirmed.
+
+2. *Decouple / pin it* so it can't follow Corfu:
+   #+begin_src elisp
+   (setq visual-fill-column-width 80)     ; explicit columns
+   ;; or
+   (setq visual-fill-column-width nil)    ; use fill-column, and then
+   (setq-default fill-column 80)          ; give fill-column a sane value
+   #+end_src
+
+3. *If it's still wrong*, it may be the known margin-computation bug in old =visual-fill-column= versions (pixel vs. column widths with line numbers/wide fringes/HiDPI). Update the package:
+   #+begin_src elisp
+   M-x package-upgrade RET visual-fill-column RET
+   #+end_src
+
+4. *Exclude problem buffers* if this only bites in org/dired-ish contexts:
+   #+begin_src elisp
+   (add-hook 'org-mode-hook
+             (lambda () (visual-fill-column-mode -1)))
+   #+end_src
+
+** One more thing in the backtrace
+
+Both traces end in:
+
+#+begin_src 
+debug(error (error "Attempt to insert a non-directory: .../contacts.org/"))
+dired-maybe-insert-subdir(".../contacts.org" nil)
+#+end_src
+
+You pressed =i= in Dired on a *file*, and the debugger came up; =visual-fill-column= then recalculated margins during =redisplay= inside the debugger's =recursive-edit=. That's why these particular hits showed up — but the same =visual-fill-column--set-margins= runs on any normal redisplay, so it's the real cause of the "random" shrink, not just an artifact of the debugger. The Dired error is a separate issue (don't =i= on non-directories, or bind =i= to =dired-maybe-insert-subdir= only after =file-directory-p=).
+
+
+* Results
+
+
+M-x package-upgrade RET visual-fill-column RET
+
+Did ineeed fix it
+
+#+begin_src elisp
+(list (window-total-width)
+      (window-body-width)
+      visual-fill-column-width
+      visual-fill-column-center-text
+      fill-column)
+#+end_src
+
+gave
+#+RESULTS:
+| 85 | 19 | 80 | nil | 70 |
+
+
+My config has:
+
+  (use-package visual-fill-column
+      :ensure t
+      )
+  ;; (require 'visual-fill-column)
+
+  ;; Add visual-line-mode and visual-fill-column-mode to text-mode-hook
+  (add-hook 'text-mode-hook (lambda ()
+                              (visual-line-mode 1)
+                              (visual-fill-column-mode 1)
+                              ;; (visual-fill-column-toggle-center-text)
+  			    )
+                              )
+
+  ;; Set the desired wrap width
+  (setq-default visual-fill-column-width 80) ;; because 80 character terminals were a thing?
+
+  What to do
+
+Response from: deepseek/deepseek-v4.1-flash-1017
+
+** What the numbers mean
+
+=85= total − =19= body = *66 columns eaten by window margins*, not Corfu and not a window resize. Corfu never sets margins; =visual-fill-column-mode= does — it implements wrapping by padding the window margins. So the "random reset to 60ish" is visual-fill-column re-computing bogus margins, not Corfu.
+
+Verify in the affected buffer:
+
+#+begin_src elisp
+(window-margins)      ; expect something big, e.g. (33 . 33) or (0 . 66)
+(window-fringes)
+(window-body-width)   ; 19
+(window-total-width)  ; 85
+#+end_src
+
+Then confirm the culprit:
+
+#+begin_src elisp
+(visual-fill-column-mode -1)
+(window-margins)      ; should become (0 . 0)
+(window-body-width)   ; should jump back to ~85
+#+end_src
+
+If body-width snaps back, visual-fill-column is it.
+
+** Why it happens
+
+- =visual-fill-column-width= is being read at a moment when the window is narrow (or a stale value is cached), and the mode then *does not recompute* when the window later grows. Margins stay fat.
+- =setq-default= may be ineffective if a buffer-local or dir-local value of =visual-fill-column-width= exists.
+- Enabling it unconditionally in =text-mode-hook= means every text buffer — including one you open in a small split/temp window — gets sized from that small window.
+
+** Checks
+
+#+begin_src elisp
+;; in the bad buffer:
+C-h v visual-fill-column-width       ; local or global? value?
+(local-variable-p 'visual-fill-column-width)
+M-x find-file RET ~/.dir-locals.el RET
+#+end_src
+
+Also confirm no stray margin setters:
+
+#+begin_src elisp
+C-h v left-margin-width right-margin-width
+#+end_src
+
+** Fix
+
+1. Prefer =:custom= over =setq-default=, and hook the mode cleanly:
+
+#+begin_src elisp
+(use-package visual-fill-column
+  :ensure t
+  :custom
+  (visual-fill-column-width 80)
+  (visual-fill-column-center-text nil)
+  :hook
+  (text-mode . (lambda ()
+                 (visual-line-mode 1)
+                 (visual-fill-column-mode 1))))
+#+end_src
+
+2. Make it recompute on window-size changes (this is the "random reset" fix):
+
+#+begin_src elisp
+(add-hook 'window-size-change-functions
+          (lambda (frame)
+            (dolist (win (window-list frame))
+              (with-selected-window win
+                (when (bound-and-true-p visual-fill-column-mode)
+                  (visual-fill-column-mode 1))))))
+#+end_src
+
+Or, cheaply, manually re-toggle (=M-x visual-fill-column-mode=) to refresh margins.
+
+3. If you don't actually need the visual-fill behaviour, drop it — the margins are pure cost and can conflict with Corfu's popup placement:
+
+#+begin_src elisp
+;; remove from text-mode-hook
+(remove-hook 'text-mode-hook #'visual-fill-column-mode)
+#+end_src
+
+** Rule out Corfu entirely
+
+Since =corfu-min-width 60= correlated with the symptom, test:
+
+#+begin_src elisp
+(setq corfu-min-width 20)
+;; reproduce
+#+end_src
+
+If the buffer width still ends up padded to 66 columns with Corfu never showing, it never was Corfu — it's visual-fill-column's margins.
+
+2. Make it recompute on window-size changes (this is the "random reset" fix):
+
+How about just firing a fix where I do the backtrace now, on the same triggers, with the same hook.   Still do the backtrace to buffer to enable debug, but fix the problem when it happens
+
+Response from: deepseek/deepseek-v4.1-flash-1017
+
+** Keep the trap, but make it self-healing
+
+The symptom (=window-total-width 85=, =window-body-width 19=, =window-margins= ≈ 33/33) is what you get when =visual-fill-column= computed its margins back when that window /was/ 19 columns wide, and never recomputed after the frame grew. So: reuse the same trigger hooks to both log (for post-mortem) and immediately recompute the margins.
+
+#+begin_src elisp
+;;; ---- 1. log to *Messages* and a sticky buffer -------------------
+(defun my/vfc-log (fmt &rest args)
+  (let ((msg (apply #'format fmt args)))
+    (message "%s" msg)
+    (with-current-buffer (get-buffer-create "*vfc-log*")
+      (goto-char (point-max))
+      (insert msg "\n"))))
+
+;;; ---- 2. recompute margins in the selected window ----------------
+(defvar my/vfc-fixing nil)
+
+(defun my/vfc-recompute ()
+  "Recompute visual-fill-column margins for the selected window."
+  (when (bound-and-true-p visual-fill-column-mode)
+    (cond ((fboundp 'visual-fill-column--adjust-window)
+           (visual-fill-column--adjust-window))
+          ((fboundp 'visual-fill-column--set-margins)
+           (visual-fill-column--set-margins))
+          (t  ;; last resort: toggle, which rebuilds the margins
+           (visual-fill-column-mode -1)
+           (visual-fill-column-mode 1)))))
+
+;;; ---- 3. check + fix + log, guarded against recursion -------------
+(defun my/vfc-check-and-fix (win)
+  (unless my/vfc-fixing
+    (with-selected-window win
+      (when (bound-and-true-p visual-fill-column-mode)
+        (let* ((before (window-body-width))
+               (margs  (window-margins))
+               (my/vfc-fixing t))
+          (ignore-errors (my/vfc-recompute))
+          (let ((after (window-body-width)))
+            (unless (= before after)
+              (my/vfc-log
+               "vfc fix in %s: body %d -> %d, margins %S -> %S\n%s"
+               (buffer-name) before after margs (window-margins)
+               (with-output-to-string (backtrace))))))))))
+
+;;; ---- 4. fire on the same triggers ------------------------------
+(defun my/vfc-fix-frame (frame)
+  (dolist (win (window-list frame 'no-minibuffer))
+    (my/vfc-check-and-fix win)))
+
+(add-hook 'window-size-change-functions #'my/vfc-fix-frame)
+(add-hook 'window-configuration-change-hook
+          (lambda () (my/vfc-fix-frame (selected-frame))))
+#+end_src
+
+Optional belt-and-braces for the /real/ resize culprit (also logs, so you keep the backtrace you wanted):
+
+#+begin_src elisp
+(advice-add 'set-window-width :before
+            (lambda (_w width &rest _)
+              (my/vfc-log "set-window-width -> %S\n%s"
+                          width (with-output-to-string (backtrace)))))
+(advice-add 'split-window :before
+            (lambda (_w &rest args)
+              (my/vfc-log "split-window %S\n%s"
+                          args (with-output-to-string (backtrace)))))
+#+end_src
+
+*** Notes
+
+- =my/vfc-fixing= stops the margin rewrite from re-triggering the hook (margins don't change =window-total-width=, but the toggle fallback does, so the guard matters).
+- The log will show whether it fired on /every/ window-size change (noisy) or only on the bad transitions (what you want). If noisy, add =(when (> (- (window-total-width) (window-body-width)) 10) ...)= around the body — 66 columns of margin is never legitimate with =visual-fill-column-width 80= in an 85-wide frame.
+- Once =*vfc-log*= stops growing, the underlying trigger (likely a =desktop=/=winner-mode=/=tab-bar= restore that ran =visual-fill-column-mode= while the window was narrow) has been papered over. If you want to also stop /that/, grep your config for =winner-mode=, =desktop-save=, or anything restoring window configs in =text-mode-hook=.
+- Sanity check after applying: =(list (window-total-width) (window-body-width) (window-margins))= in the affected buffer should now give body ≈ 80 with margins ≈ (2 . 2), not 19/33/33.
+
+  Is there something simple I can do to skip most of this?  Just use something other than visual fill column?
+
+Response from: deepseek/deepseek-v4.1-flash-1017
+
+Yes — two simple paths:
+
+*1. Just drop it.* You lose centering, keep wrapping:
+
+#+begin_src elisp
+(use-package visual-fill-column :ensure t :disabled t)
+(remove-hook 'text-mode-hook #'visual-fill-column-mode)   ; or delete the lambda
+
+(add-hook 'text-mode-hook #'visual-line-mode)
+(setq-default fill-column 80)
+#+end_src
+
+Soft-wrap then happens at the window edge, which is honestly fine for prose and has zero stale-margin state to go bad.
+
+*2. Swap to =olivetti=* if you want the centered look and don't want to debug VFC. It does the same job but recomputes its margins on =window-size-change-functions= itself, so it doesn't strand you at 19 columns after a frame resize:
+
+#+begin_src elisp
+(use-package olivetti
+  :ensure t
+  :hook (text-mode . olivetti-mode)
+  :config
+  (setq olivetti-body-width 80))
+#+end_src
+
+Go with 1 if centering never mattered to you, 2 if it did. Either way you can throw away the whole logging/recompute block — that was purely to diagnose VFC, and neither =visual-line-mode= nor =olivetti= needs it.
