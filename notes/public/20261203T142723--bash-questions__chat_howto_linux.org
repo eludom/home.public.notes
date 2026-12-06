@@ -38,5 +38,38 @@
 
   In *zsh*, this is a shell option instead of a builtin flag: =setopt CHASE_LINKS= (affects =cd=, and =pushd= follows it).
 :END:
+* PROMPT Color in more or less
+:LOGBOOK:
+- State "PROMPT"     from              [2026-12-04 Fri 10:31] \\
+  git doff outputs text to the terminal with colors.  How do I preserve that in less(1) or more(1)?
+
+  Response from: deepseek/deepseek-v4.1-flash-1017
+
+  Use =less -R= (or =less -r=), which passes through ANSI color escape sequences instead of showing them as garbage:
+
+  #+begin_src sh
+  git diff --color=always | less -R
+  #+end_src
+
+  Notes:
+
+  - =--color=always= forces color even though stdout is a pipe (by default git disables color when not a TTY).
+  - =-R= handles color; =-r= is more aggressive and can mangle other control chars, so prefer =-R=.
+  - For =more=, colors are generally not supported — use =less= instead.
+
+  Persistent setup options:
+
+  #+begin_src sh
+  # only this repo
+  git config color.ui auto
+  git config core.pager 'less -R'
+
+  # globally
+  git config --global color.ui auto
+  git config --global core.pager 'less -R'
+  #+end_src
+
+  With =color.ui auto= git still colors when it detects a terminal; when piping to a pager that git launches itself, =core.pager 'less -R'= is what makes colors survive. You can also set =LESS=R= in your environment.
+:END:
 
 

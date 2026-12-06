@@ -193,3 +193,31 @@ Caveats for negation patterns:
 git status --ignored          # show ignored files
 git ls-files -i -c --exclude-standard   # tracked files matching ignore rules
 #+end_src
+* PROMPT What changed yesterday in a group of repos?
+:LOGBOOK:
+- State "PROMPT"     from              [2026-12-04 Fri 10:02] \\
+  Given a list of git repos, e.g. ~/foo/a, ~/foo/b, ~/foo/c, how can I generate a list of diffs for everything that changed in the past 30 hours?
+
+  Response from: deepseek/deepseek-v4.1-flash-1017
+
+  A shell loop works best — =git diff <base>= shows the cumulative diff from the commit 30h ago /through/ the working tree (so it includes both commits and uncommitted changes):
+
+  #+begin_src bash
+  for d in ~/foo/*/; do
+    [ -d "$d/.git" ] || continue
+    echo "===== ${d%/} ====="
+    base=$(git -C "$d" rev-list -n1 --before='30 hours ago' HEAD)
+    # repo younger than 30h → diff against the empty tree
+    [ -z "$base" ] && base=$(git -C "$d" hash-object -t tree /dev/null)
+    git -C "$d" diff "$base"
+  done > ~/foo-changes.diff
+  #+end_src
+
+  Notes:
+
+  - =git rev-list -n1 --before=…= gives the newest commit older than 30h, which is exactly the state you want to diff /from/.
+  - =git diff <base>= (no second ref) diffs that commit against the working tree, so staged/unstaged edits are included. If you only want commits, use =git diff "$base" HEAD=.
+  - Add =--stat= instead of the full diff for a summary, or =-p --name-status= variants.
+  - If you want to include /all/ branches, swap the base lookup for =--all= in =rev-list= and use =git diff "$base" HEAD --all=… but then the working-tree merge is less meaningful — usually =HEAD= is what you want.
+  - If a repo has multiple worktrees or you want to include untracked files, add =git status --porcelain= output separately.
+:END:

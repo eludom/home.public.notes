@@ -1205,3 +1205,104 @@ The blank line between the caption and the link is *not* required — they must 
   - If your timestamps are sometimes inactive (=[...]=), swap =org-ts-regexp= for =org-ts-regexp-both= in the function.
   - Bind the command to something memorable — =C-c D= for "date" is a common choice, but any free =C-c <letter>= works.
 :END:
+* PROMPT Org mode repeaters N time?
+:LOGBOOK:
+- State "PROMPT"     from              [2026-12-03 Thu 17:18] \\
+  Is there a way to set an org mode repeater to repeate  N time?
+  (.e.g. do this 3 times then mark it DONE)
+
+  Short answer: *no*, Org has no built‑in “repeat N times, then stop.” Repeaters (=+1w=, =++1w=, =.+1w=) are unbounded by design. You have two practical workarounds.
+
+  ** 1. Clone up front (simplest, no elisp)
+
+  Create the task with a repeater, then on the parent do =C-c C-x c= (=org-clone-subtree-with-time-shift=) with =N= copies and a shift of =+1w= (or whatever). You get N dated instances to tick off. No magic, just works.
+
+  ** 2. Property + advice on =org-auto-repeat-maybe=
+
+  Add =:REPEAT_LEFT: 3= as a property, then intercept the auto‑repeat:
+
+  #+begin_src elisp
+  (defun my/org-repeat-limit (orig &rest args)
+    "Stop repeating when :REPEAT_LEFT: reaches 0."
+    (let ((left (ignore-errors
+                  (string-to-number (org-entry-get nil "REPEAT_LEFT")))))
+      (cond
+       ((and left (> left 1))
+        (org-entry-put nil "REPEAT_LEFT" (number-to-string (1- left)))
+        (apply orig args))
+       ((eql left 1)
+        (org-entry-delete nil "REPEAT_LEFT")
+        (dolist (kw '("SCHEDULED" "DEADLINE"))
+          (when-let ((ts (org-entry-get nil kw)))
+            (org-entry-put nil kw
+                           (replace-regexp-in-string
+                            " *[.+]*\\+[0-9]+[hdwmy]" "" ts))))
+        (apply orig args))          ; now no repeater → stays DONE
+       (t (apply orig args)))))
+  (advice-add 'org-auto-repeat-maybe :around #'my/org-repeat-limit)
+  #+end_src
+
+  Notes on that snippet:
+  - It must run *before* =org-auto-repeat-maybe= shifts the date — the =:around= advice handles that.
+  - The regex strips =+1w=, =++
+:END:
+** Can I bound a TODO so it only comes up in, say, a specific date range
+
+Response from: deepseek/deepseek-v4.1-flash-1017
+
+Yes — several ways, from “good enough” to “exact.” Pick based on whether you mean /hide from the TODO list/ or /hide from agenda view/.
+
+** Built-in: SCHEDULED = start, DEADLINE = end*
+
+Org treats =SCHEDULED:= loosely as “don’t bother me before this” and =DEADLINE:= as “must be done by this.” Configure the agenda to honor that:
+
+#+begin_src elisp
+(setq org-agenda-todo-ignore-scheduled 'future)  ; hide future-scheduled TODOs
+(setq org-agenda-todo-ignore-deadlines 'far)     ; hide far-off deadlines
+(setq org-deadline-warning-days 14)              ; how "far" is far
+#+end_src
+
+That’s the idiomatic answer. The item literally “comes up” only between =SCHEDULED= − warning days and =DEADLINE=.
+
+** Custom range via a skip function*
+
+If you want an explicit =:WINDOW: 2026-03-01--2026-03-31= on the heading:
+
+#+begin_src elisp
+(defun my/org-skip-outside-window ()
+  "Skip headings whose :WINDOW: range doesn't include today."
+  (when-let ((w (org-entry-get nil "WINDOW")))
+    (let* ((parts (split-string w "--"))
+           (from  (org-time-string-to-absolute (car parts)))
+           (to    (org-time-string-to-absolute (cadr parts)))
+           (today (org-today)))
+      (unless (and (>= today from) (<= today to))
+        (org-end-of-subtree t t)))))
+
+;; Only apply in one agenda view, not globally:
+(setq org-agenda-custom-commands
+      '(("W" "Windowed TODOs"
+         todo ""
+         ((org-agenda-skip-function #'my/org-skip-outside-window)))))
+#+end_src
+
+Note =org-agenda-skip-function= is per-agenda-command, so this won’t break your normal views.
+
+** org-ql (if you use it)*
+
+Ad-hoc, no skip function needed:
+
+#+begin_src elisp
+(org-ql-query
+  :select #'org-agenda-format-item
+  :from "~/org/tasks.org"
+  :where '(and (todo)
+               (scheduled :from today :to "+1m")))
+#+end_src
+
+** Caveat on agenda views*
+
+An agenda /view/ is already bounded by =org-agenda-start-day= + =org-agenda-span=, so anything outside the visible window simply doesn’t render. The “problem” only exists for the TODO list (=C-a t=) and =org-todo-list=, which is why the two =org-agenda-todo-ignore-*= variables above are the real fix for your use case.
+
+** My recommendation:* =SCHEDULED= + =DEADLINE= + =org-agenda-todo-ignore-scheduled 'future=. No elisp to maintain, and the semantics match what you’re describing (“starts being relevant then, stops being relevant then”).
+* 

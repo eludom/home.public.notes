@@ -54,3 +54,450 @@ This line of Emacs Lisp automatically enables =denote-dired-mode= whenever you o
 - With it: The date, title, and tags are displayed with distinct faces/colors for better readability.
 
 *Note:* If you only want this in specific directories (like your notes folder), you can use =denote-dired-mode-in-directories= instead and specify which directories should have the fontification applied.
+* PROMPT Tell me about denote-journal-calendar-mode
+:LOGBOOK:
+- State "PROMPT"     from              [2026-12-05 Sat 06:50] \\
+  Tell me about denote-journal-calendar-mode.  Do/can denote calendar entries show up in the calendar?   In the agenda?
+
+  Response from: deepseek/deepseek-v4.1-flash-1017
+
+  =denote-journal-calendar-mode= is a global minor mode from the =denote-journal= package (part of Denote's extras). Its entire job is to *highlight dates in the Emacs =calendar=* that have a corresponding journal entry.
+
+  How it works, roughly:
+
+  #+begin_src elisp
+  ;; simplified from denote-journal.el
+  (add-hook 'calendar-mark-diary-entries-hook
+            #'denote-journal--calendar-mark-diary-entries)
+
+  (defun denote-journal--calendar-mark-diary-entries ()
+    (dolist (file (denote-journal--files))
+      (when-let ((date (denote-journal--file-date file)))
+        (calendar-mark-visible-date date 'denote-journal-calendar-mark-face))))
+  #+end_src
+
+  So:
+
+  - *Calendar:* yes — dates with journal files get marked (highlighted with =denote-journal-calendar-mark-face=). It is purely visual marking of dates; it does /not/ insert real diary entries, so the entry text does not appear. The marking applies to the dates currently visible in the calendar, so it refreshes as you navigate.
+  - *Agenda:* no. There is no =org-agenda= integration in =denote-journal-calendar-mode=. The mode only hooks into the calendar's marking machinery, not into diary/agenda sourcing.
+
+  Enable it with:
+
+  #+begin_src elisp
+  (require 'denote-journal)
+  (denote-journal-calendar-mode 1)
+  #+end_src
+
+  If you wanted agenda visibility you'd have to roll it yourself — e.g. make journal entries proper Org files with timestamps and add their directory to =org-agenda-files=, or write a =diary-file= / =org-agenda= bridge. Neither is provided by Denote.
+:END:
+* PROMPT How can I have denote dired sort by file mtime
+:LOGBOOK:
+- State "PROMPT"     from              [2026-12-05 Sat 07:04] \\
+  How can I have denote dired sort by file mtime
+
+  Response from: deepseek/deepseek-v4.1-flash-1017
+
+  =denote-dired-mode= is just a minor mode layered on top of ordinary Dired, so file sorting is still controlled by Dired itself.
+
+  *One-off (interactive):* in the Dired buffer, press =s= (or =M-x dired-sort-toggle-or-edit=) and enter:
+
+  #+begin_src 
+  -lta
+  #+end_src
+
+  =-l= long listing, =-t= sort by mtime (newest first), =-a= include dotfiles.
+
+  *Persistent default:* customize =dired-listing-switches=, e.g.:
+
+  #+begin_src elisp
+  (setq dired-listing-switches "-alt --group-directories-first")
+  #+end_src
+
+  (Omit =--group-directories-first= if your =ls= doesn't support it — e.g. BSD/macOS.)
+
+  If you only want the time sort in Denote buffers, you can add a hook:
+
+  #+begin_src elisp
+  (add-hook 'denote-dired-mode-hook
+            (lambda ()
+              (setq-local dired-listing-switches "-alt")
+              (revert-buffer)))
+  #+end_src
+
+  Note that reverting re-sorts. Also, =denote-dired-mode= reformats file /names/ for display but doesn't touch the sort order, so nothing else is needed.
+:END:
+
+** denote-dired still not sorting by date
+
+I have the following settings:
+
+denote-sort-dired-default-sort-component is a variable defined in ‘denote.el’.
+
+Its value is ‘last-modified’
+
+denote-file-type is a variable defined in ‘denote.el’.
+
+Its value is nil
+
+dired-listing-switches is a variable defined in ‘dired.el’.
+
+Its value is "-laht"
+
+But denote-dired with a regexp search term of "denote" is still not sorting all entries by file mtime:
+private/20251209T092616--denote-tag-names__emacs.org
+
+   -rw-r--r--  2 gmj gmj     336 2025-12-12  private/20251212T171500--notes-on-using-denote__emacs_family.org
+   -rw-r--r--  2 gmj gmj     20k 2025-12-17  private/20251217T035710--recovering-from-denote-deletion-and-my-file-organizaton__emacs.org
+   -rw-r--r--  2 gmj gmj     220 2026-01-20  private/ai/20251217T075841--tagging-in-denote-for-writing__emacs_writing.org
+   -rw-r--r--  2 gmj gmj    1.1k 2026-01-20  private/20251212T172453--denote-searching.org
+   -rw-r--r--  2 gmj gmj    5.8k 2026-01-20  private/20251212T165338--denote-gpt-in-subdir.org
+   -rw-r--r--  2 gmj gmj      2k 2026-01-26  private/20260125T144008--denote-metatags-microblog__tech_writing.org
+   -rw-r--r--  2 gmj gmj    3.4k 2026-01-26  private/ai/20251211T142359--denote-migration-strategy__planning_tech.org
+   -rw-r--r--  2 gmj gmj    5.2k 2026-01-26  private/20260123T151715--new-workflow-using-org-and-denote__planning_writing.org
+   -rw-r--r--  2 gmj gmj     10k 2026-02-09  private/20260126T133603--new-workflow-denote-tags-2026-take-one__planning_public.org
+   -rw-r--r--  2 gmj gmj    2.8k 2026-02-14  private/20260214T114623--howto-refining-my-denote-workflow__tech.org
+   -rw-r--r--  2 gmj gmj    5.6k 2026-02-26  private/ai/20260223T123359--chat-denote-silos__public_tech.org
+   -rw-r--r--  2 gmj gmj    1.9k 08-20 07:49 private/20260820T074714--denote-sort-order__emacs_howto.org
+   -rw-r--r--  2 gmj gmj    2.1k 08-27 09:46 private/ai/20260827T094556--moving-files-in-denote__chat_emacs_howto_public.org
+   -rw-r--r--  2 gmj gmj     20k 08-28 11:30 private/ai/20260828T091407--another-pass-at-denote-files-and-tags__emacs_planning.org
+   -rw-r--r--  2 gmj gmj     11k 08-29 13:31 private/20260829T100405--a-denote-caputre__chat_planning_tech.org
+   -rw-r--r--  2 gmj gmj     10k 08-29 14:07 private/20260829T133642--testing-denote-capture-system-prompt__chat_planning_tech.org
+   -rw-r--r--  2 gmj gmj      8k 10-25 17:00 private/20251213T053415--denote-org-branching__emacs.org
+   -rw-r--r--  2 gmj gmj     19k 11-05 06:51 private/20261025T062659--denote-journal__chat_planning_tech.org
+   -rw-r--r--  2 gmj gmj    1.7k 11-05 06:51 private/20261022T073446--links-to-items-within-a-denote-journal-entry__chat_emacs_howto_public.org
+   -rw-r--r--  2 gmj gmj     13k 11-25 10:33 private/ai/20260119T054659--chat-questions-while-learning-denote__public_tech.org
+   -rw-r--r--  2 gmj gmj     10k 11-26 06:43 public/20260126T133603--new-workflow-denote-tags-2026-take-one__planning_public.org
+   -rw-r--r--  2 gmj gmj      2k 11-26 06:43 public/20260125T144008--denote-metatags__blogging_emacs_meta_public.org
+   -rw-r--r--  2 gmj gmj    4.9k 11-26 06:43 public/20260119T054659--howto-questions-while-learning-denote__public_tech_writing.org
+   -rw-r--r--  2 gmj gmj    7.5k 11-26 06:43 public/20260119T054659--chat-questions-while-learning-denote__public_tech.org
+   -rw-r--r--  2 gmj gmj    5.6k 11-26 06:43 public/20260223T123359--chat-denote-silos__public_tech.org
+   -rw-r--r--  2 gmj gmj    2.1k 11-26 06:43 public/20260827T094556--moving-files-in-denote__chat_emacs_howto_public.org
+   -rw-r--r--  2 gmj gmj    5.4k 12-02 09:19 public/20260927T144806--denote-dired-questions__chat_planning_tech.org
+   -rw-r--r--  2 gmj gmj    6.9k 12-05 07:23 public/20260119T054659--denote-questions__emacs_public.org
+
+   How do I make it sort all the resulting entries by mtime?
+
+Response from: deepseek/deepseek-v4.1-flash-1017
+
+** Diagnosis: it /is/ sorted by mtime — just oldest-first, with ties
+
+Read the date column as a sequence: =2025-12-12 → 12-17 → 2026-01-20 ×3 → 01-26 ×3 → 02-09 → 02-14 → 02-26 → 08-20 → 08-27 → 08-28 → 08-29 ×2 → 10-25 → 11-05 ×2 → 11-25 → 11-26 ×5 → 12-02 → 12-05=. That's monotonically /increasing/ mtime. So the sort worked; it's ascending, and the "groups" are runs of files with *identical* mtimes (a telltale sign of a bulk copy/rsync/git clone that preserved timestamps). Within a tie, order is essentially arbitrary, which is why it looks shuffled.
+
+Confirm the ties:
+
+#+begin_src shell
+stat -c '%y %n' private/20251212T171500--notes-on-using-denote__emacs_family.org \
+                private/20251217T035710--recovering-from-denote-deletion-and-my-file-organizaton__emacs.org
+#+end_src
+
+** Fix: reverse the order
+
+=denote-sort-dired` takes a reverse flag. Either:
+
+- Pass a prefix argument: =C-u M-x denote-sort-dired= (or the corresponding prompt answer), or
+- Set it persistently, e.g.:
+
+#+begin_src elisp
+(setq denote-sort-dired-default-sort-reverse t)
+#+end_src
+
+(Check what's actually available in your version: =C-h v denote-sort-dired-default-sort-= to see the reverse variable / whether the interactive prompt overrode the default component.) Then =g= to revert.
+
+## Why `dired-listing-switches` isn't doing anything here
+
+`denote-sort-dired` **doesn't shell out to `ls`**. It collects the files matching your regexp and sorts them itself (`denote-sort-files`), then displays them in a Dired buffer. `-t`/`-h`/`-l` only govern *ordinary* Dired listings. (Your `-laht` is fine for plain Dired, but irrelevant to this buffer. `-h` is likewise harmless there — Dired supports it.)
+
+Also note `denote-sort-dired-default-sort-component` is only the *default* for the prompt; if you answered the prompt interactively, that's what's used.
+
+## If the mtimes themselves are the problem
+
+Since many files share mtimes from copying, `last-modified` can't give you a stable, meaningful order. Consider sorting by the identifier instead — that's baked into the filename and always unique:
+
+- sort component `creation-date` (uses the `YYYYMMDDTHHMMSS` in the file name), or
+- just sort by name/title, which also puts them in chronological order because the ID prefixes the name.
+
+## Minor: the stray first line
+
+#+begin_src
+private/20251209T092616--denote-tag-names__emacs.org
+#+end_src
+
+has no permissions/size/date columns, so it isn't an `ls`-formatted entry — it's likely a leftover line in a buffer you're reusing, or a Dired subdirectory header rendered oddly by `denote-dired-mode`. Worth a `g` / fresh invocation to see if it persists.
+
+*** This still makes no sense
+   -rw-r--r--  2 gmj gmj    5.4k 12-02 09:19 public/20260927T144806--denote-dired-questions__chat_planning_tech.org
+   -rw-r--r--  2 gmj gmj    2.1k 11-26 06:43 public/20260827T094556--moving-files-in-denote__chat_emacs_howto_public.org
+   -rw-r--r--  2 gmj gmj    5.6k 11-26 06:43 public/20260223T123359--chat-denote-silos__public_tech.org
+   -rw-r--r--  2 gmj gmj     10k 11-26 06:43 public/20260126T133603--new-workflow-denote-tags-2026-take-one__planning_public.org
+   -rw-r--r--  2 gmj gmj      2k 11-26 06:43 public/20260125T144008--denote-metatags__blogging_emacs_meta_public.org
+   -rw-r--r--  2 gmj gmj    4.9k 11-26 06:43 public/20260119T054659--howto-questions-while-learning-denote__public_tech_writing.org
+   -rw-r--r--  2 gmj gmj     13k 12-05 07:27 public/20260119T054659--denote-questions__emacs_public.org
+   -rw-r--r--  2 gmj gmj    7.5k 11-26 06:43 public/20260119T054659--chat-questions-while-learning-denote__public_tech.org
+
+   The files do not seem be sorted by actual file mtime or by denote dates, reverse or otherwise.    How do I get consistant sorting across the actual mtime of the file?
+
+Response from: google/gemini-3.6-flash
+
+The issue happens for two main reasons:
+
+*** 1. =file-attributes= failure on relative subpaths (e.g., =public/=)
+When =denote-sort-dired= builds the buffer, older versions of Denote retrieve modification times using relative file paths (like =public/20260119...=). If Emacs cannot resolve the relative path against =default-directory=, =file-attributes= returns =nil=. Files returning =nil= get assigned an epoch/zero timestamp, causing them to fall to the bottom regardless of the requested sort order.
+
+*** 2. Identical mtimes (Git/copy artifacts)
+Notice that almost all your files have the exact same timestamp (=11-26 06:43=), typical when cloning a repository or copying files. When mtimes match, the sort falls back to secondary criteria (usually file name).
+
+---
+
+*** Solutions
+
+**** Option A: Use standard Dired (Recommended for reliable =mtime= sorting)
+Standard Dired delegates sorting to =ls= or =ls-lisp=, which handles nested subdirectories correctly:
+
+1. Open your notes folder with standard Dired (=C-x d=).
+2. Type =s= (=dired-sort-toggle-or-edit=) and set the switches to =-lta= (newest first) or =-ltar= (oldest first).
+3. Turn on =denote-dired-mode= manually if you want Denote's fontification: =M-x denote-dired-mode=.
+
+**** Option B: Ensure Denote is up to date
+If you want to use =M-x denote-sort-dired=, update =denote.el= to the latest version. Path resolution for =denote-sort-files= across subdirectories was updated in recent versions to prevent =nil= attribute lookups.
+
+**** Option C: Update file timestamps if mtimes are flattened
+If files share identical timestamps from a git clone/copy, touch the files or update their modification times to match their Denote identifiers:
+
+#+begin_src bash
+# Touch files to set mtime matching their Denote ID timestamp (YYYYMMDDhhmm)
+for f in public/*.org; do
+  id=$(basename "$f" | cut -c1-12)
+  touch -t "${id:0:8}${id:9:4}" "$f"
+done
+#+end_src
+
+*** I want to use denote-dired, e.g. to find all denote files with "denote" in the name, and sort by mtime.    Can I do with with stanard dired if all my note are somewhere under ~/notes/ ?
+Response from: google/gemini-3.6-flash
+
+**Testing Denote Functionality**
+
+I'm investigating `denote-sort-dired` and its interaction with `denote-directory-files`. My current focus is on whether standard Dired features, specifically `find-dired` with appropriate `find` switches for mtime, can achieve the desired recursive search and sorting within `~/notes/`.
+
+
+#+end_reasoning
+
+Yes, you can do this using either *standard Emacs Dired* or *Denote's built-in sorting*. 
+
+Here are the two best ways:
+
+---
+
+*** Option 1: Using Standard Dired (=find-name-dired=)
+
+Standard Dired can search recursively under =~/notes/= using the external =find= command.
+
+1. Run =M-x find-name-dired=.
+2. Directory: =~/notes/=
+3. Pattern: =*denote*=
+4. Once the buffer populates, press *=C-u s=* (or =M-x dired-sort-toggle-or-edit=) and add =-t= to the switches (e.g., =-lta=). Press =Enter= to re-sort by =mtime=.
+
+/Tip:/ Enable =denote-dired-mode= in that buffer (=M-x denote-dired-mode=) if you still want Denote's filename fontification/display rules.
+
+---
+
+*** Option 2: Using Denote Native (=denote-sort-dired=)
+
+If =~/notes/= has subdirectories, ensure Denote searches recursively first:
+
+#+begin_src elisp
+(setq denote-recursive-directory-files t)
+#+end_src
+
+Then use Denote's built-in sorting command:
+
+1. Run =M-x denote-sort-dired=.
+2. *Search key/regexp:* =denote=
+3. *Sort by component:* =mtime= (or =modified-date=)
+4. *Reverse sort:* =y= or =n= (depending on whether you want newest first).
+
+*Why use Option 2?* It automatically preserves =denote-dired-mode= formatting and uses Denote's internal file collection, avoiding standard =ls=/=find= platform differences.
+Yes, you can do this using either Denote's built-in command or standard Emacs =find-dired=.
+
+---
+
+*** Option 1: Use =denote-sort-dired= (Recommended)
+
+Denote has built-in support for searching notes and sorting the resulting Dired buffer by mtime:
+
+1. Run =M-x denote-sort-dired=
+2. *Search key/regexp:* =denote=
+3. *Sort component:* =modification-date=
+4. *Reverse:* =yes= (for newest first) or =no= (oldest first)
+
+/Note: You can turn on =denote-dired-mode= in the resulting buffer for clean Denote filename formatting./
+
+---
+
+*** Option 2: Use Standard Emacs =find-dired=
+
+If you prefer standard Emacs tools without relying on Denote functions:
+
+1. Run =M-x find-dired=
+2. *Directory:* =~/notes/=
+3. *Find args:* =-iname "*denote*"=
+4. In the resulting =*Find*= Dired buffer, press =s= (=dired-sort-toggle-or-edit=) and append =t= to sort by time (e.g., =-lt=).
+
+**** Make =find-dired= always sort by mtime:
+By default, =find-dired= uses =find-ls-option=. You can customize it to sort by mtime (=-t=) automatically:
+
+#+begin_src elisp
+(setq find-ls-option '("-exec ls -ldht {} +" . "-ldht"))
+#+end_src
+
+**** TODO Learn to use standard dired to find denote files
+ find -L .  \( -name *denote* \)
+
+** Am I fighting against denote design principals/standard usage wanting my denote-dired results listed by file mtime, not denote times?
+
+Response from: google/gemini-3.6-flash
+
+**Short answer:* No, you are not fighting Denote's design principles. Using standard Dired features (like sorting by =mtime=) aligns perfectly with Denote's core philosophy of leveraging standard Emacs and Unix tools rather than re-inventing them.
+
+However, there is a minor conceptual nuance to keep in mind:
+
+*** 1. Creation Time (Denote Identifier) vs. Last Modified (=mtime=)
+- *Denote Identifier (=YYYYMMDDTHHMMSS=):* Tracks *creation time*. It is embedded directly in the filename so it is immutable, portable, and resistant to Git checkouts, file transfers, or OS metadata resets. Default Dired sorting (alphabetical) orders notes by creation date.
+- *File =mtime=:* Tracks *last edit time*. It is dynamic and controlled by your file system. 
+
+*** 2. Why sorting by =mtime= is fine
+- Wanting to see recently edited notes at the top is a very common workflow.
+- Denote explicitly relies on standard Dired, so configuring Dired switches (=-t=) to view files by modification time is intended usage.
+
+*** 3. The main caveat
+- *Metadata Portability:* File =mtime= can change unexpectedly if you sync files across devices, extract archives, or clone a Git repository. 
+- If you need modification timestamps to be robust across machines, relying on front-matter fields (like your =#+last_saved:= header) or =denote-rename-file= to update timestamps is more reliable long-term than relying strictly on the OS filesystem =mtime=.
+
+*Summary:* Using =mtime= in Dired for your daily workflow is completely aligned with Denote's unix-friendly, flexible philosophy.
+* PROMPT How can I list diary entries
+:LOGBOOK:
+- State "PROMPT"     from              [2026-12-06 Sun 07:00] \\
+  In org denote, how do I list diary entries, .e.g. I just want to see a list of the entries I've made the past week, or so
+
+  Response from: deepseek/deepseek-v4.1-flash-1017
+
+  A few practical options, depending on whether you mean Denote's journal entries (=denote-journal-new-or-existing-entry=) or just "any Denote file I touched recently".
+
+  ** 1. Sort + filter with =denote-sort-dired=
+  =M-x denote-sort-dired= → give a regexp (empty works, or =journal= to limit to journal entries) → pick *creation date* (or modification date) as the sorting criterion. It opens a dired buffer with the files ordered by date, so the most recent entries are at the top — perfect for "past week or so".
+
+  ** 2. Plain dired + =find-dired=
+  Open =denote-directory= in dired, then:
+
+  #+begin_src 
+  M-x find-dired RET ~/notes RET -name '*.org' -newermt '1 week ago'
+  #+end_src
+
+  That lists exactly the files created/modified in the last week.
+
+  ** 3. Tiny Elisp helper
+  #+begin_src elisp
+  (defun my/denote-recent (days)
+    "List Denote files modified within the last DAYS days."
+    (interactive "nDays: ")
+    (let* ((cutoff (time-subtract (current-time) (days-to-time days)))
+           (files  (seq-filter
+                    (lambda (f)
+                      (time-less-p cutoff
+                                   (file-attribute-modification-time
+                                    (file-attributes f))))
+                    (denote-directory-files nil 'full))))
+      (dired (cons denote-directory files))))
+  #+end_src
+
+  #+RESULTS:
+  : my/denote-recent
+
+  Bind it to a key:
+
+  #+begin_src elisp
+  (keymap-set denote-command-map "r" #'my/denote-recent)
+  #+end_src
+
+  Then =C-c n r= (or whatever your prefix is) → =7= gives you the past week.
+
+  ** 4. If you want to /read/ the entries, not just list files
+  =consult-denote= / =denote-open-or-create= with the =journal= keyword filter, or =denote-grep= on =#+date:= / filename prefix — but for simple "show me what I wrote last week" the sorting approach above is fastest.
+:END:
+
+** I'm getting "void: denote-command-map" when I try to set the key
+
+Response from: deepseek/deepseek-v4.1-flash-1017
+
+Two things are going on:
+
+1. The keymap is *=denote-command-prefix=* (not =denote-command-map=), and it's the one bound to =C-c n=.
+2. It doesn't exist until =denote.el= is loaded, so even the right name would be "void" at init time.
+
+*Quickest fix* — skip the prefix map entirely:
+
+#+begin_src elisp
+(define-key global-map (kbd "C-c n R") #'my/denote-recent)
+#+end_src
+
+#+RESULTS:
+: my/denote-recent
+
+*Or bind inside the prefix map (recommended, matches Denote's conventions):*
+
+#+begin_src elisp
+(with-eval-after-load 'denote
+  (keymap-set denote-command-prefix "R" #'my/denote-recent))
+#+end_src
+
+That gives you =C-c n r=.
+
+To confirm the name on your setup: =C-h v denote-command-prefix RET= or =M-x describe-keymap= and pick the map bound to =C-c n=.
+**  my/denote-recent
+I like the function, but I want it to default to 7 days without prompting.   Maybe take a universal argument to change number of days.
+I also want the results sorted most recently modified files on top
+
+Response from: deepseek/deepseek-v4.1-flash-1017
+
+#+begin_src elisp
+(defun my/denote-recent (&optional arg)
+  "List Denote files modified in the last N days, newest first.
+N defaults to 7.  A numeric prefix (e.g. \\[universal-argument] 14)
+sets N directly; a bare \\[universal-argument] prompts for N."
+  (interactive "P")
+  (let* ((days (cond ((equal arg '(4)) (read-number "Days: " 7))
+                     ((consp arg) (car arg))
+                     ((numberp arg) arg)
+                     (t 7)))
+         (cutoff (time-subtract (current-time) (days-to-time days)))
+         (entries
+          (seq-filter
+           (lambda (e) (time-less-p cutoff (cdr e)))
+           (mapcar (lambda (f)
+                     (cons f (file-attribute-modification-time
+                              (file-attributes f))))
+                   (denote-directory-files nil 'full))))
+         (sorted (mapcar #'car
+                         (sort entries
+                               (lambda (a b) (time-less-p (cdr b) (cdr a)))))))
+    (dired (cons denote-directory sorted))))
+#+end_src
+
+#+RESULTS:
+: my/denote-recent
+
+Key points vs. the original:
+
+- *No prompt by default* — bare =M-x my/denote-recent= uses 7 days.
+- *=C-u=* → prompts for N; *=C-u 14=* → uses 14 directly.
+- *Newest first* — the =sort= predicate compares by modtime descending.
+- *One =file-attributes= call per file* (cached in a cons pair) instead of twice per comparison.
+
+Bind it:
+
+#+begin_src elisp
+(keymap-set denote-command-map "r" #'my/denote-recent)
+#+end_src
+
+If =denote-command-map= isn't the one you use, adjust to match your prefix (e.g. =C-c n r=).
+
+Note: =(dired (cons dir files))= preserves the order you pass in, so the modtime-desc order is what you see — but =s= in dired will re-sort alphabetically as usual.
