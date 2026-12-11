@@ -1,0 +1,104 @@
+#+title:      Knesis, XFCE and keyboards cursor motion and clicking
+#+date:       [2026-12-08 Tue 07:40]
+#+filetags:   :chat:emacs:howto:linux:
+#+identifier: 20261208T074055
+#+last-modified: [2026-12-08 Tue 09:30]
+
+
+- 1. on a xfce desktop using a kinesis advantage 2 keyboard how do i move the mouse with the keyboard
+
+[[file:~/stow/home.private.org/Org/private/agenda-files/schedule.org::*Address thankyou cards, process paper]]
+
+On /XFCE/ desktops using a /Kinesis Advantage 2/, you can move the mouse using the operating system's native /Mouse Keys/ feature, which maps the numpad to mouse movements. To enable this, open /Settings > Mouse and Touchpad/ (or /Pointing & Clicking/), scroll to the /Mouse Keys/ section, and toggle the switch to /On/. Ensure /Num Lock/ is turned off, as the mouse pointer cannot be controlled by the keypad when Num Lock is active.
+
+Once enabled, you can navigate the cursor using the numeric keypad: /8/ moves up, /2/ moves down, /4/ moves left, and /6/ moves right. The /5/ key typically performs a left mouse click, while other keys may be configured for additional clicks or drag actions depending on your specific XFCE configuration. Note that the Kinesis Advantage 2’s embedded keypad layer (accessed via the /Keypad/ key) can be used for this purpose if you have a full-size keyboard, though laptop users may need to use the function key combinations to access the numpad.
+
+- 2. tell me about numlock.   Is this an xfce setting?   On the advange 2 how do I enable/disable numlock?
+
+/NumLock/ is not an XFCE setting — it's a state managed by the keyboard firmware itself, reported up to the OS. XFCE (or any desktop) doesn't control it; the keyboard does.
+
+* On the Kinesis Advantage 2
+
+To /toggle NumLock/:
+
+1. /Tap the Keypad key/ (top-right function row) to activate the embedded keypad layer. The Keypad LED in the center illuminates.
+2. /Press the "7" key/ in the number row — it has /"Nm Lk"/ printed on the front face of the key.
+
+/LED feedback:/ The Num Lock indicator is the /second LED from the left/ on the keyboard. It lights up when NumLock is on.
+
+* What it does on the keypad layer
+
+| NumLock state | Keypad behavior                                             |
+|---------------+-------------------------------------------------------------|
+| /On/          | Produces numbers (upper legends)                            |
+| /Off/         | Produces cursor arrows + Home/End/PgUp/PgDn (lower legends) |
+
+So for /Mouse Keys/ (moving the mouse with the keypad), you want NumLock /off/ — that's when the keypad keys act as directional arrows. Tap Keypad, then tap 7 to toggle it off if the LED is lit.
+
+#+begin_quote
+/Tip:/ If you use a Kinesis footswitch, you can hold it to temporarily shift into the keypad layer without toggling it on permanently.
+#+end_quote
+
+- 3. 2 things.  How do I "click" with the keyboard, and 2 I'm not seeing "lower legend, explain?
+
+* 1. Clicking with Mouse Keys
+
+With Mouse Keys active (NumLock /off/, Keypad layer /on/), the numpad works like this:
+
+| Key       | Action                                                          |
+|-----------+-----------------------------------------------------------------|
+| =/=       | Select /left/ button                                            |
+| =*=       | Select /middle/ button                                          |
+| =-=       | Select /right/ button                                           |
+| =5=       | /Click/ with the selected button (press twice = double-click)   |
+| =+=       | Double-click                                                    |
+| =0= / Ins | /Press and hold/ (for dragging)                                 |
+| =.= / Del | /Release/ the held button                                       |
+
+So the basic flow: press =/= once to select left-click, then tap =5= to click. If you want to right-click, press =-= first, then =5=.
+
+* 2. "Lower Legend" Explained
+
+The Advantage 2 is a /dual-layer/ keyboard. Each keycap has legends in two places:
+
+- /Top of the keycap/ → the primary action (upper legend)
+- /Front face of the keycap/ (the side facing the bottom of the keyboard, visible when you look down at an angle) → the secondary action (lower legend)
+
+The lower legends are what you see when the /Keypad layer/ is active. For example, a key that types =7= on top might have an arrow or =PgUp= printed on its front face — that's the lower legend. It's not a separate physical key; it's just the second set of printed symbols on the same key, activated by toggling the Keypad layer.
+
+- 4. Who knew?  After 10 years and owning 5 or so of the keyboards.
+
+  Glad it finally clicked after a decade! 🎉
+* Scrolling with Mouse Keys (Kinesis Advantage 2 on XFCE)
+
+** Q: How do I scroll up/down with the keyboard (like a mouse scroll wheel)?
+
+** A:
+With Mouse Keys active (NumLock OFF, Keypad layer ON):
+
+| Keys          | Action       |
+|---------------|--------------|
+| Ctrl + 8      | Scroll up    |
+| Ctrl + 2      | Scroll down  |
+
+Hold Ctrl, then tap 8 or 2. Each tap = one scroll "notch."
+
+*** Caveat
+This is the standard X11 MouseKeys scroll behavior. It works on most Xorg
+setups, but if it does nothing on your system, the X server may not have
+scroll support compiled into its MouseKeys handler. In that case, a
+workaround is to bind two keys to scroll events:
+
+#+begin_src bash
+# Install xdotool if needed:
+sudo apt install xdotool
+
+# One-shot scroll up (bind to a key via xbindkeys or XFCE shortcuts):
+xdotool click 4
+# One-shot scroll down:
+xdotool click 5
+#+end_src
+#+last-modified: [2026-12-08 Tue 08:30]
+
+Then assign those to convenient keys in
+Settings > Keyboard > Application Shortcuts.   

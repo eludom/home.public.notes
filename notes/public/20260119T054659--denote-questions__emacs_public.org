@@ -89,8 +89,7 @@ This line of Emacs Lisp automatically enables =denote-dired-mode= whenever you o
   #+end_src
 
   If you wanted agenda visibility you'd have to roll it yourself — e.g. make journal entries proper Org files with timestamps and add their directory to =org-agenda-files=, or write a =diary-file= / =org-agenda= bridge. Neither is provided by Denote.
-:END:
-* PROMPT How can I have denote dired sort by file mtime
+:* PROMPT How can I have denote dired sort by file mtime
 :LOGBOOK:
 - State "PROMPT"     from              [2026-12-05 Sat 07:04] \\
   How can I have denote dired sort by file mtime
@@ -501,3 +500,110 @@ Bind it:
 If =denote-command-map= isn't the one you use, adjust to match your prefix (e.g. =C-c n r=).
 
 Note: =(dired (cons dir files))= preserves the order you pass in, so the modtime-desc order is what you see — but =s= in dired will re-sort alphabetically as usual.
+* PROMPT List denote journal entries
+:LOGBOOK:
+- State "PROMPT"     from              [2026-12-06 Sun 07:30] \\
+  I want to list denote journal entries, not just the files, but the individual entries.
+
+  Response from: deepseek/deepseek-v4.1-flash-1017
+
+  Assuming your journal files (e.g. =...__journal.org=) contain multiple org headings — one per entry — Denote itself only lists /files/. To list the /entries/, scope an Org-aware search to the journal files:
+
+  #+begin_src elisp
+  (defun my/denote-journal-entries ()
+    "List all headings (entries) across Denote journal files."
+    (interactive)
+    (consult-org-heading
+     nil  ; no initial filter
+     (seq-filter (lambda (f) (string-match-p "__journal" f))
+                 (denote-directory-files))))
+  #+end_src
+
+  #+RESULTS:
+  : my/denote-journal-entries
+
+  =consult-org-heading='s second arg accepts a list of files, so this gives you a completing-read of every heading in every journal file, jumping straight to the entry.
+
+  Alternatives:
+
+  - *=org-ql=* — better if you want structured queries (by date, tag, todo state, etc.):
+    #+begin_src elisp
+    (org-ql-search (seq-filter (lambda (f) (string-match-p "__journal" f))
+                               (denote-directory-files))
+      '(and (not (todo)) (tags "journal")))
+    #+end_src
+
+  - *=consult-ripgrep=* on the journal directory with a heading regex (=^\\*+ =) — quick and dirty, but you lose Org structure.
+
+  - *=consult-line-multi=* for a flat line-based view:
+    #+begin_src elisp
+    (consult-line-multi "^\\*+ " (seq-filter #'journal-p (denote-directory-files)))
+    #+end_src
+
+  If instead you meant that each /file/ is one entry and you want to see the entry /content/ rather than filenames, say so — that's a different problem (you'd want =consult-ripgrep=/=denote-grep= on the journal keyword, or a =tabulated-list= over the file's title/date/keywords).
+:END:
+
+I'm getting:
+my/denote-journal-entries: Symbol’s function definition is void: consult-org-heading
+
+
+
+Response from: deepseek/deepseek-v4.1-flash-1017
+
+=void-function= means the symbol isn't defined at call time — consult either isn't installed, isn't loaded, or your version is too old (and =consult-org-heading= is autoloaded, so it normally defines itself on first call).
+
+*1. Check consult is actually there*
+
+#+begin_src elisp
+M-: (locate-library "consult")   ; => path or nil
+M-: (featurep 'consult)          ; add (require 'consult) first
+#+end_src
+
+If nil — install consult. If it's present but still void, you may be on a very old consult; upgrade.
+
+*2. Make it explicit*
+
+#+begin_src elisp
+(defun my/denote-journal-entries ()
+  "List all headings (entries) across Denote journal files."
+  (interactive)
+  (require 'consult)
+  (require 'org)
+  (consult-org-heading nil (my/denote-journal-files)))
+
+(defun my/denote-journal-files ()
+  (seq-filter (lambda (f) (string-match-p "__journal" f))
+              (denote-directory-files)))
+#+end_src
+
+#+RESULTS:
+: my/denote-journal-files
+
+Also confirm the /second argument/ of =consult-org-heading= accepts a file list in your version (=C-h f consult-org-heading=). If yours only takes buffers, wrap: =(mapcar #'find-file-noselect (my/denote-journal-files))=.
+
+*3. Fallback with no consult at all*
+
+#+begin_src elisp
+(defun my/denote-journal-entries ()
+  "List headings (entries) across Denote journal files, via completing-read."
+  (interactive)
+  (require 'org)
+  (let (cands)
+    (dolist (f (my/denote-journal-files))
+      (with-current-buffer (find-file-noselect f)
+        (org-map-entries
+         (lambda ()
+           (push (cons (concat (file-name-nondirectory f) " :: "
+                               (org-get-heading t t t t))
+                       (point-marker))
+                 cands)))))
+    (when-let* ((choice (completing-read "Entry: " (mapcar #'car cands) nil t))
+                (m (cdr (assoc choice cands))))
+      (switch-to-buffer (marker-buffer m))
+      (goto-char m))))
+#+end_src
+
+#+RESULTS:
+: my/denote-journal-entries
+
+If this works but the consult one doesn't, it's purely a consult install/version issue.

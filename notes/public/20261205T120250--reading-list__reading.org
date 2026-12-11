@@ -1,0 +1,26 @@
+#+title:      Reading List
+#+date:       [2026-12-05 Sat 12:02]
+#+filetags:   :reading:
+#+identifier: 20261205T120250
+#+last-modified: [2026-12-08 Tue 09:24]
+
+• To Read: Legenda — Literally means "things to be read." (This is the exact root of the English word legend.)
+• Reading: Legens — The present active participle meaning "reading" or "one who is reading."
+• Have Read: Lecta — The past passive participle meaning "things having been read."
+
+
+* Legens
+** IN-PROGRESS How Baseball Happened by Thomas W Gilbert, George Newbern, John Thorn
+:LOGBOOK:
+- State "IN-PROGRESS" from              [2026-12-05 Sat 12:28]
+:END:
+  
+* Lecta
+** DONE Bullfinch's Mythology, Abbridged
+:LOGBOOK:
+- State "DONE"       from "TODO"       [2026-12-05 Sat 12:28]
+:END:
+
+* Legnda
+ * TODO Diary of a trail, Tom Floyd
+  [2026-12-05 Sat 12:01]

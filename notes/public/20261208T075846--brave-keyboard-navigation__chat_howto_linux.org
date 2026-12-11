@@ -1,0 +1,21 @@
+#+title:      brave keyboard navigation
+#+date:       [2026-12-08 Tue 07:58]
+#+filetags:   :chat:howto:linux:
+#+identifier: 20261208T075846
+#+agent: I'm the Brave Search Assistant, powered by Claude (made by Anthropic).
+
+In Brave Browser, you can return to the previous page using several methods depending on your device and preference. ⁠
+
+* On Desktop (Windows, Mac, Linux)
+- **Keyboard Shortcut:** Press ~Alt + Left Arrow~ on Windows/Linux or ~Command + [~ on macOS.
+- **Mouse/Touchpad:** Click the **Left Arrow** icon located in the top-left corner of the window, to the left of the address bar.
+- **Right-Click:** Right-click anywhere on the page and select **Back** from the context menu.
+- **Backspace:** On some configurations, pressing ~Backspace~ navigates back, though this behavior has been removed or restricted in newer Chromium-based builds; if it does not work, an extension may be required to restore it.
+
+* On Android
+- Tap the **Back Arrow** (←) icon in the address bar.
+- Use a horizontal **swipe gesture** from the left edge of the screen toward the center.
+
+* On iOS
+- Tap the **Back Arrow** (←) icon in the address bar.
+- Swipe from the left edge of the screen toward the right.
