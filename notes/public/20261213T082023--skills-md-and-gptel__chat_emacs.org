@@ -1,0 +1,100 @@
+#+title:      skills-md-and-gptel
+#+date:       [2026-12-13 Sun 08:20]
+#+filetags:   :chat:emacs:
+#+identifier: 20261213T082023
+
+#+last-modified: [2026-12-13 Sun 08:20]
+
+* SKILL.md Overview
+** What is SKILL.md?
+SKILL.md is a standardized Markdown file used to teach AI agents how to perform specific tasks, workflows, or domain-specific jobs reliably. Originally introduced by Anthropic for Claude and now adopted as an open standard across major AI platforms (including OpenAI, Gemini, Cursor, and Microsoft's agent frameworks), it acts like a portable onboarding manual for an AI. Instead of repeatedly pasting the same long instructions into every chat session, you package your rules, steps, and context into a skill folder that the AI loads automatically when needed.
+
+** Note
+It can also refer to skills.md, a hosted cloud service and registry where agents can search for and run pre-built skills remotely.
+
+* How a SKILL.md File Works
+** Discovery
+At the start of a session, the agent only reads the top metadata (YAML frontmatter) of your installed SKILL.md files—just a short name and description.
+
+** Activation
+When you ask the AI to do something that matches a skill's description, the agent reads the full SKILL.md instructions into its active memory.
+
+** Execution
+The agent follows the step-by-step playbook, pulling in extra reference files or running bundled scripts only if the instructions call for them.
+
+* Basic File Structure
+** YAML Header
+Every SKILL.md file has two main parts: a YAML header for metadata and a Markdown body for instructions.
+
+** Example
+#+BEGIN_SRC markdown
+---
+name: blog-post-formatter
+description: Formats rough drafts into company blog posts using our brand voice and SEO rules. Use whenever the user asks to format or finalize an article.
+---
+
+# Blog Post Formatting Workflow
+
+## Instructions
+1. Check the draft for passive voice and shorten paragraphs to 3 sentences max.
+2. Add a compelling H1 title and H2 subheadings every 200 words.
+3. Reference `assets/style-guide.md` for approved terminology.
+
+## Constraints
+- Never use emojis in headings.
+- Always include a summary table at the bottom.
+Use code with caution.
+#+END_SRC
+
+* Resources
+** Agent Skills Open Specification
+For deeper examples and formatting rules, you can check out the Agent Skills open specification, the GitBook guide to writing skill.md files, or this DEV Community tutorial on SKILL.md.
+
+** Hostinger
+- [[https://www.hostinger.com/tutorials/ai-agent-skills][What are AI agent skills? How they work and how to use them]]
+
+** AI Website Builder
+- [[https://www.aiwebsitebuilder.com/email-marketing-tool][Email Marketing Tool]]
+
+** DataCamp
+- [[https://www.datacamp.com/courses/top-100-agent-skills-for-openclaw-codex-and-claude][The Top 100+ Agent Skills For OpenClaw, Codex and Claude]]
+
+** Courses That Adapt to You
+- [[https://www.coursesthatadapttoyou.com/skill-tracks][Browse our Skill Tracks]]
+
+** SKILLS.md
+- [[https://skills.md][skills.md | Your agent asks. The cloud does the work.]]
+
+** Claude Platform
+- [[https://claude.ai/docs/agent-skills][Agent Skills - Claude Platform Docs]]
+
+** AI with Aish
+- [[https://aiwithaish.com/all-you-need-to-know-about-skill-md][All You Need to Know About SKILL.md]]
+
+* Emacs gptel Integration
+** Can I use this with Emacs gptel?
+Yes—you can use SKILL.md files natively in Emacs with the gptel-agent package. While the core gptel package handles standard LLM chats and system presets, its companion extension gptel-agent brings full agentic workflows to Emacs—including out-of-the-box support for scanning, loading, and executing SKILL.md files.
+
+** How gptel-agent Handles SKILL.md
+*** Automatic Discovery
+gptel-agent scans the folders listed in gptel-agent-skill-dirs for SKILL.md files. By default, it checks standard global and project-local directories—such as ~/.claude/skills/, ~/.agents/skills/, and project-relative .claude/skills/—so skills written for Claude Code, Cursor, or OpenSpec work immediately.
+
+*** Progressive Loading
+Just like in dedicated CLI agents, gptel-agent reads the YAML name and description from each SKILL.md into the internal gptel-agent--skills list. When your prompt matches a skill's description, the LLM automatically invokes its Skills tool to pull the full Markdown instructions into context.
+
+*** Explicit Invocation
+Unlike Claude Code, gptel-agent doesn't use /slash commands to trigger skills. If a skill doesn't trigger automatically, you simply tell the LLM in plain English (e.g., "Use the elisp-coding skill to refactor this function").
+
+** Alternatives in Core gptel
+*** Use @presets
+gptel lets you define reusable presets (gptel-make-preset) that bundle system prompts, models, and tools. You can type @my-preset directly in a chat buffer to load specialized instructions on the fly.
+
+*** Add files to context
+You can add any .md file to your gptel context (gptel-add-file), allowing the LLM to read your instructions without installing the agent extension.
+
+* Help Requests
+** Sample use-package config for gptel-agent
+If you'd like help setting this up, let me know:
+- Whether you want a sample use-package config for gptel-agent
+- How to point gptel-agent-skill-dirs to a custom folder of SKILL.md files
+#+end_src
